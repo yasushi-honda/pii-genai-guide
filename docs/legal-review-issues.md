@@ -118,8 +118,8 @@
 
 ### 17. Google Antigravityの個人・組織向けの当てはめと、Workspace Businessの位置づけ（優先度: 高）
 
-- **事実**: 組織向けの対象は、Gemini Enterprise Standard／Plusのシート、またはGoogle Cloudプロジェクト＋API。Workspace Business単独で使えると書いた記載は、確認した範囲（antigravity.googleのdocs、Cloudブログ）にない。個人アカウントは、入力・操作の記録を製品改善に使い、Googleの従業員・委託先が閲覧しうる（設定で変更でき、削除は依頼制）。組織向けにはAntigravity固有の「学習に使わない」記載がなく、Cloudのサービス固有条項に、顧客データを許可なく学習に使わない条項（Training Restriction）がある。この条項がAntigravityに及ぶかは記載がない。AI developer tools（Antigravityを含む）は、国内リージョンで保存・AI処理とも非対応。管理者が有効にした第三者モデル（Claude Opus 5.5・Sonnet 5.5）は、global・us・euで処理され、国内は非対応。ISMAPは、Gemini Enterprise（C26-0114-2）の言明対象範囲PDFにAntigravityの記載がない。〔J1〜J11〕
-- **資料の扱い**: 個人はA、組織向けはA・B条件つき・C不可。Workspace Business単独は資格が未確認のため判定しない。「学習に使われないことが保証されている」という外部回答の言い方は採らない。Bの条件に、Cloud規約とDPAの適用、第三者モデルを有効にする場合の外国の整理、エージェントの承認設定を置く。〔J12、p.27〜28〕
+- **事実**: 組織向けの対象は、Gemini Enterprise Standard／Plusのシート、またはGoogle Cloudプロジェクト＋API。Workspace Business単独で使えると書いた記載は、2026-10-29時点の確認範囲にはなかった。2026-12-07時点では、Workspaceプランに Antigravity は含まれず、Workspaceアカウントは制限付きのstarter quotaのみ使える（Gemini Enterprise不要。管理者が個人のアクセスを止めている場合を除く）と公式に追記されている。この場合の学習・保存の扱いは記載がなく未確認。個人アカウントは、入力・操作の記録を製品改善に使い、Googleの従業員・委託先が閲覧しうる（設定で変更でき、削除は依頼制）。組織向けにはAntigravity固有の「学習に使わない」記載がなく、Cloudのサービス固有条項に、顧客データを許可なく学習に使わない条項（Training Restriction）がある。この条項がAntigravityに及ぶかは記載がない。AI developer tools（Antigravityを含む）は、国内リージョンで保存・AI処理とも非対応。管理者が有効にした第三者モデル（Claude Opus 5.5・Sonnet 5.5）は、global・us・euで処理され、国内は非対応。ISMAPは、Gemini Enterprise（C26-0114-2）の言明対象範囲PDFにAntigravityの記載がない。〔J1〜J11〕
+- **資料の扱い**: 個人はA、組織向けはA・B条件つき・C不可。Workspaceアカウントのstarter quotaは、データ保護の扱いが未確認のため、企業向けの保護を前提にせず判定しない（本文は事実の追記のみで、判定は変えていない）。「学習に使われないことが保証されている」という外部回答の言い方は採らない。Bの条件に、Cloud規約とDPAの適用、第三者モデルを有効にする場合の外国の整理、エージェントの承認設定を置く。〔J12、p.27〜28〕
 - **確認してほしいこと**: 自組織のGemini Enterprise契約で、Cloud規約の学習制限条項とDPAがAntigravityのプロンプト・コード・テレメトリに及ぶと、契約書面で言えるか。第三者モデル（Claude）を有効にした場合の、法28条の「外国にある第三者」「提供」の整理と同意。ISMAPの登録範囲にAntigravityが含まれるかの確認方法。エージェントが端末のファイルやブラウザを操作する場合の、入力の範囲の整理。
 
 ### 18. Claude（Anthropic直販）の個人・商用の当てはめ（優先度: 高）
