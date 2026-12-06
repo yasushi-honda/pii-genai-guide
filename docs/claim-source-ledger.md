@@ -1,6 +1,6 @@
 # 主張と出典の対応表（検証台帳）
 
-対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全36ページ（第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-11-13（公式情報の変更の有無の再確認は§32。第1〜14章分の全行の独立再検証は2026-10-29の§26）。保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
+対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全36ページ（第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-12-07（公式情報の変更の有無の再確認は§33。第1〜14章分の全行の独立再検証は2026-10-29の§26）。保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
 
 目的: 資料中の主要な主張が、どの一次情報のどの箇所に基づくかを一覧化し、行政・法務担当者が追跡できるようにする。
 
@@ -972,7 +972,7 @@ F9、V1〜V3の第2.0版部分は、上記M6・M7に依存する行のため、�
 | Y5 | ChatGPTのデータレジデンシー（保存）は、「Eligible API customers and new ChatGPT Enterprise/Edu customers」が、対応国に保存を選べる。新規のワークスペースのみ。対応国は、Australia／Canada／Europe（EEA+Switzerland）／India／Japan／Singapore／South Korea／United Arab Emirates／United Kingdom／United States。Enterprise／Eduは追加費用なし（p.31〜32） | help.openai.com/en/articles/9903489（「Updated: 8日前」の表示から約10-21。2026-10-29に私が描画して原文で確認）［出典63］ | 確認済 |
 | Y6 | 推論のレジデンシー（GPU処理が域内）は、現在、Europe（EEA+Switzerland）／United States／United Arab Emirates のみ。**日本は含まれない**。これは、処理を域内に固定できる機能が使える地域の一覧で、機能を使わない場合の処理地の一覧ではない（その場合の処理地は保証されない）。GPU以外の処理（認証、ルーティング、分析、PDF・Wordからのテキスト抽出等）は域外で行われうる。外部連携（Apps・MCP、Web検索）のデータは、OpenAIの基盤の外で処理・保存されうる。対象外：一般提供でない機能、サードパーティのGPT、Codex Web（Codexアプリ・CLIは対象）（p.31〜32） | 同9903489（「Inference residency for ChatGPT is currently available for the following regions」）［出典63］ | 確認済 |
 | Y7 | ChatGPT Business：リージョン選択は段階的に提供中で、すべての顧客には未提供。選んだ地域には、ワークスペースの主要な顧客コンテンツ（プロンプトと応答）の**保存のみ**が及び、推論のレジデンシーは含まない。米国外を選んでも、安全・不正検知のログとして、すべてのプロンプトと応答のコピーが限られた期間、米国に保存される。選べる地域の一覧は、この記事にない（p.32） | help.openai.com/en/articles/20001418「Where your ChatGPT Business content is stored」（「Updated: 7日前」の表示から約10-22。私が描画して原文で確認）［出典63］ | 確認済／日本を選べるかは未確認 |
-| Y8 | API Platform：データレジデンシーを有効にしたアカウントで、プロジェクトごとに地域を選ぶ。**日本（jp.api.openai.com）は、保存（Storage）あり。地域内処理（Processing）は、2026-11-11ごろから、ゼロデータ保持（ZDR）が有効な組織の gpt-6-luna に限って「あり」（標準従量課金のみ、ホステッドツール不可。MAMだけでは不可）。2026-10-29時点は「なし」だった（§32）**。「If your selected Region does not support regional processing…OpenAI may also process and temporarily store Customer Content outside of the Region」。米国外は、不正監視の管理（MAM）の承認と、Modified Retentionの補遺が必要。地域内処理があるのは、US・EU・UAE。GPT-6.1 SolとGPT-6.1 Terraは、US・EUのデータレジデンシーのみ（p.32） | developers.openai.com/api/docs/guides/your-data（日付表示なし。私が描画して原文で確認）［出典64］ | 確認済 |
+| Y8 | 【2026-12-07の更新：公式の記載は your-data から data-residency ガイドに移り、現行版には「ZDRが有効な組織」「MAMの承認」「Modified Retentionの補遺」の記載が見当たらない。条件が外れたのか別ページにあるのかは未確認で、過去版もWaybackで得られず比較できていない。本文は「gpt-6-lunaのみ（標準従量課金のみ）、ゼロデータ保持・承認の要否は未確認」とした。以下は2026-11-13時点の記録（履歴）】 API Platform：データレジデンシーを有効にしたアカウントで、プロジェクトごとに地域を選ぶ。**日本（jp.api.openai.com）は、保存（Storage）あり。地域内処理（Processing）は、2026-11-11ごろから、ゼロデータ保持（ZDR）が有効な組織の gpt-6-luna に限って「あり」（標準従量課金のみ、ホステッドツール不可。MAMだけでは不可）。2026-10-29時点は「なし」だった（§32）**。「If your selected Region does not support regional processing…OpenAI may also process and temporarily store Customer Content outside of the Region」。米国外は、不正監視の管理（MAM）の承認と、Modified Retentionの補遺が必要。地域内処理があるのは、US・EU・UAE。GPT-6.1 SolとGPT-6.1 Terraは、US・EUのデータレジデンシーのみ（p.32） | developers.openai.com/api/docs/guides/your-data（日付表示なし。私が描画して原文で確認）［出典64］ | 確認済 |
 | Y9 | OpenAIの発表（2025年5月7日、2025年11月25日更新）は、ChatGPT Enterprise・Edu・APIで、日本・インド・シンガポール・韓国のデータレジデンシーを提供開始と述べる。推論には言及がない。「国内で処理される」とは読めない（p.31〜32） | openai.com/index/introducing-data-residency-in-asia（日本語版）［出典63］ | 確認済 |
 | Y10 | ISMAPクラウドサービスリスト（2026-10-29に描画、103件）に「OpenAI」「ChatGPT」の語はない。認証：SOC 2 Type 2、ISO/IEC 27001・27017・27018・27701・42001ほか。ISO 27001の証明書の対象は「API、ChatGPT Enterprise、ChatGPT Edu」で、Businessの明記はない（SOC 2はBusinessも完了とされる）（p.31〜32） | ISMAPクラウドサービスリスト［出典5］、trust.openai.com、openai.com/enterprise-privacy［出典62・65］ | 確認済（記載がないこと）／ISMAP以外はTrust Portalの表示 |
 | Y11 | 本文の整理（Tier）：個人はAのみ。Business・Enterprise／Edu・APIはA・B条件つき・C不可。Bの条件は、法人の版で使うこと、DPAの締結、ISMAP未登録のため安全管理措置を別の確認で補うこと、法28条の整理。Cは、**保存を日本にできても、AI処理（推論）を日本に固定できない**ため不可 | Y1〜Y10、第10章の整理 | 推奨水準（法令の要件ではない。法的な保証ではない） |
@@ -1092,3 +1092,42 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 - ChatGPT Businessの日本リージョンの有無と保持期間の公式ページ間の食い違いは、解消されていない。
 - 本節の確認は、AIの担当者による照合で、法務担当者や第三者の確認ではない。
 
+
+
+## 33. 公式情報の変更の有無の再確認（2026-12-07）
+
+2026-11-13以降に公式情報が変わっていないかを、5担当（法令・PPC／医療・介護・ISMAP／Google／AWS・Claude・OpenAI／本文の内部点検）が並列で確認した。ページは curl の生HTML、JS描画が必要なものは Playwright で取得した。版・日付が台帳と同一のPDF（PPC通則編・外国提供編・Q&A、厚労省第7.0版とQ&A、経産省・総務省第2.0版、医療・介護ガイダンス）は再取得していない。再取得・新規取得したのは、PPCの新旧対照表2点（令和8年11月2日施行版の法律、12月1日施行の政令）、ISMAPのGemini Enterprise言明対象範囲PDFと生成AI情報PDF（リストの更新を受けて）のみ。
+
+### 本文に反映したもの
+
+| # | 箇所 | 修正前 | 修正後 | 根拠（2026-12-07に原文確認） |
+|---|---|---|---|---|
+| 1 | 第17章 OpenAI API（Y8、論点19。p.31・p.32の表・本文3か所） | 日本は gpt-6-luna＋ゼロデータ保持のみ。米国外は不正監視の管理の承認等が必要 | gpt-6-lunaのみ。ゼロデータ保持と承認の要否は公式の現行記載で未確認 | developers.openai.com/api/docs/guides/data-residency.md（「In Australia, India, and Japan, `gpt-6-luna` supports regional processing. These regions support Standard pay-as-you-go only.」）。11-13の台帳記録にあった「organizations with active Zero Data Retention」の条件は、現行ガイドに記載がない。your-data.md は同ガイドへ誘導。過去版は Wayback で本文を得られず比較できていない（Tier Cの判定は変えていない） |
+| 2 | 第16章 Claude API（K5） | ゼロデータ保持は個別審査 | Fable・Mythos級のモデルはゼロデータ保持の組織でも30日保持 | privacy.claude.com/en/articles/15425996（「Prompts submitted to, and outputs generated by, covered models are retained for 30 days to support our safety work, on every platform where these models are offered.」。2026-06-09発効。個人プランは対象外）。台帳§32で判断待ちだった項目 |
+| 3 | 第12章の対照表（G2） | Gemini 3.7／3.6 Flash | Gemini 4系を追加 | Gemini Enterprise locations文書「CA, IN, JP, SG, and UK regions don't offer the Gemini 4 Argon model.」。Neon・Hydrogen・Carbonは「Only available in the global region.」。同日のリリースノート（2026-11-18）はNeonを us・eu のDRZ・MLP対応とし、文書間に食い違いがある。日本が非対応な点は一致 |
+| 4 | 第7章 Bedrock（A2） | Sonnet 4.5が対応 | 2027年4月8日に提供終了予定を追記 | AWSモデルカード（EOL 2027-04-08）。§32 #6が本文に反映されていなかったため修正 |
+| 5 | 確認日 | 2026-11-13 | 2026-12-07 | 本節の確認 |
+
+### 変更なし
+- 個人情報保護法：引用条文は11-02施行版でも文言・番号とも不変。通則編（令和8年6月）、外国提供編（令和7年12月）、PPC Q&A（令和8年10月30日）、生成AI注意喚起に更新なし。外国指定の新規なし（官報の網羅調査はしていない）。
+- 医療・介護：厚労省第7.0版とQ&A（令和8年9月）、経産省・総務省第2.0版、医療・介護ガイダンス（令和8年4月）に新版なし。
+- ISMAP：C21-0004-2、C21-0005-2、C21-0008-2は変更なし。Anthropic・OpenAIの登録なし。Gemini Enterprise言明対象範囲PDF（更新日時2026-04-07）の内容は台帳と整合。
+- Google：Gemini 3.8 Flashの日本、Business版の地域指定不可、Workspaceのデータリージョン、2.5系の提供終了、料金、Gemini API規約は変更なし。
+- AWS・Claude：jp.プロファイルの宛先、Transcribe 90日削除、Claudeの学習・保持・規約・レジデンシーは変更なし。
+- PDFとindex.html：SHA-256マニフェストと一致（本節の本文修正前の確認）。
+
+### 台帳のみに記録（本文は変更していない）
+- ISMAP C26-0114-2（Gemini Enterprise）に2026/11/16付の備考。更新申請中のGoogle Cloud Platform（C21-0004-2）に製品と統制管理を統合するため、有効期限以降も登録は有効。本文の「別途登録」は現時点で正しいが、統合完了後に変わりうる。統合の時期と範囲は未確認。
+- Frontier modelは、プロンプトと出力を不正監視のため最長30日保存する（Cloud SST 第34条。書面で別途合意すれば変更可）。11-18版で「unless otherwise agreed by Google in writing」が加わった。
+- Cloud利用規約の11-18版・12-04版（AIエージェント・DPAの条文に変更なし）、Cloud SSTの11-24版（Access Tools条項の追加）、Workspace AI Tools Addendum（本文未取得）。
+- Antigravity：Workspaceアカウントは制限付きのstarter quotaで使え、Workspaceプランにはプラン・上限・AIクレジットが含まれない（J2の「未確認」を更新。第15章の判定の再検討材料。判定は変えていない）。個人アカウントの規約にTelemetry設定とその範囲の記載（J4）。
+- Bedrock：Opus 4.8・Opus 4.7・Sonnet 4.6のモデルカードにも日本プロファイルの記載。前回からの追加か、前回の列挙漏れかは未確認（A2の列挙は「など」としているため本文は変えていない）。BedrockのOpenAIモデルはjp.なし。
+- ChatGPT Business：既存ワークスペースでは保存地域を有効化・変更できない（help.openai.com/en/articles/20001418）。選べる地域の一覧はなく、日本の可否は未確認のまま。
+- OpenAI：APIの内容を、一部の顧客（Modified Retention未有効で営業管理外）で安全分類器の学習・安全評価に使うことがある旨の記載（help.openai.com/en/articles/5722486、新規かは未確認）。基盤モデルの学習とは別。**第17章のAPI行に反映した（2026-12-07）**。新モデル GPT-6.2 Astra／Sol は US・EU のみ。
+- 法令：令和8年改正法の政令・規則の整備スケジュール更新（2026-11-25、パブコメは12月上旬から1月下旬の見込み）、施行令の令和8年12月1日施行版（種苗法関連。本資料の引用条文との関係は薄そうだが、PDFの縦書き抽出が崩れ全文は未読）、行政機関等編の11-02付新旧対照表。
+- 台帳§26（L646）の「p.40」は本文のページではなく、ガイダンスPDF側のページ番号と見られる。
+- 次回の再確認の目安は、令和8年改正の一部が施行されうる2027-01-17前後。
+
+### 確認できていない点
+- OpenAI services-agreement（契約当事者）とISMAPリストでのOpenAIは、今回再取得していない（前回記録のまま）。
+- 本節の確認は、AIの担当者による照合で、法務担当者や第三者の確認ではない。
