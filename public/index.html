@@ -307,7 +307,7 @@
         <li><a class="toc-link" href="#sec-tierc"><span class="tn">07</span><span class="tt">Tier Cの技術構成とその根拠<span class="ts">要配慮個人情報のための現実的なアーキテクチャ</span></span><span class="tp" data-toc-target="tierc"></span></a></li>
         <li><a class="toc-link" href="#sec-localai"><span class="tn">07+</span><span class="tt">補足：自前運用の検証結果<span class="ts">Cloud Run（CPU・日本リージョン）で試したAIの確認できたことと注意</span></span><span class="tp" data-toc-target="localai"></span></a></li>
         <li><a class="toc-link" href="#sec-legal"><span class="tn">08</span><span class="tt">技術を固めても残る法務対応<span class="ts">積み上げれば完了する軸と、終わりのない軸の違い</span></span><span class="tp" data-toc-target="legal"></span></a></li>
-        <li><a class="toc-link" href="#sec-summary"><span class="tn">09</span><span class="tt">まとめ：今日からできること<span class="ts">できること・まだできないこと・準備すべきこと</span></span><span class="tp" data-toc-target="summary"></span></a></li>
+        <li><a class="toc-link" href="#sec-summary"><span class="tn">09</span><span class="tt">まとめ：今日からできること<span class="ts">できること・まだできないこと・準備したいこと</span></span><span class="tp" data-toc-target="summary"></span></a></li>
         <li><a class="toc-link" href="#sec-checklist"><span class="tn">10</span><span class="tt">入力してよい環境のチェックリスト<span class="ts">ここまで整えば入力してよい前提環境と整理する</span></span><span class="tp" data-toc-target="checklist"></span></a></li>
         <li><a class="toc-link" href="#sec-sectors"><span class="tn">11</span><span class="tt">福祉の業種別早見表<span class="ts">介護・障害福祉・救護施設など、業種ごとの規律と医療情報の混入</span></span><span class="tp" data-toc-target="sectors"></span></a></li>
         <li><a class="toc-link" href="#sec-geminicmp"><span class="tn">12</span><span class="tt">Geminiの2つの入口<span class="ts">Gemini Enterprise（アプリ）とAgent Platform（開発用）の違い</span></span><span class="tp" data-toc-target="geminicmp"></span></a></li>
@@ -351,7 +351,7 @@
         <h3 class="h3" style="font-size:15px; margin-bottom:2px;">この資料の方針</h3>
         <ul class="list" style="font-size:12.5px; line-height:1.7; margin:4px 0 0;">
           <li><b>対象</b>：主に介護・福祉分野の民間事業者（福祉施設・介護事業所等）。自治体・行政機関等は法の第5章で規律が異なるため参考情報にとどめます（<a href="#sec-scope">補足</a>）。</li>
-          <li><b>医療情報</b>：医療機関等が関与する情報は別枠で、医療情報ガイドラインの水準を参考にします。要点のみ示します（<a href="#sec-scope">補足</a>）。</li>
+          <li><b>医療情報</b>：医療機関等が関与する情報は別枠で、対象事業者には医療情報ガイドラインの要件が加わります（福祉は参考水準）（<a href="#sec-scope">補足</a>）。</li>
           <li><b>位置づけ</b>：2026年12月12日時点の公式一次情報に基づく整理と推奨水準です。法令の最低要件とは区別して示し、法的助言ではありません。福祉分野の個別法の守秘義務は範囲外です。運用前に専門家へ確認してください。</li>
         </ul>
       </div>
@@ -682,11 +682,11 @@
         </table>
       </div>
 
-      <h3 class="h3" style="margin-top:8px;">Tier Bで利用可能な選択肢／避けるべき選択肢</h3>
+      <h3 class="h3" style="margin-top:8px;">Tier Bで利用可能な選択肢／避けたほうがよい選択肢</h3>
       <ul class="list">
         <li><b>Gemini in Workspace</b> — Workspace自体がISMAP登録済みで、Geminiアプリ・Gemini in Workspaceも対象<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup><sup class="cite"><a href="#r14" title="出典一覧 [14] へ移動">[14]</a></sup>。保存地域に日本はない<sup class="cite"><a href="#r19" title="出典一覧 [19] へ移動">[19]</a></sup>が、Tier Bでは、コアサービスの版に限り条件つきで許容（版別の整理は第14章 <span data-toc-target="workspacedetail"></span>）</li>
         <li><b>Gemini Enterprise（従来版 Standard/Plus）</b> — 別製品（ISMAPも別登録）。契約の種類は契約書面で確認。日本で保存・ML処理を固定可（allowlist制）。新版「Gemini for business」（2026-12-09 GA）は現時点でglobalのみ。日本非対応の機能は、管理者が警告を承認して有効化するとグローバル送信<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。Business版は日本に固定不可<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup></li>
-        <li><b>Vertex AI（現Gemini platform）のAPI</b> — ISMAP言明書上は「Vertex AI Platform」として対象<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup>。Tier Bなら全リージョン可</li>
+        <li><b>Vertex AI（現Agent Platform）のAPI</b> — ISMAP言明書上は「Vertex AI Platform」として対象<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup>。Tier Bなら全リージョン可</li>
         <li><b>Gemini Notebook（旧NotebookLM）</b> — 個人版は不可、Workspace版・Enterprise版は条件つきで可（第13章 <span data-toc-target="notebookcmp"></span>）</li>
         <li class="stamp" style="list-style:none; margin-left:-1.3em; padding:4px 12px; background:#F7E6E4; border-radius:8px;">❌ <b>Google AI Studioの素のAPIキー</b>はNG。ISMAPリスト未登録。無料枠は入力が製品改善に使われ、有料でも一時保存・キャッシュが国を問わず行われうる<sup class="cite"><a href="#r13" title="出典一覧 [13] へ移動">[13]</a></sup></li>
       </ul>
@@ -1075,18 +1075,18 @@
     <div class="page-body">
       <div class="eyebrow">12　Geminiの2つの入口（かんたん対照表）</div>
       <h2 class="h2">どちらも「Gemini」ですが別物です：実名の要配慮情報を渡せる環境になりうるのはどちら？</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">名前は似ていますが別の製品です（ISMAP登録も別。契約は書面で確認）。画面で使うGemini Enterpriseを「アプリ」、開発して組み込むAgent Platform（旧Vertex AI）を「開発用」と呼びます。公式名は2026-12に「Gemini for business」「Gemini platform」へ改称（本資料は旧称）。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">別の製品です（ISMAP登録も別。契約は書面で確認）。画面で使うGemini Enterpriseを「アプリ」、開発して組み込むAgent Platform（旧Vertex AI）を「開発用」と呼びます。公式名は2026-12に「Gemini for business」「Gemini platform」へ改称（本資料は旧称）</p>
 
       <div class="cols2" style="margin-top:4px;">
         <div class="vcard">
           <div class="vcard-head"><h3 class="h3">アプリ</h3><div class="tags"><span class="tag accent">Gemini Enterprise</span></div></div>
           <div class="vrow n"><span class="lab" style="width:6.4em;">ひとことで</span><span>職員が画面で使うAIサービス。日常の要約・検索・下書き向け</span></div>
-          <div class="vrow n"><span class="lab" style="width:6.4em;">ISMAP登録</span><span>あり（C26-0114-2）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></span></div>
+          <div class="vrow n"><span class="lab" style="width:6.4em;">ISMAP登録</span><span>あり（C26-0114-2。従来版のみ）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></span></div>
           <p class="model" style="margin:6px 0 1px; font-size:12px;">実名の要配慮情報を渡せる環境になりうるか（本資料の推奨水準）</p>
           <div style="font-size:12.5px; line-height:1.6;"><span class="tag warn">条件つきで可</span>　下の条件を満たす<b>基本機能</b>に限る</div>
           <div style="font-size:12px; font-weight:700; margin-top:5px; color:#1B3E7C;">その条件</div>
           <ul class="ck" style="font-size:12px; margin-top:3px;">
-            <li>従来版のStandard／Plus契約（他の版は未確認。Business版・新版「Gemini for business」は日本に固定できない）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup></li>
+            <li>従来版のStandard／Plus契約（Business版は日本に固定できない。新版「Gemini for business」は現時点でglobalのみ）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup></li>
             <li>担当窓口への問い合わせ（allowlist登録）で日本が有効化済み<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></li>
             <li>日本で処理されない機能・モデルを使わない<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></li>
           </ul>
@@ -1108,7 +1108,7 @@
           <div class="vrow ng" style="margin-top:5px;"><span class="lab" style="width:8.4em;">つまずきやすい点</span><span>指定を間違えると、日本の外になる<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup></span></div>
         </div>
       </div>
-      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など。②〜④は推奨水準）　②DPA：Standard／Plusの契約でCloud DPAが適用されるかは契約書面で確認（Business版は別規約）<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品機能では満たせません</span></div>
+      <div class="vband" style="margin-top:5px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など）。②〜④は推奨水準（法23・25条は別）　②DPA：Standard／Plusの契約でCloud DPAの適用は契約書面で確認（Business版は別規約）<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品機能では満たせません</span></div>
 
       <div class="cols2" style="margin-top:6px;">
         <div class="box stamp" style="padding:10px 14px;">
@@ -1138,7 +1138,7 @@
             <tr><td>正式名・登録</td><td>ISMAP登録名は「Gemini Enterprise (including Agentspace) and Gemini Notebook Enterprise」（C26-0114-2）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup><sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>旧Vertex AI。ISMAP言明書上は「Vertex AI Platform」で、Google Cloud（C21-0004-2）の一部（名称変更後の範囲は未確認）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></td></tr>
             <tr><td>日本での保存・AI処理</td><td>日本（asia-northeast1）を指定すると、アプリが預かるデータの保存とAI処理が、基本機能では日本の範囲。ただし「GA with allowlist」で、Googleの担当窓口への問い合わせが必要<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>AI処理：日本のリージョナルエンドポイントを指定（globalは保証なし）。保存：Agent Platformが預かるデータは選んだロケーションに留まる。自社アプリのDB等（他のGCPサービス）は別<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup>。Gemini 3.5 Flashの日本提供は単一ゾーンのProvisioned Throughput（<span data-toc-target="cost"></span>）<sup class="cite"><a href="#r9" title="出典一覧 [9] へ移動">[9]</a></sup><sup class="cite"><a href="#r10" title="出典一覧 [10] へ移動">[10]</a></sup></td></tr>
             <tr><td>日本で完結しないもの</td><td>Gemini 3.7／3.6 Flash・4系（管理者が警告を承認するとグローバル送信。3.8 Flashは2026年11月12日から日本対応）、Google検索によるグラウンディング、動画生成、AI開発ツールなど<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>Gemini 3.7／3.6 Flash、3.5 Flash-Liteは日本の対応表にない（3.8 Flashは日本に印あり）。globalを指定すると保証なし<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup></td></tr>
-            <tr><td>Tier Cの見立て（推奨水準）</td><td><b>条件を満たせば、技術要件（保存とAI処理が日本）を満たしうる</b>。条件：従来版のStandard／Plus（他の版は未確認。Business版は日本に固定できない<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup>。新版はglobalのみ）、allowlistで日本が有効化済み、日本非対応のモデル・機能を使わない。<b>基本機能に限る</b>（他は機能ごとに確認）</td><td><b>条件を満たせば、技術要件を満たしうる</b>。条件：エンドポイントを日本に指定、日本対応のモデル（3.5 Flashなど）、globalを使わない。データを預かる各サービスの保存先も日本に指定</td></tr>
+            <tr><td>Tier Cの見立て（推奨水準）</td><td><b>条件を満たせば、技術要件（保存とAI処理が日本）を満たしうる</b>。条件：従来版のStandard／Plus（他の版は未確認。Business版は日本に固定できない<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup>。新版は現時点でglobalのみ）、allowlistで日本が有効化済み、日本非対応のモデル・機能を使わない。<b>基本機能に限る</b>（他は機能ごとに確認）</td><td><b>条件を満たせば、技術要件を満たしうる</b>。条件：エンドポイントを日本に指定、日本対応のモデル（3.5 Flashなど）、globalを使わない。データを預かる各サービスの保存先も日本に指定</td></tr>
           </tbody>
         </table>
       </div>
@@ -1154,7 +1154,7 @@
         </div>
         <div class="box accent">
           <h3 class="h3" style="font-size:15px;">どちらでも別に整える項目</h3>
-          <p style="font-size:12px; margin-top:4px;">法が求める場面での本人同意（法28条など）、3省2ガイドライン相当の組織的措置、DPA、ログ設計など、第10章（<span data-toc-target="checklist"></span>）の項目は技術とは別に整えます（法令上の根拠があるのは本人同意。他は推奨水準で、法的保証ではありません）。</p>
+          <p style="font-size:12px; margin-top:4px;">法が求める場面での本人同意（法28条など）、3省2ガイドライン相当の組織的措置、DPA、ログ設計など、第10章（<span data-toc-target="checklist"></span>）の項目は技術とは別に整えます（本人同意は法28条等が根拠。②〜④の具体的な水準は推奨で、法23・25条の義務は別。法的保証ではありません）。</p>
           <p style="font-size:12px; margin-top:4px;"><b>未確認：</b>日本の約束が、基本機能の外の機能にどこまで及ぶか。Notebookの扱いは第13章（<span data-toc-target="notebookdetail"></span>）に整理しました（機械学習処理の記載にGoogle文書内の食い違いがあり、担当窓口への確認が必要）。</p>
         </div>
       </div>
@@ -1306,7 +1306,7 @@
     <div class="page-body">
       <div class="eyebrow">14　Google WorkspaceのGemini（かんたん対照表）</div>
       <h2 class="h2">「Workspaceに入っているGemini」と「Gemini Enterprise」は別物です</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月12日時点。Geminiアプリ（チャット）やGmail・Docsなどで使えるGeminiは、Workspaceの契約（対象の版）に含まれ、含まれる機能は版で異なります<sup class="cite"><a href="#r49" title="出典一覧 [49] へ移動">[49]</a></sup><sup class="cite"><a href="#r51" title="出典一覧 [51] へ移動">[51]</a></sup>。Gemini Enterprise（Standard／Plus）はこの契約に含まれず、別にライセンスの購入が必要です（2026年12月7日より後の新規契約のBusinessは、下のFAQを参照）<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月12日時点。Geminiアプリ（チャット）やGmail・Docsなどで使えるGeminiは、Workspaceの契約（対象の版）に含まれ、含まれる機能は版で異なります<sup class="cite"><a href="#r49" title="出典一覧 [49] へ移動">[49]</a></sup><sup class="cite"><a href="#r51" title="出典一覧 [51] へ移動">[51]</a></sup>。Gemini Enterprise（Standard／Plus）は別製品で、Workspaceに接続して使います（2026年12月7日より後の新規契約のBusinessは、下のFAQを参照）<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
 
       <div class="cols2" style="margin-top:4px;">
         <div class="vcard">
@@ -1325,7 +1325,7 @@
         </div>
         <div class="vcard">
           <div class="vcard-head"><h3 class="h3">別契約のGemini Enterprise</h3><div class="tags"><span class="tag accent">Gemini Enterprise</span></div></div>
-          <div class="vrow n"><span class="lab" style="width:6.4em;">ひとことで</span><span>Workspaceとは別に購入するライセンス（Business／Standard／Plus版）。Workspaceの契約には含まれない<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup></span></div>
+          <div class="vrow n"><span class="lab" style="width:6.4em;">ひとことで</span><span>Workspaceとは別の製品（Business／Standard／Plus版）。Workspaceに接続して使う<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup></span></div>
           <div class="vrow n"><span class="lab" style="width:6.4em;">ISMAP登録</span><span>あり（C26-0114-2）。Workspaceとは別の登録<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></span></div>
           <p class="model" style="margin:6px 0 1px; font-size:12px;">実名の要配慮情報を渡せる環境になりうるか</p>
           <div style="font-size:12.5px; line-height:1.6;">第12章（<span data-toc-target="geminicmp"></span>）の整理のとおり。<b>Standard／Plusの基本機能</b>に限る</div>
@@ -1337,12 +1337,12 @@
           <div class="vrow ng" style="margin-top:5px;"><span class="lab" style="width:8.4em;">つまずきやすい点</span><span>旧アドオン「Gemini Enterprise–Legacy」「Gemini Business–Legacy」とは別物。名前が似ていて混同しやすい（旧アドオンは新規購入が終了）<sup class="cite"><a href="#r51" title="出典一覧 [51] へ移動">[51]</a></sup></span></div>
         </div>
       </div>
-      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など。②〜④は推奨水準）　②DPA：契約書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品の機能では満たせません</span></div>
+      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など）。②〜④は推奨水準（法23・25条は別）　②DPA：契約書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品の機能では満たせません</span></div>
 
       <div class="cols2" style="margin-top:6px;">
         <div class="box stamp" style="padding:10px 14px;">
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">お客様からよくある質問</h3>
-          <p style="font-size:12px; line-height:1.55; margin-top:2px;"><b>「Business Standardなら、Gemini Enterpriseも入っていますよね？」</b><br>Gemini Enterprise（Standard／Plus）は別購入です。12月7日より後の新規契約のBusinessには、「team plan」（追加サービス扱い。データリージョン対象外）が含まれる場合があります<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
+          <p style="font-size:12px; line-height:1.55; margin-top:2px;"><b>「Business Standardなら、Gemini Enterpriseも入っていますよね？」</b><br>Gemini Enterprise（Standard／Plus）は別製品です。12月7日より後の新規契約のBusinessには、「team plan」（追加サービス扱い。データリージョン対象外）が含まれる場合があります<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
         </div>
         <div class="box accent" style="padding:10px 14px;">
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">この比較の位置づけ</h3>
@@ -1425,10 +1425,10 @@
             <li>契約（Cloud規約）とDPAの適用を確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></li>
             <li>管理者が有効化と監査ログを設定。第三者モデルは有効にする前に外国の整理（次頁）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r54" title="出典一覧 [54] へ移動">[54]</a></sup></li>
           </ul>
-          <div class="vrow ng" style="margin-top:5px;"><span class="lab" style="width:8.4em;">つまずきやすい点</span><span>Workspaceには含まれない。Gemini Enterpriseは別購入<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup></span></div>
+          <div class="vrow ng" style="margin-top:5px;"><span class="lab" style="width:8.4em;">つまずきやすい点</span><span>Workspaceには含まれない。team planは別規約で対象外。Gemini Enterpriseは別製品<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup></span></div>
         </div>
       </div>
-      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など。②〜④は推奨水準）　②DPA：契約書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>　③組織的措置　④ログ設計。加えて、Antigravityはファイル変更・コマンド実行・ブラウザ操作を自律的に行うため、入力の範囲がチャットより広くなります。承認設定を保つことを推奨します<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></span></div>
+      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など）。②〜④は推奨水準（法23・25条は別）　②DPA：契約書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>　③組織的措置　④ログ設計。加えて、Antigravityはファイル変更・コマンド実行・ブラウザ操作を自律的に行うため、入力の範囲がチャットより広くなります。承認設定を保つことを推奨します<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></span></div>
 
       <div class="box stamp" style="margin-top:6px; padding:9px 14px;">
         <h3 class="h3" style="font-size:14px; margin-bottom:2px;">AI検索の回答でよくある誤解</h3>
@@ -1478,7 +1478,7 @@
             <li>Workspace Business単独の資格</li>
             <li>AntigravityがGemini EnterpriseのISMAP言明対象範囲に含まれるか（書類に記載なし）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></li>
             <li>第三者モデル（Claude）の、Anthropic側の保持・学習の扱い</li>
-            <li>個人アカウントで「Enable Telemetry」をオフにしたときの、人のレビューの扱い（オフでも提供・安全確保のための利用は続く）</li>
+            <li>個人アカウントで「Enable Telemetry」をオフにしたときのデータの扱い（オフでも提供・安全確保のための利用は続く）</li>
             <li>生成AIが入力を応答出力のためだけに処理する場合の法28条上の扱いは、PPCの資料に示されていない</li>
           </ul>
         </div>
@@ -1518,7 +1518,7 @@
           <div class="vrow ng" style="margin-top:5px;"><span class="lab" style="width:8.4em;">つまずきやすい点</span><span>直販のAPIは、処理地を日本に指定できない（globalかusのみ）<sup class="cite"><a href="#r59" title="出典一覧 [59] へ移動">[59]</a></sup></span></div>
         </div>
       </div>
-      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など。②〜④は推奨水準）　②DPA：契約書面で確認<sup class="cite"><a href="#r55" title="出典一覧 [55] へ移動">[55]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品の機能では満たせません</span></div>
+      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など）。②〜④は推奨水準（法23・25条は別）　②DPA：契約書面で確認<sup class="cite"><a href="#r55" title="出典一覧 [55] へ移動">[55]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品の機能では満たせません</span></div>
 
       <div class="cols2" style="margin-top:6px;">
         <div class="box stamp" style="padding:10px 14px;">
@@ -1610,7 +1610,7 @@
           </ul>
         </div>
       </div>
-      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など。②〜④は推奨水準）　②DPA：契約書面で確認<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品の機能では満たせません</span></div>
+      <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など）。②〜④は推奨水準（法23・25条は別）　②DPA：契約書面で確認<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup>　③組織的措置（3省2ガイドライン相当）　④ログ設計。製品の機能では満たせません</span></div>
 
       <div class="cols2" style="margin-top:6px;">
         <div class="box stamp" style="padding:10px 14px;">
@@ -1650,7 +1650,7 @@
         <div class="box accent" style="padding:9px 14px;">
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">Bで入力する前の確認項目</h3>
           <ul class="ck" style="font-size:12px; margin-top:3px;">
-            <li>法人の版で使い、個人契約で入力しない運用（内規での禁止）</li>
+            <li>法人の版で使い、個人契約で入力しない運用（内規。推奨）</li>
             <li>DPAの締結と、契約主体（OpenAI OpCo, LLC。注文書で別指定がないか）の確認<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup></li>
             <li>ChatGPTは保存を日本にしても処理は国外になる前提で、法28条の整理と同意（個別判断）<sup class="cite"><a href="#r63" title="出典一覧 [63] へ移動">[63]</a></sup><sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></li>
             <li>サーバ所在国等を、本人の知り得る状態に置く</li>
@@ -1753,7 +1753,7 @@
         <div>
           <div class="refs-cat">Google（日本ロケーション・提供終了日）</div>
           <ul class="refs">
-            <li id="r17"><span class="refnum">17.</span> Data residency for Gemini Enterprise（Standard/Plus・Notebook Enterprise、日本ロケーション）／リリースノート 2026-07-06｜Google Cloud — <a href="https://docs.cloud.google.com/gemini/enterprise/docs/locations" target="_blank" rel="noopener noreferrer">…/enterprise/docs/locations</a> ／ <a href="https://docs.cloud.google.com/gemini/enterprise/docs/release-notes" target="_blank" rel="noopener noreferrer">…/release-notes</a></li>
+            <li id="r17"><span class="refnum">17.</span> Data residency for Gemini Enterprise（Standard/Plus・Notebook Enterprise、日本ロケーション）／リリースノート 2026-07-06｜Google Cloud — <a href="https://docs.cloud.google.com/gemini/enterprise/docs/locations" target="_blank" rel="noopener noreferrer">…/enterprise/docs/locations</a> ／ <a href="https://docs.cloud.google.com/gemini/enterprise/docs/release-notes" target="_blank" rel="noopener noreferrer">…/release-notes</a> ／ 新版（Gemini for business）：<a href="https://docs.cloud.google.com/gemini-enterprise/client/enterprise/locations" target="_blank" rel="noopener noreferrer">…/client/enterprise/locations</a></li>
             <li id="r18"><span class="refnum">18.</span> Security and safety features - Gemini Enterprise（Business edition）｜Google公式ヘルプ — <a href="https://support.google.com/g/answer/17140632" target="_blank" rel="noopener noreferrer">support.google.com/g/answer/17140632</a></li>
             <li id="r19"><span class="refnum">19.</span> Choose a geographic location for your data（Workspaceのデータリージョン）｜Google Workspace公式 — <a href="https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data" target="_blank" rel="noopener noreferrer">knowledge.workspace.google.com/…/choose-a-geographic-location…</a></li>
             <li id="r20"><span class="refnum">20.</span> Model versions（Gemini 2.5系の提供終了日）｜Google Cloud公式 — <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions" target="_blank" rel="noopener noreferrer">…/models/model-versions</a></li>
