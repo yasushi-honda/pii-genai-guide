@@ -10,7 +10,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#17233A" />
-<meta name="author" content="ヤススシステム 本田康志" />
+<meta name="author" content="@hy_11" />
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
 <title>個人情報×生成AI 実務ガイド</title>
 <meta name="description" content="介護・福祉分野の民間事業者向けに、生成AIに個人情報を入れてよいかの判定フローと、要配慮個人情報を実名で扱う場合の技術構成を整理した実務資料。公式一次情報に基づく推奨水準で、法的助言ではありません。" />
@@ -25,7 +25,12 @@
 <meta property="og:description" content="介護・福祉分野の民間事業者向けに、生成AIに個人情報を入れてよいかの判定フローと、要配慮個人情報を実名で扱う場合の技術構成を整理した実務資料。公式一次情報に基づく推奨水準で、法的助言ではありません。" />
 <meta property="og:url" content="https://yasushi-honda.github.io/pii-genai-guide/" />
 <meta property="og:locale" content="ja_JP" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://yasushi-honda.github.io/pii-genai-guide/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="個人情報×生成AI 実務ガイド（第1.0版）の表紙" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://yasushi-honda.github.io/pii-genai-guide/og.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -122,7 +127,7 @@
     position:absolute; left:18mm; right:18mm; bottom:7mm;
     display:flex; justify-content:space-between; align-items:baseline;
     border-top:1px solid #E4E8EE; padding-top:4px;
-    font-family:var(--font-mono); font-size:9.5px; color:#9AA7BC; letter-spacing:.02em;
+    font-family:var(--font-mono); font-size:9.5px; color:#5A6B84; letter-spacing:.02em;
   }
   .page-body{ flex:1; max-width:225mm; width:100%; margin-inline:auto; }
   figure svg{ max-width:780px; width:100%; height:auto; display:block; margin-inline:auto; }
@@ -252,13 +257,40 @@
   @media (max-width:900px){
     .page{ width:100%; min-height:auto; padding:24px 18px 56px; }
     .cols2, .cols3, .refs-grid{ grid-template-columns:1fr; }
+    /* 表・図は、はみ出さずに横へスクロールして最後まで読めるようにする（端に影を出して、続きがあると分かるようにする） */
+    .tbl-wrap{
+      overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+      background:
+        linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center / 28px 100% no-repeat local,
+        linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center / 28px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(23,35,58,.22), rgba(23,35,58,0)) left center / 10px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(23,35,58,.22), rgba(23,35,58,0)) right center / 10px 100% no-repeat scroll;
+    }
+    .tbl-wrap table.tbl-dense{ min-width:560px; }
+    .fig-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    figure .fig-scroll svg{ min-width:700px; max-width:none; }
+    .toolbar .tb-note{ display:none; }
   }
+  /* 画面表示のみ: 画面の幅に合わせてページ全体を拡大・縮小する（印刷・PDFには影響しない。幅の指定は下のscriptが --page-zoom に入れる） */
+  @media screen and (min-width:901px){
+    .stack{ zoom:var(--page-zoom, 1); }
+  }
+  .toolbar .tb-pos{ font-variant-numeric:tabular-nums; }
+  .toolbar .tb-pos:empty{ display:none; }
+  h2.h2, h1{ word-break:auto-phrase; }
+  .to-toc{ color:#5A6B84; text-decoration:none; }
+  .to-toc:hover, .to-toc:focus-visible{ color:var(--accent); text-decoration:underline; }
+  .fig-scroll:focus-visible, .tbl-wrap:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  @media print{ .to-toc{ display:none !important; } }
 </style>
 </head>
 <body>
 
-<div class="toolbar">
-  <span>実際の印刷・PDF出力と同じレイアウトで1ページずつ表示しています</span>
+<div class="toolbar" role="navigation" aria-label="資料内の移動">
+  <span class="tb-note">実際の印刷・PDF出力と同じレイアウトで1ページずつ表示しています</span>
+  <span class="tb-pos" id="toolbar-pos" aria-hidden="true"></span>
+  <a href="#sec-toc">目次</a>
+  <a href="#sec-digest">要点</a>
   <a href="/pii-genai-guide/downloads/pii-genai-guide.pdf" download="個人情報-生成AI-実務ガイド.pdf">📄 PDF版をダウンロード</a>
 </div>
 
@@ -274,7 +306,7 @@
       <div class="cover-tags">
         <span class="tag accent">第1.0版・最終確認 2026年12月12日</span>
         <span class="tag accent">一次情報ベース・出典66件</span>
-        <span class="tag accent">発行：ヤススシステム 本田康志（CC BY 4.0）</span>
+        <span class="tag accent">CC BY 4.0</span>
         <span class="tag accent">対象：主に介護・福祉分野の民間事業者（医療は別枠、行政機関等は別途確認）</span>
         <a href="https://yasushi-honda.github.io/pii-genai-guide/" target="_blank" rel="noopener noreferrer" class="tag accent latest-version-link" style="text-decoration:none;">最新版はこちら ↗</a>
       </div>
@@ -324,7 +356,7 @@
         <li><a class="toc-link" href="#sec-chatgptcmp"><span class="tn">17</span><span class="tt">ChatGPT（OpenAI直販）<span class="ts">保存は日本にできても、ChatGPTのAI処理は日本に固定できない</span></span><span class="tp" data-toc-target="chatgptcmp"></span></a></li>
         <li><a class="toc-link" href="#sec-appendixA"><span class="tn">付</span><span class="tt">付録：根拠の強さ・見解が分かれる点・サービス別早見表・名称の対照表</span><span class="tp" data-toc-target="appendixA"></span></a></li>
         <li><a class="toc-link" href="#sec-refs"><span class="tn">—</span><span class="tt">出典一覧<span class="ts">本文中の番号に対応する公式情報源、66件</span></span><span class="tp" data-toc-target="refs"></span></a></li>
-        <li><a class="toc-link" href="#sec-colophon"><span class="tn">—</span><span class="tt">奥付<span class="ts">発行者・版・改訂履歴・利用条件・問い合わせ先</span></span><span class="tp" data-toc-target="colophon"></span></a></li>
+        <li><a class="toc-link" href="#sec-colophon"><span class="tn">—</span><span class="tt">奥付<span class="ts">版・改訂履歴・利用条件・問い合わせ先</span></span><span class="tp" data-toc-target="colophon"></span></a></li>
       </ul>
       <p style="margin-top:6px; font-size:var(--fs-caption); color:#5A6B84;">各社の規約・料金・対応リージョンは頻繁に更新されます。意思決定の直前には、出典一覧のリンクから最新情報を確認してください。</p>
     </div>
@@ -460,7 +492,7 @@
       <p style="margin:8px 0 4px; line-height:1.7;">個人情報保護法は、大きく分けて2つの義務を組織に課しています。この2つは監督する条文も、満たす手段もまったく別物であり、<b>片方を満たしても、もう片方の違反は消えません。</b></p>
 
       <figure style="margin:2px 0;">
-        <svg viewBox="0 0 920 260" role="img" aria-label="安全管理措置と適法な取得・利用は独立した2本の柱であり、両方揃って初めて業務利用に耐えうる図">
+        <div class="fig-scroll"><svg viewBox="0 0 920 260" role="img" aria-label="安全管理措置と適法な取得・利用は独立した2本の柱であり、両方揃って初めて業務利用に耐えうる図">
           <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="currentColor" /></marker></defs>
           <style>.pillar{ fill:#F3F6FA; stroke:#B9C6D6; stroke-width:1.3; } .lbl{ font-size:16.5px; font-weight:700; } .sub{ font-size:14px; opacity:.8; }</style>
           <rect x="30" y="30" width="400" height="180" rx="12" class="pillar" />
@@ -483,7 +515,7 @@
           <line x1="490" y1="120" x2="430" y2="120" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 5" opacity=".55" marker-end="url(#arr1)" />
           <text x="460" y="108" text-anchor="middle" style="font-size:13.5px;" class="mono-t">代替不可</text>
           <text x="460" y="245" text-anchor="middle" style="font-size:16px; font-weight:700;">「アーキテクチャを固めたから要配慮個人情報も安全」は成立しない</text>
-        </svg>
+        </svg></div>
         <figcaption>図1. 個人情報保護法が課す2つの独立した義務。片方（技術）を満たしても他方（法務）の代わりにはならない。</figcaption>
       </figure>
 
@@ -516,7 +548,7 @@
       <p style="margin-top:10px;">「結局、どのレベルから個人情報を入れてよいのか」という疑問に、3段階の質問で答えます。<b>「はい」を辿るほど要件は厳しくなり、要配慮個人情報は最後の質問まで確認します。</b></p>
 
       <figure>
-        <svg viewBox="0 0 900 446" role="img" aria-label="個人を特定できる情報を含むか、要配慮個人情報を含むか、日本国内処理保証と組織対応があるかの3段階判定フロー図">
+        <div class="fig-scroll"><svg viewBox="0 0 900 446" role="img" aria-label="個人を特定できる情報を含むか、要配慮個人情報を含むか、日本国内処理保証と組織対応があるかの3段階判定フロー図">
           <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="currentColor" /></marker></defs>
           <style>.dia{ fill:#F3F6FA; stroke:#B9C6D6; stroke-width:1.3; } .box2{ fill:#F3F6FA; stroke:#B9C6D6; stroke-width:1.3; } .q{ font-size:15.5px; font-weight:700; } .a{ font-size:13.5px; } .edge{ font-size:13.5px; font-weight:700; }</style>
 
@@ -568,7 +600,7 @@
           <text x="760" y="368" text-anchor="middle" class="a" style="font-weight:700; fill:#1F7A5C;">条件つきで利用可</text>
           <text x="760" y="386" text-anchor="middle" class="a">日本ロケーション対応サービス</text>
           <text x="760" y="400" text-anchor="middle" class="a">＋組織的措置（→第7・10章）</text>
-        </svg>
+        </svg></div>
         <figcaption>図2. 個人情報のレベル別判定フロー。DPA＝データ処理契約（第8章で詳述）。3省2ガイドライン＝厚生労働省・総務省・経済産業省が定める医療情報の安全管理ガイドライン群（第3章補足参照）。第2・第3問の要件は法令の最低要件ではなく、本資料が安全側に整理した推奨水準で、実際には法17〜28条の個別の充足が必要。</figcaption>
       </figure>
     </div>
@@ -619,7 +651,7 @@
       <p style="margin-top:6px; font-size:var(--fs-small);"><b>かんたんに言うと：</b>日本のサーバでも、渡す相手が外国の事業者なら、本人の同意が必要になることがあります（個別判断）。</p>
 
       <figure>
-        <svg viewBox="0 0 900 230" style="max-width:620px;" role="img" aria-label="提供先が外国にある第三者に当たる場合、3つの例外いずれかに当てはまらない限り本人の同意が必要という越境移転の判定図">
+        <div class="fig-scroll"><svg viewBox="0 0 900 230" style="max-width:620px;" role="img" aria-label="提供先が外国にある第三者に当たる場合、3つの例外いずれかに当てはまらない限り本人の同意が必要という越境移転の判定図">
           <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="currentColor" /></marker></defs>
           <rect x="10" y="75" width="190" height="76" rx="10" fill="#F3F6FA" stroke="#B9C6D6" />
           <text x="105" y="100" text-anchor="middle" style="font-size:14px; font-weight:700;">提供先が外国に</text><text x="105" y="118" text-anchor="middle" style="font-size:14px; font-weight:700;">ある第三者</text>
@@ -646,7 +678,7 @@
           <rect x="650" y="144" width="250" height="66" rx="10" fill="#F7E6E4" stroke="#A8332E" />
           <text x="775" y="168" text-anchor="middle" style="font-size:15px; font-weight:700; fill:#A8332E;">越境移転への本人同意が必要</text>
           <text x="775" y="188" text-anchor="middle" style="font-size:13px; opacity:.85;">米国は①の同等水準国に該当しない</text>
-        </svg>
+        </svg></div>
         <figcaption>図3. 個人情報保護法28条の判定構造<sup class="cite"><a href="#r1" title="出典一覧 [1] へ移動">[1]</a></sup>。ISMAP登録や安全管理措置（法23条）の充足は、この論点の根拠にならない。※GDPR等に服する提供先に限る。</figcaption>
       </figure>
 
@@ -712,7 +744,7 @@
       </div>
 
       <figure>
-        <svg viewBox="0 0 900 240" style="max-width:600px;" role="img" aria-label="GoogleはGCP・Workspace・Gemini Enterpriseの3つが別々のISMAP登録番号を持つのに対し、AWSはBedrockを含む単一登録である比較図">
+        <div class="fig-scroll"><svg viewBox="0 0 900 240" style="max-width:600px;" role="img" aria-label="GoogleはGCP・Workspace・Gemini Enterpriseの3つが別々のISMAP登録番号を持つのに対し、AWSはBedrockを含む単一登録である比較図">
           <text x="20" y="24" style="font-size:15px; font-weight:700; opacity:.75;">Google（3層・別々の登録）</text>
           <rect x="20" y="38" width="160" height="86" rx="10" fill="#F3F6FA" stroke="#B9C6D6" />
           <text x="100" y="70" text-anchor="middle" style="font-size:14.5px; font-weight:700;">Google Cloud</text>
@@ -736,7 +768,7 @@
 
           <text x="20" y="200" style="font-size:15px;">個々の生成AIモデル自体は、基盤の「生成AI開発基盤」を言明対象に含めて登録した場合に限り、</text>
           <text x="20" y="222" style="font-size:15px;">別途登録不要（ISMAP運営主体の公式見解）。生成AI特有のリスクは事業者側で別途措置が必要。</text>
-        </svg>
+        </svg></div>
         <figcaption>図4. Google関連は3つの独立した登録番号に分かれる一方、AWSはBedrockを含む単一登録<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup><sup class="cite"><a href="#r7" title="出典一覧 [7] へ移動">[7]</a></sup><sup class="cite"><a href="#r8" title="出典一覧 [8] へ移動">[8]</a></sup>。個々のモデルは、生成AI開発基盤を言明対象範囲に含めて登録した場合に限り別途登録不要で、生成AI特有のリスクは事業者側で別途措置が必要という点がISMAP運営主体の公式見解<sup class="cite"><a href="#r6" title="出典一覧 [6] へ移動">[6]</a></sup>。</figcaption>
       </figure>
 
@@ -865,7 +897,7 @@
       <p style="margin-top:10px;">自社アプリにAIを組み込む場合に費用面で最も現実的なのは、Google Cloudを維持しつつ、生成・要約・音声文字起こしをAmazon Bedrockに任せるハイブリッド構成が標準です。<b>AI OCRのみ例外</b>で自前ホスティングです。要約・長文の下書き・音声文字起こしも、Cloud RunのCPU・日本リージョンで自前運用する選択肢があります（検証結果は<span data-toc-target="localai"></span>）。入力はモデル事業者に渡らず、人の確認が前提です<sup class="cite"><a href="#r-dagger" title="出典一覧 [†] へ移動">[†]</a></sup>。基盤はGoogle Cloudのままで、国外法の適用可能性等は別途確認します<sup class="cite"><a href="#r24" title="出典一覧 [24] へ移動">[24]</a></sup><sup class="cite"><a href="#r-dagger" title="出典一覧 [†] へ移動">[†]</a></sup>。</p>
 
       <figure>
-        <svg viewBox="0 0 780 298" style="max-width:700px;" role="img" aria-label="利用者からCloud Runで受け付け、保存はFirestore、OCRは自前ホスティング（PaddleOCR）、生成・要約・音声は標準ではAmazon BedrockとTranscribe、要約・音声文字起こし・長文の下書きの自前運用（Sarashina・Whisper・Gemma）は任意、と振り分けるアーキテクチャ図">
+        <div class="fig-scroll"><svg viewBox="0 0 780 298" style="max-width:700px;" role="img" aria-label="利用者からCloud Runで受け付け、保存はFirestore、OCRは自前ホスティング（PaddleOCR）、生成・要約・音声は標準ではAmazon BedrockとTranscribe、要約・音声文字起こし・長文の下書きの自前運用（Sarashina・Whisper・Gemma）は任意、と振り分けるアーキテクチャ図">
           <defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="currentColor" /></marker></defs>
           <rect x="300" y="10" width="180" height="48" rx="8" fill="#F3F6FA" stroke="#B9C6D6" />
           <text x="390" y="39" text-anchor="middle" style="font-size:13px; font-weight:700;">利用者</text>
@@ -895,7 +927,7 @@
           <text x="650" y="224" text-anchor="middle" style="font-size:13px; font-weight:700;">Amazon Bedrock／Transcribe</text>
           <text x="650" y="242" text-anchor="middle" style="font-size:11.5px; opacity:.8;">生成・要約／音声（標準）</text>
           <text x="650" y="258" text-anchor="middle" style="font-size:11.5px; opacity:.8;">日本国内に限定して利用</text>
-        </svg>
+        </svg></div>
         <figcaption>図5. データの保存・AI処理は常に日本国内に閉じる。OCRは自前ホスティング（要約・音声文字起こし・長文の下書きの自前運用は任意）、生成・要約はAmazon Bedrock（日本国内限定の推論プロファイルを指定<sup class="cite"><a href="#r21" title="出典一覧 [21] へ移動">[21]</a></sup><sup class="cite"><a href="#r22" title="出典一覧 [22] へ移動">[22]</a></sup>）、音声はAWS Transcribe（日本のリージョンを指定）が標準。一括処理は入力用S3が要り、出力先未指定だとAWS管理のバケットに最大90日残る<sup class="cite"><a href="#r37" title="出典一覧 [37] へ移動">[37]</a></sup>ため、S3も東京に置く。クラウド間はキーレス認証。</figcaption>
       </figure>
 
@@ -1262,7 +1294,7 @@
       <h2 class="h2">同じ名前でも版で別物：Tier A / B / C のどこまで使えるか</h2>
       <p style="margin-top:6px; font-size:var(--fs-small);">資料を読み込ませて質問・要約できるGoogleのAIノートです。Enterprise版は2026年7月16日に「Gemini Notebook Enterprise」へ改称（名称の対照は<a href="#sec-appendixD"><span data-toc-target="appendixD"></span></a>）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。<b>アカウントの種類</b>で規約・保存・人の目の扱いが変わります（2026年12月12日時点、本資料の推奨水準）。プラン別は<span data-toc-target="notebookplans"></span>。</p>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:6px;">
+      <div class="cols3" style="margin-top:6px;">
         <div class="vcard">
           <div class="vcard-head"><h3 class="h3" style="font-size:15px;">個人アカウント版</h3></div>
           <div class="vrow n"><span class="lab" style="width:5.2em;">規約</span><span>Google利用規約（無料も有料プランも同じ）<sup class="cite"><a href="#r39" title="出典一覧 [39] へ移動">[39]</a></sup></span></div>
@@ -2003,15 +2035,15 @@
       <h2 class="h2" style="font-size:22px;">個人情報×生成AI 実務ガイド　第1.0版</h2>
       <div class="cols2" style="margin-top:8px;">
         <div class="box">
-          <h3 class="h3">発行</h3>
-          <p style="font-size:13px; line-height:1.8;"><b>発行者</b>：ヤススシステム 本田康志<br><b>版</b>：第1.0版（2026年12月12日時点の公式一次情報）。これ以前の版には、版番号を付けていません<br><b>最新版</b>：<a href="https://yasushi-honda.github.io/pii-genai-guide/" target="_blank" rel="noopener noreferrer">yasushi-honda.github.io/pii-genai-guide</a></p>
+          <h3 class="h3">版・最新版</h3>
+          <p style="font-size:13px; line-height:1.8;"><b>版</b>：第1.0版（2026年12月12日時点の公式一次情報）。これ以前の版には、版番号を付けていません<br><b>最新版</b>：<a href="https://yasushi-honda.github.io/pii-genai-guide/" target="_blank" rel="noopener noreferrer">yasushi-honda.github.io/pii-genai-guide</a><br><span style="font-size:11px; color:#5A6B84;">X：<a href="https://x.com/hy_11" target="_blank" rel="noopener noreferrer">@hy_11</a></span></p>
           <h3 class="h3" style="margin-top:10px;">問い合わせ先</h3>
           <p style="font-size:13px; line-height:1.8;">誤り・古くなった記述のご指摘は、公開の<a href="https://github.com/yasushi-honda/pii-genai-guide/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>へお寄せください。公開の場所のため、<b>個人情報、個別の相談、非公開にしたい内容は書かないでください</b>。</p>
         </div>
         <div class="box">
           <h3 class="h3">利用条件（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</h3>
-          <p style="font-size:13px; line-height:1.8;">本資料の本文・図表・PDF（筆者が作成した部分）は、<b>出典を表示すれば</b>、転載・改変・商用利用ができます。改変した場合は、その旨を示してください。</p>
-          <p style="font-size:12.5px; line-height:1.7; margin-top:6px;"><b>表示の例</b>：「個人情報×生成AI 実務ガイド（第1.0版）」ヤススシステム 本田康志、CC BY 4.0、https://yasushi-honda.github.io/pii-genai-guide/</p>
+          <p style="font-size:13px; line-height:1.8;">本資料の本文・図表・PDF（筆者が作成した部分）は、<b>出典（資料名とURL）を表示すれば</b>、転載・改変・商用利用ができます。改変した場合は、その旨を示してください。</p>
+          <p style="font-size:12.5px; line-height:1.7; margin-top:6px;"><b>表示の例</b>：「個人情報×生成AI 実務ガイド（第1.0版）」、CC BY 4.0、https://yasushi-honda.github.io/pii-genai-guide/</p>
           <p style="font-size:12.5px; line-height:1.7; margin-top:6px;">引用している第三者の文書、各社の名称・ロゴ等の権利は、各権利者に帰属し、この許諾の対象外です。リポジトリ内のスクリプト（scripts/）は、資料の制作・検査用の補助で、この許諾の対象外です。</p>
         </div>
       </div>
@@ -2056,6 +2088,47 @@
     var n = pageIndexByToc[el.getAttribute('data-toc-num')];
     el.textContent = n ? String(n) : '';
   });
+
+  // ---- 画面表示のための補助（印刷・PDFの組版には影響しない） ----
+  // 各ページの下に「目次へ」を足す（印刷では非表示にする）
+  pages.forEach(function(p, i){
+    if (i < 2) return;
+    var f = p.querySelector('.page-footer');
+    var pn = f && f.querySelector('.pn');
+    if (!pn) return;
+    var a = document.createElement('a');
+    a.className = 'to-toc'; a.href = '#sec-toc'; a.textContent = '↑ 目次';
+    f.insertBefore(a, pn);
+  });
+  // 画面の幅に合わせてページ全体を拡大・縮小する（900px以下は、ページが画面幅に流れるレイアウトのため対象外）
+  var root = document.documentElement;
+  function fitPages(){
+    var w = window.innerWidth;
+    if (w > 900) { root.style.setProperty('--page-zoom', Math.min(1.3, w / 1155).toFixed(3)); }
+    else { root.style.removeProperty('--page-zoom'); }
+  }
+  // 横にスクロールする表・図は、キーボードでも操作できるようにする
+  function markScrollers(){
+    document.querySelectorAll('.tbl-wrap, .fig-scroll').forEach(function(el){
+      var wide = el.scrollWidth > el.clientWidth + 1;
+      if (wide) {
+        el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', el.classList.contains('fig-scroll') ? '図（横にスクロールできます）' : '表（横にスクロールできます）');
+      } else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+    });
+  }
+  fitPages(); markScrollers();
+  window.addEventListener('resize', function(){ fitPages(); markScrollers(); });
+  // ツールバーに、いま見ているページを出す
+  var pos = document.getElementById('toolbar-pos');
+  if (pos && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) pos.textContent = 'p.' + (pages.indexOf(e.target) + 1) + ' / ' + pages.length;
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    pages.forEach(function(p){ io.observe(p); });
+  }
 })();
 </script>
 
