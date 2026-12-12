@@ -29,3 +29,7 @@ pnpm-debug.log*
 
 # Serena (local code-intel cache)
 .serena/
+
+# Python
+__pycache__/
+*.pyc
