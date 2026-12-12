@@ -25,14 +25,17 @@ def load_pages():
     pages = []
     for attrs, body in re.findall(r'<section class="page"([^>]*)>(.*?)</section>', h, flags=re.S):
         m = re.search(r'\bid="([^"]+)"', attrs)
+        k = re.search(r'\bdata-toc="([^"]+)"', attrs)
         t = re.search(r"<h2[^>]*>(.*?)</h2>", body, flags=re.S)
         title = re.sub(r"<[^>]+>", "", t.group(1)).strip() if t else ""
-        pages.append((m.group(1) if m else "-", title, body))
+        pages.append((m.group(1) if m else "-", title, body, k.group(1) if k else None))
     return pages
 
 
-def to_text(body):
+def to_text(body, toc):
     b = re.sub(r"<(script|style).*?</\1>", "", body, flags=re.S)
+    # 本文のJSが後から埋める「p.N」（data-toc-target）を、公開資料と同じ規則で解決する
+    b = re.sub(r'<span data-toc-target="([^"]+)"></span>', lambda m: "p.%d" % toc[m.group(1)] if m.group(1) in toc else "p.?", b)
     b = re.sub(r"<(br|/p|/li|/tr|/div|/h[1-6]|/figcaption)[^>]*>", "\n", b)
     b = re.sub(r"<[^>]+>", " ", b)
     b = html.unescape(b)
@@ -42,12 +45,14 @@ def to_text(body):
 
 def resolve(args, pages):
     want = []
-    ids = {pid: i + 1 for i, (pid, _, _) in enumerate(pages) if pid != "-"}
+    ids = {pid: i + 1 for i, (pid, _, _, _) in enumerate(pages) if pid != "-"}
     for a in args:
         if re.fullmatch(r"\d+", a):
             want.append(int(a))
         elif re.fullmatch(r"\d+-\d+", a):
             lo, hi = map(int, a.split("-"))
+            if not (1 <= lo <= hi <= len(pages)):
+                sys.exit("ページ範囲が不正: %s（1〜%d、小さい方を先に）" % (a, len(pages)))
             want.extend(range(lo, hi + 1))
         elif a in ids:
             want.append(ids[a])
@@ -63,13 +68,14 @@ def main(argv):
     pages = load_pages()
     if not argv or argv == ["--list"]:
         print("全%dページ" % len(pages))
-        for i, (pid, title, _) in enumerate(pages, 1):
+        for i, (pid, title, _, _) in enumerate(pages, 1):
             print("p.%d\t%s\t%s" % (i, pid, title[:60]))
         return
+    toc = {k: i + 1 for i, (_, _, _, k) in enumerate(pages) if k}
     for n in resolve(argv, pages):
-        pid, title, body = pages[n - 1]
+        pid, title, body, _ = pages[n - 1]
         print("===== p.%d %s =====" % (n, pid))
-        print(to_text(body))
+        print(to_text(body, toc))
         print()
 
 
