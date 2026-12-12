@@ -7,7 +7,7 @@
 3. href="#..." の参照先 id が存在する
 4. リンクの中に data-toc-target がある場合、そのリンクの href が指すページの data-toc と一致する
    （表示される「p.N」と、飛ぶ先のページが食い違わない）
-5. 手書きの「p.N」が本文に残っていない（ページ番号は data-toc-target / data-toc-num で自動生成する）
+5. 手書きの「p.N」（P.・全角・「pp.」の書き方、title・aria-label・alt の属性を含む）が本文に残っていない（ページ番号は data-toc-target / data-toc-num で自動生成する）
 6. 出典の参照 href="#rN" の参照先が存在し、本文から一度も参照されない出典が、許可リスト（理由つき）以外にない
 
 使い方（リポジトリのルートで）: python3 -I scripts/check-deck-links.py [HTMLのパス。省略時は public/index.html]
@@ -28,7 +28,7 @@ def main():
     h = DECK.read_text(encoding="utf-8")
     errors = []
 
-    pages = re.findall(r'<section class="page"([^>]*)>(.*?)</section>', h, flags=re.S)
+    pages = re.findall(r'<section\b([^>]*\bclass="page"[^>]*)>(.*?)</section>', h, flags=re.S)
     toc_keys = []
     for attrs, _ in pages:
         k = re.search(r'\bdata-toc="([^"]+)"', attrs)
@@ -66,10 +66,13 @@ def main():
         if tgt and m.group(1) in page_of_id and page_of_id[m.group(1)] != tgt.group(1):
             errors.append("リンクの表示と参照先が食い違い: href=#%s の中身は %s" % (m.group(1), tgt.group(1)))
 
-    # 手書きの p.N（タグの属性・span の中身を除いた本文テキスト）
+    # 手書きのページ参照（p.12・P.12・ｐ．12・p. 12・pp.12）。本文テキストと、読み上げ・ツールチップの属性（title・aria-label・alt）を見る
+    pat = re.compile(r"[pPｐＰ]{1,2}[.．]\s*[0-9０-９]+")
     text = re.sub(r"<[^>]+>", " ", body)
-    for m in re.finditer(r"p\.\d+", text):
-        errors.append("手書きの p.N が残っています: %s（%s）" % (m.group(), text[max(0, m.start() - 15):m.end() + 10].replace("\n", " ")))
+    attrs = " ".join(re.findall(r'\b(?:title|aria-label|alt)="([^"]*)"', body))
+    for src, label in ((text, "本文"), (attrs, "属性")):
+        for m in pat.finditer(src):
+            errors.append("手書きのページ参照が残っています（%s）: %s（%s）" % (label, m.group(), src[max(0, m.start() - 15):m.end() + 10].replace("\n", " ")))
 
     cited = set(re.findall(r'href="#r(\d+)"', body))
     listed = set(re.findall(r'<li id="r(\d+)"', body))

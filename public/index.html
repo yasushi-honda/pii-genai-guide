@@ -337,15 +337,15 @@
       <div class="cols3" style="margin-top:6px;">
         <div class="box accent">
           <h3 class="h3">① 「守る」と「扱ってよいか」は別の義務</h3>
-          <p style="font-size:13px; line-height:1.8;">「ISMAP登録済み」「学習に使われない」は、データを守る仕組み（法23条）の話です。利用目的の特定・通知、要配慮個人情報の取得の同意、外国にある第三者への提供の同意などは別に満たす必要があり、技術だけでは代わりになりません。<br>→ <a href="#sec-pillars">第1章 <span data-toc-target="pillars"></span></a>・<a href="#sec-crossborder">第3章 <span data-toc-target="crossborder"></span></a></p>
+          <p style="font-size:12.5px; line-height:1.7;">「ISMAP登録済み」「学習に使われない」は、データを守る仕組み（法23条）の話です。利用目的の特定・通知、要配慮個人情報の取得の同意、外国にある第三者への提供の同意などは別に満たす必要があり、技術だけでは代わりになりません。<br>→ <a href="#sec-pillars">第1章 <span data-toc-target="pillars"></span></a>・<a href="#sec-crossborder">第3章 <span data-toc-target="crossborder"></span></a></p>
         </div>
         <div class="box accent">
           <h3 class="h3">② 3つの質問で、入れてよい水準を決める</h3>
-          <p style="font-size:13px; line-height:1.8;"><b>質問1</b> 個人を特定できる情報か。いいえなら匿名化データ（Tier A）。<br><b>質問2</b> 要配慮個人情報（病歴・障害・犯罪歴等）か。いいえなら通常の個人情報（Tier B）。<br><b>質問3</b> 保存とAI処理の両方が日本国内で完結し、3省2ガイドライン相当の組織的措置まで整っているか。はいなら条件つき（Tier C）、いいえなら使いません。<br>→ <a href="#sec-flow">第2章 <span data-toc-target="flow"></span></a></p>
+          <p style="font-size:12.5px; line-height:1.7;"><b>質問1</b> 個人を特定できる情報か。いいえなら匿名化データ（Tier A。組み合わせでの再識別を確認のうえ）。<br><b>質問2</b> 要配慮個人情報（病歴・障害・犯罪歴等）か。いいえなら通常の個人情報（Tier B）。<br><b>質問3</b> 保存とAI処理の両方が日本国内で完結し、3省2ガイドライン相当の組織的措置まで整っているか。はいなら条件つき（Tier C）、いいえなら利用を控えます。<br>→ <a href="#sec-flow">第2章 <span data-toc-target="flow"></span></a></p>
         </div>
         <div class="box accent">
           <h3 class="h3">③ 実名の要配慮情報は、技術と法務の両方が前提</h3>
-          <p style="font-size:13px; line-height:1.8;">Tier Cの技術構成を整えても、同意・委託先との契約・安全管理措置などの法務対応が残ります。「ここまで整えば入力してよい前提環境」の必要条件は、チェックリストにまとめています。<br>→ <a href="#sec-tierc">第7章 <span data-toc-target="tierc"></span></a>・<a href="#sec-legal">第8章 <span data-toc-target="legal"></span></a>・<a href="#sec-checklist">第10章 <span data-toc-target="checklist"></span></a></p>
+          <p style="font-size:12.5px; line-height:1.7;">Tier Cの技術構成を整えても、同意・委託先との契約・安全管理措置などの法務対応が残ります。「ここまで整えば入力してよい前提環境」の必要条件は、チェックリストにまとめています。<br>→ <a href="#sec-tierc">第7章 <span data-toc-target="tierc"></span></a>・<a href="#sec-legal">第8章 <span data-toc-target="legal"></span></a>・<a href="#sec-checklist">第10章 <span data-toc-target="checklist"></span></a></p>
         </div>
       </div>
 
@@ -358,7 +358,7 @@
           <tr><td><span class="tag stamp">C</span> 要配慮個人情報（実名）</td><td>ケース記録の要約、相談面談音声の議事録、書類のAI OCR化</td><td>Bの要件に加え、保存とAI処理が日本国内に完全に閉じること、APIキーレス認証、3省2ガイドライン相当の組織的措置（<a href="#sec-tiers">第5章 <span data-toc-target="tiers"></span></a>）</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:6px; font-size:var(--fs-caption); color:#5A6B84;">表の技術要件は本資料の推奨水準です。本人の同意など法令が求める事項（法17〜28条）は、これとは別に必要です。質問3の「はい」は、保存とAI処理の両方が日本国内に閉じていることを、サービス・版ごとに確認できた場合に限ります（国内保存だけで、AI処理の場所が未確認なら「はい」と読みません）。</p>
+      <p style="margin-top:6px; font-size:var(--fs-caption); color:#5A6B84;">表の技術要件は本資料の推奨水準です。本人の同意など法令が求める事項（法17〜28条）は、これとは別に必要です。質問3の「はい」は、保存とAI処理の両方が日本国内に閉じていることを、サービス・版ごとに確認できた場合に限ります（国内保存だけで、AI処理の場所が未確認なら「はい」とは読みません）。</p>
     </div>
     <div class="page-footer"><span>要点 ①　結論と判定</span><span class="pn"></span></div>
   </section>
