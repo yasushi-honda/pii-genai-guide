@@ -6,12 +6,13 @@ PDF の物理ページ番号（表紙＝1、目次＝2。scripts/deck-text.py �
 それ以降の参照が 1 つずつ（挿入ページ数ぶん）ずれる。
 
 何を振り直すか（許可リスト方式。行の形式だけで判定しない）:
-- 台帳: 冒頭の概要行、主張の表（§1〜§12・§16・§19・§22・§23・§27〜§29・§35 の表の行）、
-  現行の記述（§1〜§11・§16・§35 の表以外の行）。
+- 台帳: 冒頭の概要行（「対象: 公開資料」で始まる行）、主張の表（§1〜§12・§16・§19・§22・§23・§27〜§29・§35・§36 の表の行）、
+  現行の記述（§1〜§11・§16・§35 の表以外の行）。1行に現行と履歴が混ざるときは、現行を先に書き、履歴を
+  「（履歴: …）」に続ける（この区切りより後ろは振り直さない）。
 - 論点シート: 「資料の扱い」など現行の参照の行。
 何を振り直さないか（履歴。当時のページのまま残す。台帳冒頭の注記の方針）:
-- 日付つきの検証記録の節（§13〜§15・§17・§18・§20・§21・§24〜§26・§30〜§34）。
-- 論点シートの履歴文（「2026-10-29にp.22を…揃えた」の行）。
+- 日付つきの検証記録の節（§13〜§15・§17・§18・§20・§21・§24〜§26・§30〜§34）と、§36 の表以外の文章（挿入の履歴）。
+- 論点シートの履歴文（「2026-10-29にp.22を…揃えた」の行）、先頭の再実行防止の目印（<!-- page-refs -->）。
 - 資料の本文ページを指さない参照（ガイダンス等の出典PDF側のページ。除外する形は EXTERNAL_BEFORE）。
 
 使い方（リポジトリのルートで）:
@@ -32,12 +33,13 @@ README = ROOT / "README.md"
 
 # 台帳の節番号 → 振り直す範囲
 LEDGER_TABLE_SECTIONS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 19, 22, 23, 27, 28, 29, 35}
-LEDGER_TEXT_SECTIONS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 35}
+LEDGER_TEXT_SECTIONS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 35}  # §36 は ledger_scope で別に扱う
 # 資料の本文ページではない参照（出典PDF側のページ）の目印。台帳の「ガイダンス Ⅰ-3（p.2）」の形だけを除外する。
 # 「ガイダンス」「Q&A」などの語が近くにあるだけでは除外しない（本文のページを指す参照が多いため）。
 EXTERNAL_BEFORE = re.compile(r"ガイダンス\s*[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ][^|。]{0,15}$")
-# 台帳で、現行の対応と「当時のページ」の履歴が同じ行に混ざっている行（文言で指定）。自動では触らず、手で直す。
-LEDGER_MANUAL_MARKERS = ("当時はp.27", "**ページ**: 付録A＝p.33")
+# 1行の中に、現行の参照と履歴が混ざるときの区切り。この文字列より後ろは履歴として、振り直さない。
+# 台帳・論点シートに、現行の参照を先に、履歴を「（履歴: …）」に書く（手順書 §7）。
+HISTORY_SPLIT = "（履歴:"
 # 論点シートで、履歴を述べる行（行番号ではなく、文言で指定する）
 LEGAL_HISTORY_MARKERS = ("2026-10-29にp.22を",)
 
@@ -59,8 +61,11 @@ def process_line(line, at, by):
     """1行の p.N を振り直す。戻り値: (新しい行, [(前, 後)...], [除外した参照...])"""
     changes, skipped = [], []
 
+    cut = line.find(HISTORY_SPLIT)
+    cut = len(line) if cut < 0 else cut
+
     def repl(m):
-        if is_external(line, m.start()):
+        if m.start() >= cut or is_external(line, m.start()):
             skipped.append(m.group())
             return m.group()
         new = shift_ref(m.group(), at, by)
@@ -79,12 +84,14 @@ def ledger_scope(lines):
         if m:
             sec = int(m.group(1))
         is_table = line.startswith("|")
-        if any(mk in line for mk in LEDGER_MANUAL_MARKERS):
+        if line.startswith("<!--"):
             out.append(False)
-        elif i == 3:  # 冒頭の概要行（付録A〜Cのページ等）
+        elif line.startswith("対象: 公開資料"):  # 概要行（付録A〜Cのページ等）。行番号でなく、先頭の語で探す
             out.append(True)
         elif sec is None:
             out.append(False)
+        elif sec == 36:  # 要点ページの対応表: 表の行は現行の参照。表以外の文章は、挿入の履歴なので対象外
+            out.append(is_table)
         elif is_table:
             out.append(sec in LEDGER_TABLE_SECTIONS)
         else:
@@ -97,7 +104,7 @@ def legal_scope(lines):
 
 
 def readme_scope(lines):
-    return [True for _ in lines]
+    return [not line.startswith("<!--") for line in lines]
 
 
 def marker(at, by, date):
@@ -123,7 +130,7 @@ def run(path, scope_fn, at, by, date, apply):
             total += len(changes)
             report.append((i + 1, changes))
         for s in skipped:
-            report.append((i + 1, [(s, "（除外: 出典側のページ）")]))
+            report.append((i + 1, [(s, "（除外: 履歴、または出典PDF側のページ）")]))
     for ln, ch in report:
         print("%s:%d  %s" % (path.name, ln, " / ".join("%s → %s" % c for c in ch)))
     print("== %s: 振り直し %d 件、除外 %d 件" % (path.name, total, skipped_total))
