@@ -254,10 +254,10 @@
     .page{ box-shadow:none; margin:0; page-break-after:always; break-after:page; }
     .page:last-of-type{ page-break-after:auto; break-after:auto; }
   }
-  @media (max-width:900px){
+  /* 画面の幅が、A4の1ページの幅（1123px）に余白を足した値より狭いときは、ページを画面の幅に流す（画面のみ。印刷・PDFには適用しない）。
+     ブラウザの拡大を打ち消さないよう、拡大縮小はしない */
+  @media screen and (max-width:1160px){
     .page{ width:100%; min-height:auto; padding:24px 18px 56px; }
-    .cols2, .cols3, .refs-grid{ grid-template-columns:1fr; }
-    /* 表・図は、はみ出さずに横へスクロールして最後まで読めるようにする（端に影を出して、続きがあると分かるようにする） */
     .tbl-wrap{
       overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
       background:
@@ -266,14 +266,14 @@
         radial-gradient(farthest-side at 0 50%, rgba(23,35,58,.22), rgba(23,35,58,0)) left center / 10px 100% no-repeat scroll,
         radial-gradient(farthest-side at 100% 50%, rgba(23,35,58,.22), rgba(23,35,58,0)) right center / 10px 100% no-repeat scroll;
     }
-    .tbl-wrap table.tbl-dense{ min-width:560px; }
     .fig-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  }
+  @media screen and (max-width:900px){
+    .cols2, .cols3, .refs-grid{ grid-template-columns:1fr; }
+    /* 狭い画面では、密な表と図に最小の幅を持たせ、横へスクロールして最後まで読めるようにする */
+    .tbl-wrap table.tbl-dense{ min-width:560px; }
     figure .fig-scroll svg{ min-width:700px; max-width:none; }
     .toolbar .tb-note{ display:none; }
-  }
-  /* 画面表示のみ: 画面の幅に合わせてページ全体を拡大・縮小する（印刷・PDFには影響しない。幅の指定は下のscriptが --page-zoom に入れる） */
-  @media screen and (min-width:901px){
-    .stack{ zoom:var(--page-zoom, 1); }
   }
   .toolbar .tb-pos{ font-variant-numeric:tabular-nums; }
   .toolbar .tb-pos:empty{ display:none; }
@@ -2100,13 +2100,6 @@
     a.className = 'to-toc'; a.href = '#sec-toc'; a.textContent = '↑ 目次';
     f.insertBefore(a, pn);
   });
-  // 画面の幅に合わせてページ全体を拡大・縮小する（900px以下は、ページが画面幅に流れるレイアウトのため対象外）
-  var root = document.documentElement;
-  function fitPages(){
-    var w = window.innerWidth;
-    if (w > 900) { root.style.setProperty('--page-zoom', Math.min(1.3, w / 1155).toFixed(3)); }
-    else { root.style.removeProperty('--page-zoom'); }
-  }
   // 横にスクロールする表・図は、キーボードでも操作できるようにする
   function markScrollers(){
     document.querySelectorAll('.tbl-wrap, .fig-scroll').forEach(function(el){
@@ -2117,17 +2110,23 @@
       } else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
     });
   }
-  fitPages(); markScrollers();
-  window.addEventListener('resize', function(){ fitPages(); markScrollers(); });
-  // ツールバーに、いま見ているページを出す
+  markScrollers();
+  window.addEventListener('resize', markScrollers);
+  // ツールバーに、いま見ているページを出す（画面の上から40%の位置の線が、どのページにあるかで決める。スクロールの向きによらない）
   var pos = document.getElementById('toolbar-pos');
-  if (pos && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) pos.textContent = 'p.' + (pages.indexOf(e.target) + 1) + ' / ' + pages.length;
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    pages.forEach(function(p){ io.observe(p); });
+  if (pos) {
+    var ticking = false;
+    var updatePos = function(){
+      var y = window.innerHeight * 0.4, cur = 0;
+      for (var i = 0; i < pages.length; i++) {
+        if (pages[i].getBoundingClientRect().top <= y) cur = i; else break;
+      }
+      pos.textContent = 'p.' + (cur + 1) + ' / ' + pages.length;
+      ticking = false;
+    };
+    window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; window.requestAnimationFrame(updatePos); } }, { passive: true });
+    window.addEventListener('resize', updatePos);
+    updatePos();
   }
 })();
 </script>
