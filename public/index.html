@@ -204,7 +204,7 @@
   .toc-list .tp{ font-family:var(--font-mono); color:#5A6B84; font-size:12.5px; }
   .toc-list a.toc-link{ display:flex; align-items:baseline; gap:10px; flex:1; color:inherit; text-decoration:none; }
   .toc-list a.toc-link:hover .tt, .toc-list a.toc-link:focus-visible .tt{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
-  .page, ul.refs li, #r-dagger{ scroll-margin-top:60px; }
+  .page, ul.refs li, #r-dagger{ scroll-margin-top:calc(var(--toolbar-h, 52px) + 8px); }
   sup.cite a:hover, sup.cite a:focus-visible{ color:var(--accent); text-decoration:underline; }
   ul.refs li:target, #r-dagger:target{ background:#FFF6D6; box-shadow:0 0 0 4px #FFF6D6; border-radius:4px; }
 
@@ -278,10 +278,14 @@
   .toolbar .tb-pos{ font-variant-numeric:tabular-nums; }
   .toolbar .tb-pos:empty{ display:none; }
   h2.h2, h1{ word-break:auto-phrase; }
+  .scroll-hint{ display:none; }
+  @media screen and (max-width:900px){
+    .scroll-hint{ display:block; margin:6px 0 2px; font-size:11px; line-height:1.4; color:#5A6B84; text-align:center; }
+  }
   .to-toc{ color:#5A6B84; text-decoration:none; }
   .to-toc:hover, .to-toc:focus-visible{ color:var(--accent); text-decoration:underline; }
   .fig-scroll:focus-visible, .tbl-wrap:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-  @media print{ .to-toc{ display:none !important; } }
+  @media print{ .to-toc, .scroll-hint{ display:none !important; } }
 </style>
 </head>
 <body>
@@ -2104,14 +2108,35 @@
   function markScrollers(){
     document.querySelectorAll('.tbl-wrap, .fig-scroll').forEach(function(el){
       var wide = el.scrollWidth > el.clientWidth + 1;
+      var prev = el.previousElementSibling;
+      var hasHint = prev && prev.classList.contains('scroll-hint');
       if (wide) {
         el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region');
         el.setAttribute('aria-label', el.classList.contains('fig-scroll') ? '図（横にスクロールできます）' : '表（横にスクロールできます）');
-      } else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+        if (!hasHint) {
+          // 触って初めてスクロールバーが出る端末でも、続きがあると分かるように、目に見える案内を出す
+          var h = document.createElement('p');
+          h.className = 'scroll-hint'; h.setAttribute('aria-hidden', 'true');
+          h.textContent = '← 左右にスクロールできます →';
+          el.parentNode.insertBefore(h, el);
+        }
+      } else {
+        el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label');
+        if (hasHint) prev.parentNode.removeChild(prev);
+      }
     });
   }
-  markScrollers();
-  window.addEventListener('resize', markScrollers);
+  // ツールバーの高さ（狭い画面で2行になることがある）に合わせて、リンク先の表示位置をずらす
+  function syncToolbar(){
+    var tb = document.querySelector('.toolbar');
+    if (tb) root.style.setProperty('--toolbar-h', tb.offsetHeight + 'px');
+  }
+  var root = document.documentElement;
+  markScrollers(); syncToolbar();
+  window.addEventListener('resize', function(){ markScrollers(); syncToolbar(); });
+  // Webフォントの読み込み後に、折り返しや高さが変わるため、もう一度合わせる
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function(){ markScrollers(); syncToolbar(); }); }
+  window.addEventListener('load', function(){ markScrollers(); syncToolbar(); });
   // ツールバーに、いま見ているページを出す（画面の上から40%の位置の線が、どのページにあるかで決める。スクロールの向きによらない）
   var pos = document.getElementById('toolbar-pos');
   if (pos) {
@@ -2121,6 +2146,8 @@
       for (var i = 0; i < pages.length; i++) {
         if (pages[i].getBoundingClientRect().top <= y) cur = i; else break;
       }
+      // 画面が縦に長く、最後のページの先頭が基準の線に届かないときも、末尾まで来たら最後のページとする
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = pages.length - 1;
       pos.textContent = 'p.' + (cur + 1) + ' / ' + pages.length;
       ticking = false;
     };
