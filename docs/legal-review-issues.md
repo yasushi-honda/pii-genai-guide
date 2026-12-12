@@ -1,6 +1,6 @@
 # 法務確認の論点シート
 
-対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全36ページ、最終確認 2026-12-07（公式情報の変更の有無の再確認は台帳§33）。台帳の第1〜14章分の全行は2026-10-29に独立再検証済みで、結果は台帳§26。第15〜17章（台帳§27〜§29）の検証は台帳§30）
+対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全36ページ、最終確認 2026-12-12（公式情報の変更の有無の再確認は台帳§34）。台帳の第1〜14章分の全行は2026-10-29に独立再検証済みで、結果は台帳§26。第15〜17章（台帳§27〜§29）の検証は台帳§30）
 
 目的: 法務担当者に確認してほしい、判断が分かれる論点を絞って示す。各主張の根拠は [claim-source-ledger.md](claim-source-ledger.md) にあり、本シートの「根拠」欄の ID（L1、X1 など）はその行を指す。
 
@@ -100,7 +100,7 @@
 
 ### 14. Gemini Enterprise（アプリ）とAgent Platform（開発用）の当てはめ（優先度: 高）
 
-- **事実**: Gemini Enterprise（Standard／Plusなど）は日本（asia-northeast1）の基本機能で保存とAI処理が日本の範囲だが、GA with allowlist（担当窓口への問い合わせ）で、日本非対応のモデル・機能は管理者の設定でグローバルに送られる。Business版は日本等の指定設定がない。Agent Platformはglobalエンドポイントの処理地に保証がなく、日本のリージョナルエンドポイントで対応が示されるモデルは限られる（3.5 Flashは日本でProvisioned Throughputのみ）。〔H2〜H9、H12〜H14〕
+- **事実**: Gemini Enterprise（Standard／Plusなど）は日本（asia-northeast1）の基本機能で保存とAI処理が日本の範囲だが、GA with allowlist（担当窓口への問い合わせ）で、日本非対応のモデル・機能は管理者の設定でグローバルに送られる。Business版は日本等の指定設定がない。Agent Platformはglobalエンドポイントの処理地に保証がなく、日本のリージョナルエンドポイントで対応が示されるモデルは限られる（3.5 Flashは日本でProvisioned Throughputのみ）。〔H2〜H9、H12〜H14〕。2026-12-09に新版「Gemini for business」（Enterprise・Enterprise Plus・Pay-as-you-go）がGAし、従来版（Standard・Plusなど）は公式文書で「classic」と呼ばれる。新版のlocations文書は「global locationのみ。DRZ・MLPは未対応」で、認証の対象範囲は順次対応中。公式名は2026-12に「Gemini for business」「Gemini platform」へ改称された。本資料の日本固定の記載は従来版の話と限定した〔G1、§34〕
 - **資料の扱い**: 第12章で並べて比較し、Tier Cの技術要件を「条件を満たせば満たしうる」と整理した。同意・組織的措置など第10章の項目は別に必要と明記し、法的な保証ではないとした。日本の約束が全機能に及ぶ範囲は未確認と明記した。〔H10、H11、p.20〕
 - **確認してほしいこと**: 「条件を満たせば満たしうる」という表現の妥当性。実契約（版、allowlistの登録状況、有効化している機能・モデル）に照らした、実名の要配慮個人情報の入力可否の判断。契約書面でのデータ所在の約束の確認。DPAがCloud契約に組み込まれる仕組み（H14）が、実際のStandard／Plusの契約（直販・代理店経由）に当てはまるか。
 
@@ -112,20 +112,20 @@
 
 ### 16. Workspaceの「Geminiアプリ」の版別当てはめと、自動マスキングの位置づけ（優先度: 高）
 
-- **事実**: Geminiアプリは、Workspaceのコアサービスの版（Business Starter／Standard／Plus、Enterprise各版、Frontline、Essentials系）で、チャットとアップロードが人のレビューなし・学習に使わない扱い。追加サービス扱いの版（Business Base等）と個人アカウントは対象外で、人のレビューや製品改善への利用がありうる。コアサービスの版でも、保存・処理場所は日本に固定できない（Workspaceのデータリージョンは米国・EU・指定なし）。Gemini EnterpriseはWorkspaceのサブスクリプションに含まれず、別購入。Workspaceに含まれるGeminiの機能は、別製品のGemini Enterpriseとは別。Sensitive Data Protectionの組み込み検出器は、規制適合を保証できず、検出は完全に正確ではないと公式が明記しており、日本語の氏名・住所の検出精度の記載はない。Model ArmorはGemini Enterprise連携で、マスク済みのデータを返さない。〔W1〜W6、V1〜V3、P1〜P5、G3、G4〕
+- **事実**: Geminiアプリは、Workspaceのコアサービスの版（Business Starter／Standard／Plus、Enterprise各版、Frontline、Essentials系）で、チャットとアップロードが人のレビューなし・学習に使わない扱い。追加サービス扱いの版（Business Base等）と個人アカウントは対象外で、人のレビューや製品改善への利用がありうる。コアサービスの版でも、保存・処理場所は日本に固定できない（Workspaceのデータリージョンは米国・EU・指定なし）。Gemini Enterprise（Standard／Plusなど）はWorkspaceとは別製品で、Workspaceに接続して使う（旧ヘルプの「含まれない・購入が必要」の原文は、2026-12-12時点の現行ページで確認できない）。Workspaceに含まれるGeminiの機能は、別製品のGemini Enterpriseとは別。Sensitive Data Protectionの組み込み検出器は、規制適合を保証できず、検出は完全に正確ではないと公式が明記しており、日本語の氏名・住所の検出精度の記載はない。Model ArmorはGemini Enterprise連携で、マスク済みのデータを返さない。〔W1〜W6、V1〜V3、P1〜P5、G3、G4〕。2026-12-07より後に新規契約したWorkspace Businessには、追加サービス扱い（Google利用規約）で、データリージョンの対象外の「team plan in Gemini for business」が含まれる場合がある〔V1、§34〕
 - **資料の扱い**: 第14章で版別に整理した（コアサービス：Tier Bは条件つきで可、Tier C〔要配慮・実名〕は不可／追加サービス・個人：不可）。Tierの線引きは推奨水準で、法令の最低要件ではない。「条件つき」の確認項目は、契約（Workspace規約かCloud規約）とDPAの適用、個人アカウントでの入力禁止、管理コンソールの設定、法28条の整理、組織的措置。マスキングは「100%にならない」ことを明記した。〔T1〜T5、U1〜U6、p.25〜26〕
 - **資料内の整合**: p.22は以前「自組織の契約でCloud利用規約とDPAが適用されることを確認する」と書き、第14章の「契約（Workspace規約かCloud規約）とDPAの適用を確認」と食い違っていた。2026-10-29にp.22を第14章の表現に揃えた。なお、Cloud規約への統合は、既存契約では次回更新時から適用される（規約ページの英語版。2026-10-30に原文を再取得して確認）〔U1、N4〕。
 - **確認してほしいこと**: コアサービスの版をTier B（実名の通常の個人情報）に使う判断の妥当性（自組織の契約でのDPAの適用、法28条の「提供」に当たるか、利用目的の範囲）。契約が既存の場合の、Workspace規約とCloud規約の適用関係。個人アカウントでの入力禁止の運用ルールの明文化。自動マスキングを使う場合に、取りこぼしの前提でどの水準の運用（目視確認など）を求めるか。
 
 ### 17. Google Antigravityの個人・組織向けの当てはめと、Workspace Businessの位置づけ（優先度: 高）
 
-- **事実**: 組織向けの対象は、Gemini Enterprise Standard／Plusのシート、またはGoogle Cloudプロジェクト＋API。Workspace Business単独で使えると書いた記載は、2026-10-29時点の確認範囲にはなかった。2026-12-07時点では、Workspaceプランに Antigravity は含まれず、Workspaceアカウントは制限付きのstarter quotaのみ使える（Gemini Enterprise不要。管理者が個人のアクセスを止めている場合を除く）と公式に追記されている。この場合の学習・保存の扱いは記載がなく未確認。個人アカウントは、入力・操作の記録を製品改善に使い、Googleの従業員・委託先が閲覧しうる（設定で変更でき、削除は依頼制）。組織向けにはAntigravity固有の「学習に使わない」記載がなく、Cloudのサービス固有条項に、顧客データを許可なく学習に使わない条項（Training Restriction）がある。この条項がAntigravityに及ぶかは記載がない。AI developer tools（Antigravityを含む）は、国内リージョンで保存・AI処理とも非対応。管理者が有効にした第三者モデル（Claude Opus 5.5・Sonnet 5.5）は、global・us・euで処理され、国内は非対応。ISMAPは、Gemini Enterprise（C26-0114-2）の言明対象範囲PDFにAntigravityの記載がない。〔J1〜J11〕
+- **事実**: 組織向けの対象は、Gemini Enterprise Standard／Plusのシート、またはGoogle Cloudプロジェクト＋API。Workspace Business単独で使えると書いた記載は、2026-10-29時点の確認範囲にはなかった。2026-12-07時点では、Workspaceプランに Antigravity は含まれず、Workspaceアカウントは制限付きのstarter quotaのみ使える（Gemini Enterprise不要。管理者が個人のアクセスを止めている場合を除く）と公式に追記されている。この場合の学習・保存の扱いは記載がなく未確認。個人アカウントは、入力・操作の記録を製品改善に使い、Googleの従業員・委託先が閲覧しうる（設定で変更でき、削除は依頼制）。組織向けにはAntigravity固有の「学習に使わない」記載がなく、Cloudのサービス固有条項に、顧客データを許可なく学習に使わない条項（Training Restriction）がある。この条項がAntigravityに及ぶかは記載がない。AI developer tools（Antigravityを含む）は、国内リージョンで保存・AI処理とも非対応。管理者が有効にした第三者モデル（Claude Opus 5.5・Sonnet 5.5）は、global・us・euで処理され、国内は非対応。ISMAPは、Gemini Enterprise（C26-0114-2）の言明対象範囲PDFにAntigravityの記載がない。〔J1〜J11〕。Cloud規約（12-11版）は、team planのAntigravityを antigravity.google の規約に従うと記載する。個人アカウントの設定名は「Enable Telemetry」で、オフでも提供・安全確保のための利用は続く〔J4、§34〕
 - **資料の扱い**: 個人はA、組織向けはA・B条件つき・C不可。Workspaceアカウントのstarter quotaは、データ保護の扱いが未確認のため、企業向けの保護を前提にせず判定しない（本文は事実の追記のみで、判定は変えていない）。「学習に使われないことが保証されている」という外部回答の言い方は採らない。Bの条件に、Cloud規約とDPAの適用、第三者モデルを有効にする場合の外国の整理、エージェントの承認設定を置く。〔J12、p.27〜28〕
 - **確認してほしいこと**: 自組織のGemini Enterprise契約で、Cloud規約の学習制限条項とDPAがAntigravityのプロンプト・コード・テレメトリに及ぶと、契約書面で言えるか。第三者モデル（Claude）を有効にした場合の、法28条の「外国にある第三者」「提供」の整理と同意。ISMAPの登録範囲にAntigravityが含まれるかの確認方法。エージェントが端末のファイルやブラウザを操作する場合の、入力の範囲の整理。
 
 ### 18. Claude（Anthropic直販）の個人・商用の当てはめ（優先度: 高）
 
-- **事実**: 個人（Free／Pro／Max／Ultra、Claude Codeの個人アカウント）は、設定で許可すると学習に使われ、最長5年保持される。安全審査の対象とフィードバックは、設定にかかわらず学習に使われる。規約は「オプトアウトしない限り使う」、ヘルプは「許可した場合」と書き、表現が異なる。商用（Team／Enterprise／API／Claude Code）は、既定で学習に使わず、DPAが商用規約に組み込まれる。契約主体は、日本の顧客ではAnthropic, PBC（米国）。直販のAPIで選べる推論地はglobalかusのみで、保存はusのみ。日本・アジア太平洋の地域指定は、Bedrock・Vertex・Foundry経由と案内されている。ISMAPクラウドサービスリスト（2026-10-29）に掲載はない。〔K1〜K10〕
+- **事実**: 個人（Free／Pro／Max／Ultra、Claude Codeの個人アカウント）は、設定で許可すると学習に使われ、最長5年保持される。安全審査の対象とフィードバックは、設定にかかわらず学習に使われる。規約は「オプトアウトしない限り使う」、ヘルプは「許可した場合」と書き、表現が異なる。商用（Team／Enterprise／API／Claude Code）は、既定で学習に使わず、DPAが商用規約に組み込まれる。契約主体は、日本の顧客ではAnthropic, PBC（米国）。直販のAPIで選べる推論地はglobalかusのみで、保存はusのみ。日本・アジア太平洋の地域指定は、Bedrock・Vertex・Foundry経由と案内されている。ISMAPクラウドサービスリスト（2026-10-29）に掲載はない。〔K1〜K10〕。Fable・Mythos級の30日保持は、従来型のゼロデータ保持の組織が対象で、Enterprise Frontier Safeguards（公開ベータ）はZDRと両立するとされる〔K5、§34〕
 - **資料の扱い**: 個人はA、商用はA・B条件つき・C不可。Bの条件に、DPAの適用の確認、ISMAP未登録を認証や外国の制度の把握で補うこと、法28条の整理を置く。Cは、直販では日本に固定できないため不可。〔K11、p.29〜30〕
 - **確認してほしいこと**: ISMAP未登録のサービスを、Tier Bで「条件つき」とする水準の妥当性（ISMAPは民間事業者に求められていない〔論点9〕が、本資料はTier Bの目安にしている）。契約主体がAnthropic, PBC（米国）の場合の、法28条の整理と同意。Claudeアプリ（Team／Enterprise）の地域選択が確認できていない点の扱い。DPAが商用規約への同意で適用される構成に読めるが、契約書面で確認が要るか。
 
