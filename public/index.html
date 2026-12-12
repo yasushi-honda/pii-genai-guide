@@ -774,7 +774,7 @@
       <h3 class="h3" style="margin-top:8px;">Tier Bで利用可能な選択肢／避けたほうがよい選択肢</h3>
       <ul class="list">
         <li><b>Gemini in Workspace</b> — Workspace自体がISMAP登録済みで、Geminiアプリ・Gemini in Workspaceも対象<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup><sup class="cite"><a href="#r14" title="出典一覧 [14] へ移動">[14]</a></sup>。保存地域に日本はない<sup class="cite"><a href="#r19" title="出典一覧 [19] へ移動">[19]</a></sup>が、Tier Bでは、コアサービスの版に限り条件つきで許容（版別の整理は第14章 <span data-toc-target="workspacedetail"></span>）</li>
-        <li><b>Gemini Enterprise（従来版 Standard／Plus）</b> — 別製品（ISMAPも別登録）。契約の種類は契約書面で確認。日本で保存・ML処理を固定可（allowlist制）。新版「Gemini for business」（2026年12月9日 GA）は現時点でglobalのみ。日本非対応の機能は、管理者が警告を承認して有効化するとグローバル送信<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。Business版は日本に固定不可<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup></li>
+        <li><b>Gemini Enterprise（従来版 Standard／Plus）</b> — 別製品（ISMAPも別登録）。契約の種類は契約書面で確認。日本で保存・ML処理を固定可（allowlist制）。新版「Gemini for business」のEnterprise／Enterprise Plus／従量課金（2026年12月9日 GA）は現時点でglobalのみ。日本非対応の機能は、管理者が警告を承認して有効化するとグローバル送信<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。Business版は日本に固定不可<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup></li>
         <li><b>Agent Platform（旧Vertex AI）のAPI</b> — ISMAP言明書上は「Vertex AI Platform」として対象<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup>。Tier Bなら全リージョン可</li>
         <li><b>Gemini Notebook（旧NotebookLM）</b> — 個人版は不可、Workspace版・Enterprise版は条件つきで可（第13章 <span data-toc-target="notebookcmp"></span>）</li>
         <li class="stamp" style="list-style:none; margin-left:-1.3em; padding:4px 12px; background:#F7E6E4; border-radius:8px;">❌ <b>Google AI Studioの素のAPIキー</b>はNG。ISMAPリスト未登録。無料枠は入力が製品改善に使われ、有料でも一時保存・キャッシュが国を問わず行われうる<sup class="cite"><a href="#r13" title="出典一覧 [13] へ移動">[13]</a></sup></li>
@@ -1175,7 +1175,7 @@
           <div style="font-size:12.5px; line-height:1.6;"><span class="tag warn">条件つきで可</span>　下の条件を満たす<b>基本機能</b>に限る</div>
           <div style="font-size:12px; font-weight:700; margin-top:5px; color:#1B3E7C;">その条件</div>
           <ul class="ck" style="font-size:12px; margin-top:3px;">
-            <li>従来版のStandard／Plus契約（Business版は日本に固定できない。新版「Gemini for business」は現時点でglobalのみ）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup></li>
+            <li>従来版のStandard／Plus契約（Business版は日本に固定できない。新版「Gemini for business」のEnterprise／Enterprise Plus／従量課金は現時点でglobalのみ）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup></li>
             <li>担当窓口への問い合わせ（allowlist登録）で日本が有効化済み<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></li>
             <li>日本で処理されない機能・モデルを使わない<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></li>
           </ul>
@@ -1227,7 +1227,7 @@
             <tr><td>正式名・登録</td><td>ISMAP登録名は「Gemini Enterprise (including Agentspace) and Gemini Notebook Enterprise」（C26-0114-2）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup><sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>旧Vertex AI。ISMAP言明書上は「Vertex AI Platform」で、Google Cloud（C21-0004-2）の一部（名称変更後の範囲は未確認）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></td></tr>
             <tr><td>日本での保存・AI処理</td><td>日本（asia-northeast1）を指定すると、アプリが預かるデータの保存とAI処理が、基本機能では日本の範囲。ただし「GA with allowlist」で、Googleの担当窓口への問い合わせが必要<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>AI処理：日本のリージョナルエンドポイントを指定（globalは保証なし）。保存：Agent Platformが預かるデータは選んだロケーションに留まる。自社アプリのDB等（他のGCPサービス）は別<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup>。Gemini 3.5 Flashの日本提供は単一ゾーンのProvisioned Throughput（<span data-toc-target="cost"></span>）<sup class="cite"><a href="#r9" title="出典一覧 [9] へ移動">[9]</a></sup><sup class="cite"><a href="#r10" title="出典一覧 [10] へ移動">[10]</a></sup></td></tr>
             <tr><td>日本で完結しないもの</td><td>Gemini 3.7／3.6 Flash・4系（管理者が警告を承認するとグローバル送信。3.8 Flashは2026年11月12日から日本対応）、Google検索によるグラウンディング、動画生成、AI開発ツールなど<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>Gemini 3.7／3.6 Flash、3.5 Flash-Liteは日本の対応表にない（3.8 Flashは日本に印あり）。globalを指定すると保証なし<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup></td></tr>
-            <tr><td>Tier Cの見立て（推奨水準）</td><td><b>条件を満たせば、技術要件（保存とAI処理が日本）を満たしうる</b>。条件：従来版のStandard／Plus（他の版は未確認。Business版は日本に固定できない<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup>。新版は現時点でglobalのみ）、allowlistで日本が有効化済み、日本非対応のモデル・機能を使わない。<b>基本機能に限る</b>（他は機能ごとに確認）</td><td><b>条件を満たせば、技術要件を満たしうる</b>。条件：エンドポイントを日本に指定、日本対応のモデル（3.5 Flashなど）、globalを使わない。データを預かる各サービスの保存先も日本に指定</td></tr>
+            <tr><td>Tier Cの見立て（推奨水準）</td><td><b>条件を満たせば、技術要件（保存とAI処理が日本）を満たしうる</b>。条件：従来版のStandard／Plus（他の版は未確認。Business版は日本に固定できない<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup>。新版のEnterprise／Enterprise Plus／従量課金は現時点でglobalのみ。Teamは未確認）、allowlistで日本が有効化済み、日本非対応のモデル・機能を使わない。<b>基本機能に限る</b>（他は機能ごとに確認）</td><td><b>条件を満たせば、技術要件を満たしうる</b>。条件：エンドポイントを日本に指定、日本対応のモデル（3.5 Flashなど）、globalを使わない。データを預かる各サービスの保存先も日本に指定</td></tr>
           </tbody>
         </table>
       </div>
@@ -1256,7 +1256,7 @@
     <div class="page-body">
       <div class="eyebrow">13　Gemini Notebook（旧NotebookLM）の3つの版（かんたん対照表）</div>
       <h2 class="h2">同じ名前でも版で別物：Tier A / B / C のどこまで使えるか</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">資料を読み込ませて質問・要約できるGoogleのAIノートです。2026年にNotebookLMから「Gemini Notebook」へ改称（Enterprise版は7月16日）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。<b>アカウントの種類</b>で規約・保存・人の目の扱いが変わります（2026年12月12日時点、本資料の推奨水準）。プラン別は<span data-toc-target="notebookplans"></span>。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">資料を読み込ませて質問・要約できるGoogleのAIノートです。Enterprise版は2026年7月16日に「Gemini Notebook Enterprise」へ改称（名称の対照は<a href="#sec-appendixD"><span data-toc-target="appendixD"></span></a>）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。<b>アカウントの種類</b>で規約・保存・人の目の扱いが変わります（2026年12月12日時点、本資料の推奨水準）。プラン別は<span data-toc-target="notebookplans"></span>。</p>
 
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:6px;">
         <div class="vcard">
@@ -1937,7 +1937,7 @@
             <li id="r40"><span class="refnum">40.</span> What happens when you send feedback（Gemini Notebook）｜Google — <a href="https://support.google.com/notebooklm/answer/17004255" target="_blank" rel="noopener noreferrer">support.google.com/notebooklm/answer/17004255</a></li>
             <li id="r41"><span class="refnum">41.</span> Google Workspace Data Regions（対象サービス）｜Google Workspace公式 — <a href="https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions" target="_blank" rel="noopener noreferrer">knowledge.workspace.google.com/…/data-covered-by-data-regions</a></li>
             <li id="r42"><span class="refnum">42.</span> Gemini Enterprise – Business edition ヘルプ（Gemini Notebook Enterpriseの利用／セキュリティ・データ所在）｜Google — <a href="https://support.google.com/g/answer/17029052" target="_blank" rel="noopener noreferrer">support.google.com/g/answer/17029052</a> ／ <a href="https://support.google.com/g/answer/17140632" target="_blank" rel="noopener noreferrer">…/g/answer/17140632</a></li>
-            <li id="r43"><span class="refnum">43.</span> Gemini Enterprise for business（Business版の価格・内容）｜Google Cloud — <a href="https://cloud.google.com/gemini-enterprise/business" target="_blank" rel="noopener noreferrer">cloud.google.com/gemini-enterprise/business</a></li>
+            <li id="r43"><span class="refnum">43.</span> Gemini Enterprise for business（旧Business版の価格・内容。2026年10月21日の確認。現在のURLは新版の案内ページ）｜Google Cloud — <a href="https://cloud.google.com/gemini-enterprise/business" target="_blank" rel="noopener noreferrer">cloud.google.com/gemini-enterprise/business</a></li>
             <li id="r44"><span class="refnum">44.</span> Gemini Enterprise – Business Edition Additional Terms of Service｜Google Cloud — <a href="https://cloud.google.com/terms/gemini-enterprise/business" target="_blank" rel="noopener noreferrer">cloud.google.com/terms/gemini-enterprise/business</a></li>
             <li id="r45"><span class="refnum">45.</span> Google Cloud 利用規約（Google Workspace利用規約を統合）｜Google Workspace — <a href="https://workspace.google.com/terms/premier_terms/" target="_blank" rel="noopener noreferrer">workspace.google.com/terms/premier_terms</a></li>
             <li id="r46"><span class="refnum">46.</span> Learn about Gemini Notebook's plans（個人プラン・Workspace・Google Cloud別の上限と規約）｜Google — <a href="https://support.google.com/gemininotebook/answer/16213268" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16213268</a></li>
