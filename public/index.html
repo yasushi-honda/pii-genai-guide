@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  元PDF「個人情報×生成AI 実務ガイド」(A4横・元は36ページ、現行は要点2ページと付録A〜Dを加えた43ページ) と同一の固定レイアウトHTML。
+  元PDF「個人情報×生成AI 実務ガイド」(A4横・元は36ページ、現行は要点2ページ・付録A〜D・奥付を加えた44ページ) と同一の固定レイアウトHTML。
   サイトのルート(/)としてそのまま配信される単一ソース。
   scripts/generate-pdf.mjs がこのファイルを開いて public/downloads/pii-genai-guide.pdf を生成する。
   本文を更新したら `pnpm generate:pdf` を再実行してPDFを再生成すること。
@@ -10,6 +10,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#17233A" />
+<meta name="author" content="ヤススシステム 本田康志" />
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
 <title>個人情報×生成AI 実務ガイド</title>
 <meta name="description" content="介護・福祉分野の民間事業者向けに、生成AIに個人情報を入れてよいかの判定フローと、要配慮個人情報を実名で扱う場合の技術構成を整理した実務資料。公式一次情報に基づく推奨水準で、法的助言ではありません。" />
 <link rel="canonical" href="https://yasushi-honda.github.io/pii-genai-guide/" />
@@ -270,8 +272,9 @@
       <p class="lede" style="font-size:var(--fs-cover-sub); margin-top:14px; max-width:46em;">個人情報を扱う組織のための、判定フローと要配慮個人情報を扱う場合の技術構成 — 2026年12月12日時点の公式一次情報を根拠に組み立て直す実務資料（筆者の検証値は<span class="mono">[†]</span>で明示）</p>
 
       <div class="cover-tags">
-        <span class="tag accent">最終確認 2026年12月12日</span>
+        <span class="tag accent">第1.0版・最終確認 2026年12月12日</span>
         <span class="tag accent">一次情報ベース・出典66件</span>
+        <span class="tag accent">発行：ヤススシステム 本田康志（CC BY 4.0）</span>
         <span class="tag accent">対象：主に介護・福祉分野の民間事業者（医療は別枠、行政機関等は別途確認）</span>
         <a href="https://yasushi-honda.github.io/pii-genai-guide/" target="_blank" rel="noopener noreferrer" class="tag accent latest-version-link" style="text-decoration:none;">最新版はこちら ↗</a>
       </div>
@@ -321,6 +324,7 @@
         <li><a class="toc-link" href="#sec-chatgptcmp"><span class="tn">17</span><span class="tt">ChatGPT（OpenAI直販）<span class="ts">保存は日本にできても、ChatGPTのAI処理は日本に固定できない</span></span><span class="tp" data-toc-target="chatgptcmp"></span></a></li>
         <li><a class="toc-link" href="#sec-appendixA"><span class="tn">付</span><span class="tt">付録：根拠の強さ・見解が分かれる点・サービス別早見表・名称の対照表</span><span class="tp" data-toc-target="appendixA"></span></a></li>
         <li><a class="toc-link" href="#sec-refs"><span class="tn">—</span><span class="tt">出典一覧<span class="ts">本文中の番号に対応する公式情報源、66件</span></span><span class="tp" data-toc-target="refs"></span></a></li>
+        <li><a class="toc-link" href="#sec-colophon"><span class="tn">—</span><span class="tt">奥付<span class="ts">発行者・版・改訂履歴・利用条件・問い合わせ先</span></span><span class="tp" data-toc-target="colophon"></span></a></li>
       </ul>
       <p style="margin-top:6px; font-size:var(--fs-caption); color:#5A6B84;">各社の規約・料金・対応リージョンは頻繁に更新されます。意思決定の直前には、出典一覧のリンクから最新情報を確認してください。</p>
     </div>
@@ -1990,6 +1994,43 @@
       <p style="margin-top:8px; font-size:var(--fs-caption); color:#5A6B84; border-top:1px solid #E4E8EE; padding-top:8px;">本資料は2026年12月12日時点で確認できた公式一次情報に基づく技術的整理です。各社の規約・料金・対応リージョンは頻繁に更新されるため、意思決定の直前には公式ページで再確認してください。法的な最終判断は専門家にご確認ください。特定のベンダー・サービスの宣伝を意図したものではありません。</p>
     </div>
     <div class="page-footer"><span>出典一覧（続き3）</span><span class="pn"></span></div>
+  </section>
+
+  <!-- ============ 奥付 ============ -->
+  <section class="page" id="sec-colophon" data-toc="colophon" style="padding-top:10mm;">
+    <div class="page-body">
+      <div class="eyebrow">奥付</div>
+      <h2 class="h2" style="font-size:22px;">個人情報×生成AI 実務ガイド　第1.0版</h2>
+      <div class="cols2" style="margin-top:8px;">
+        <div class="box">
+          <h3 class="h3">発行</h3>
+          <p style="font-size:13px; line-height:1.8;"><b>発行者</b>：ヤススシステム 本田康志<br><b>版</b>：第1.0版（2026年12月12日時点の公式一次情報）。これ以前の版には、版番号を付けていません<br><b>最新版</b>：<a href="https://yasushi-honda.github.io/pii-genai-guide/" target="_blank" rel="noopener noreferrer">yasushi-honda.github.io/pii-genai-guide</a></p>
+          <h3 class="h3" style="margin-top:10px;">問い合わせ先</h3>
+          <p style="font-size:13px; line-height:1.8;">誤り・古くなった記述のご指摘は、公開の<a href="https://github.com/yasushi-honda/pii-genai-guide/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>へお寄せください。公開の場所のため、<b>個人情報、個別の相談、非公開にしたい内容は書かないでください</b>。</p>
+        </div>
+        <div class="box">
+          <h3 class="h3">利用条件（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</h3>
+          <p style="font-size:13px; line-height:1.8;">本資料の本文・図表・PDF（筆者が作成した部分）は、<b>出典を表示すれば</b>、転載・改変・商用利用ができます。改変した場合は、その旨を示してください。</p>
+          <p style="font-size:12.5px; line-height:1.7; margin-top:6px;"><b>表示の例</b>：「個人情報×生成AI 実務ガイド（第1.0版）」ヤススシステム 本田康志、CC BY 4.0、https://yasushi-honda.github.io/pii-genai-guide/</p>
+          <p style="font-size:12.5px; line-height:1.7; margin-top:6px;">引用している第三者の文書、各社の名称・ロゴ等の権利は、各権利者に帰属し、この許諾の対象外です。リポジトリ内のスクリプト（scripts/）は、資料の制作・検査用の補助で、この許諾の対象外です。</p>
+        </div>
+      </div>
+
+      <h3 class="h3" style="margin-top:8px;">改訂履歴</h3>
+      <div class="tbl-wrap" style="margin-top:4px;"><table>
+        <thead><tr><th style="width:21%;">日付</th><th>主な変更</th></tr></thead>
+        <tbody>
+          <tr><td>2026年9月23日</td><td>初版を公開（生成AI利用時の判定フローと、要配慮個人情報を扱う場合の技術構成）</td></tr>
+          <tr><td>2026年10月12日〜13日</td><td>公式一次情報で更新。法28条・ISMAP・適用範囲・医療情報の監査を反映。チェックリスト（第10章）、福祉の業種別早見表（第11章）、Geminiの2つの入口（第12章）を追加</td></tr>
+          <tr><td>2026年10月18日〜21日</td><td>全体の再確認、自前運用の検証結果を追加。Gemini Notebook（第13章）を追加</td></tr>
+          <tr><td>2026年10月29日</td><td>Google Workspace・Antigravity・Claude・ChatGPT（第14〜17章）を追加</td></tr>
+          <tr><td>2026年11月13日・12月7日</td><td>公式情報の再確認と反映</td></tr>
+          <tr><td>2026年12月12日（第1.0版）</td><td>公式情報の再確認。付録A〜C（根拠の強さ・見解が分かれる点・サービス別早見表）、要点ページ、付録D（名称の対照表）、奥付を追加。確認時点を統一</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:6px; font-size:12px; line-height:1.6; color:#5A6B84;">本資料は、公式一次情報に基づく整理と推奨水準で、法的助言ではありません。各社の規約・料金・対応リージョンは頻繁に更新されます。意思決定の直前に、出典一覧のリンクで最新情報を確認し、運用前に専門家へ確認してください。</p>
+    </div>
+    <div class="page-footer"><span>奥付</span><span class="pn"></span></div>
   </section>
 
 </div>
