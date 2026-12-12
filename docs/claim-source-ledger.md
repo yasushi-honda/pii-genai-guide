@@ -1291,12 +1291,16 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 | 章名 | 目次・ページ上部の見出し・フッターの章名を、目次の章名にそろえた（第3章・第3章補足・第4章・第7章補足・第8章・第10章・第11章） | 反映 |
 | 文言 | 第9章の「正直」「片手間で進めるのは難しい」を改め、「前章②」を「第8章②」にした。「次の2つ」を実際の構成に合わせた。「要確認」は、読者が取る行動（提供元に書面で確認）に書き換えた | 反映 |
 | 表記ゆれ | Standard/Plus→Standard／Plus、AWS Bedrock→Amazon Bedrock、「令和８年」→「令和8年」、PPCの初出に正式名を併記、表紙の「[n]は出典の番号」の重複説明を削除 | 反映 |
-| 出典[43] | 本文から参照されていなかったが、付録Dの「Business版」の行に付けた（番号は維持） | 反映 |
+| 出典[43] | 本文から参照されていない。付録Dの「Business版」の行に付けたが、[43]の現在のページ（新版Gemini for businessの案内）にはBusiness版の保存・処理の場所の記載がなく、根拠にならないため外した（別系統レビューの指摘）。番号と台帳（N14・N16）の根拠は維持。チェッカーでは理由つきの許可リストで扱う | 外した |
 
 **2026-12-12に原文で確認した範囲**（`curl` で取得した公式ページ）:
 - Google Cloud「Service Specific Terms」: 「33. Gemini for business (formerly Gemini Enterprise) (including Antigravity in Gemini for business)」、「Gemini platform (formerly Gemini Enterprise Agent Platform)」、「Gemini platform API (formerly Gemini Enterprise Agent Platform API)」の記載。
 - Gemini Enterprise のリリースノート: 題名「Gemini Enterprise (Classic) release notes」、「Gemini Notebook Enterprise is renamed to Gemini Notebook for business」の記載、モバイルアプリが「Google Gemini Business」に改称されたこと。
 - 従来版（Standard／Plus）と Gemini Notebook for business の日本ロケーションの文書の題名: 「Data residency for Gemini Enterprise Standard and Plus Editions and Gemini Notebook for business」。
+
+**別系統レビューの指摘による追加の原文確認**（2026-12-12、`curl`）:
+- Business版のヘルプ（出典[18]、support.google.com/g/answer/17140632、Last updated: November 11, 2026）の冒頭: 「You're viewing documentation for the classic version of Gemini Enterprise Business Edition. For the new version, see the Gemini Team documentation.」→ 付録Dの「Business版」の行に、「公式は、Business版の新版の文書を『Gemini Team』としている」と書いた。
+- cloud.google.com/gemini-enterprise/business（出典[43]のURL）は、現在は「Gemini for business」の案内ページ。版として Team plans（Team Standard・Team Premium）、Enterprise plans、Pay-as-you-go を挙げ、「Existing Gemini Enterprise Business edition customers can continue to log in」とある。Business版の保存・処理の場所の記載はない。→ 新版の行に Team を加え、「Teamの保存先は未確認」と書いた。「globalのみ」は、出典17の新版locations文書が対象とするEnterprise／Enterprise Plus／従量課金の3つについての記載に限定した。
 
 **今回は再取得していない点**（台帳§32・§34の記録に拠る）: 新版「Gemini for business」（Enterprise／Enterprise Plus／従量課金）が2026-12-09にGAで、現時点でglobalのみであること、Enterprise版のNotebookが2026-07-16に「Gemini Notebook」へ改称したこと、ISMAPの登録名。付録Dの該当行は、この記録を出典[17]の範囲で書いている。
 

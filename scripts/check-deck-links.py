@@ -25,7 +25,7 @@ from pathlib import Path
 DECK = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "public" / "index.html"
 # 本文から参照されない出典の許可リスト（番号: 理由）
 UNREFERENCED_OK = {
-    "43": "台帳 N14・N16 の根拠。番号と参照経路を維持するため残している",
+    "43": "台帳 N14・N16 の根拠。本文の主張の根拠にはならない（現在のURLはBusiness版の保存場所を記載しない）ため参照しないが、番号を維持して残している",
 }
 HAND_PAGE_REF = re.compile(r"[pPｐＰ]{1,2}[.．]\s*[0-9０-９]+")
 # 閉じタグのない要素（スタックに積まない）
