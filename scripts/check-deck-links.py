@@ -62,19 +62,21 @@ class Deck(HTMLParser):
         for k in ("title", "aria-label", "alt"):
             if k in a:
                 self.attr_text.append(a[k])
+        # 先に、この <a> 自身を登録する（<a data-toc-target="..."> のように、リンク自身が表示の参照を持つ場合も検査するため）
+        if tag == "a":
+            if a.get("href", "").startswith("#"):
+                self.hrefs.append(a["href"][1:])
+                self.href_pages.append((a["href"][1:], self.cur_page[0] if self.cur_page else None))
+                link = (a["href"][1:], [])
+                self.links.append(link)
+                self.cur_links.append(link)
+            else:
+                self.cur_links.append(("", []))
         for k in ("data-toc-target", "data-toc-num"):
             if k in a:
                 self.toc_refs.append(a[k])
                 for link in self.cur_links:
-                    link[1].append(a[k]) if k == "data-toc-target" else None
-        if tag == "a" and a.get("href", "").startswith("#"):
-            self.hrefs.append(a["href"][1:])
-            self.href_pages.append((a["href"][1:], self.cur_page[0] if self.cur_page else None))
-            link = (a["href"][1:], [])
-            self.cur_links.append(link)
-            self.links.append(link)
-        elif tag == "a":
-            self.cur_links.append(("", []))
+                    link[1].append(a[k])
         if tag not in VOID:
             self.stack.append(tag)
 

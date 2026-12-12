@@ -35,9 +35,9 @@ def load_pages():
 def to_text(body, toc):
     b = re.sub(r"<(script|style).*?</\1>", "", body, flags=re.S)
     # 本文のJSが後から埋める「p.N」（data-toc-target）を、公開資料と同じ規則で解決する
-    b = re.sub(r'<span\b[^>]*\bdata-toc-target="([^"]+)"[^>]*></span>', lambda m: "p.%d" % toc[m.group(1)] if m.group(1) in toc else "p.?", b)
+    b = re.sub(r'<span\b[^>]*\bdata-toc-target=["\']([^"\']+)["\'][^>]*></span>', lambda m: "p.%d" % toc[m.group(1)] if m.group(1) in toc else "p.?", b)
     # 数字だけの参照（data-toc-num）も同じ規則で解決する（「p.7・12・18」の 12・18 の部分）
-    b = re.sub(r'<span\b[^>]*\bdata-toc-num="([^"]+)"[^>]*></span>', lambda m: "%d" % toc[m.group(1)] if m.group(1) in toc else "?", b)
+    b = re.sub(r'<span\b[^>]*\bdata-toc-num=["\']([^"\']+)["\'][^>]*></span>', lambda m: "%d" % toc[m.group(1)] if m.group(1) in toc else "?", b)
     b = re.sub(r"<(br|/p|/li|/tr|/div|/h[1-6]|/figcaption)[^>]*>", "\n", b)
     b = re.sub(r"<[^>]+>", " ", b)
     b = html.unescape(b)

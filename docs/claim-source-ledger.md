@@ -733,7 +733,7 @@ Codexの「10/18から変わった点」は、2.5系の提供終了日の経過�
 | # | 区分 | 対象の版 | Tier B | 根拠 | 区分（台帳） |
 |---|---|---|---|---|---|
 | T1 | コアサービス | Business Starter／Standard／Plus、Enterprise各版、Frontline、Essentials系 | 条件つきで可（22-2の確認が前提） | W1〜W3、W6、本文p.24・p.28 | 確認済（データの扱い）／推奨水準（Tierの線引き） |
-| T2 | コアサービス（Education・Nonprofits） | Education Fundamentals／Standard／Plus（規約はWorkspace for Education）、Nonprofits（規約はWorkspace利用規約） | 規約の確認が前提。介護・福祉のTierへの当てはめは未整理 | W6 | 一部確認 |
+| T2 | コアサービス（Education・Nonprofits） | Education Fundamentals／Standard／Plus（規約はWorkspace for Education）、Nonprofits（規約はWorkspace利用規約） | 規約の確認が前提。介護・福祉のTierへの当てはめは判定なし | W6 | 一部確認 |
 | T3 | 追加サービス扱い | Business Base、Essentials Starter、Workspace Individual、G Suite、Cloud Identity等 | 不可（Aのみ） | W4、N18 | 確認済（Geminiアプリのヘルプの版別表で直接確認。§25） |
 | T4 | 個人アカウント | @gmail.com等 | 不可 | W2 | 確認済 |
 | T5 | Tier C（要配慮個人情報・実名） | どの版でも | 不可（保存・処理場所を日本に固定できない） | G3、G4、本文p.24・p.28 | 確認済（事実）／推奨水準（Tierの線引き） |
@@ -1241,13 +1241,13 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 | 行 | 台帳ID | 備考 |
 |---|---|---|
 | 付C1 | G1・G2・H1・H2・H4・H14 | 従来版。条件（allowlist、日本非対応の機能のグローバル送信）を残した |
-| 付C2 | G1（§34の注記） | 新版Gemini for business。新版のlocations文書は2026-12-11更新。判定は「未整理」 |
+| 付C2 | G1（§34の注記） | 新版Gemini for business。新版のlocations文書は2026-12-11更新。判定は「C不可（Tier Cの要件「日本で完結」を満たさない）。A・Bは判定なし」（2026-12-12に、「未整理」から変更。Enterprise／Enterprise Plus／従量課金は現時点でglobalのみ〔G1〕） |
 | 付C3 | G5・H12 | Agent Platform。各サービスの保存先も日本に指定（Tier Cの条件）、3.5 Flashは日本では単一ゾーンのProvisioned Throughputのみ |
-| 付C4 | W2・W3・T1〜T5・U1〜U6 | コアサービスの版（ドメイン外の生成AIの学習に許可なく使わない、人のレビューなし）／Education・Nonprofits（未整理、T2）／追加サービス・個人の区別を残した |
-| 付C5 | V1（§23。§34の注記） | team plan。2026-12-07より後の新規契約。判定は「未整理」 |
+| 付C4 | W2・W3・T1〜T5・U1〜U6 | コアサービスの版（ドメイン外の生成AIの学習に許可なく使わない、人のレビューなし）／Education・Nonprofits（判定なし、T2）／追加サービス・個人の区別を残した |
+| 付C5 | V1（§23。§34の注記） | team plan。2026-12-07より後の新規契約。判定は「判定なし」 |
 | 付C6 | N3・N5・N6 | 個人／Workspace版（コアサービスの版）／追加サービス扱い（Aのみ）。保存地、人のレビュー・学習。ISMAPは、開示書に記載があるが基盤のVertex AI PlatformはWorkspace言明の対象外と併記（N5） |
 | 付C7 | N9〜N12 | Enterprise版。日本で確認できているのはStandard／Plus。食い違い2件（①MLP、②保存先。N12）の両方を、書面で確認した後にTier C |
-| 付C8 | J1〜J12 | 個人／組織向け（Standard／Plusのシート、Cloudプロジェクト）。team plan・Workspace単独は未整理（§34） |
+| 付C8 | J1〜J12 | 個人／組織向け（Standard／Plusのシート、Cloudプロジェクト）。team plan・Workspace単独は判定なし（§34） |
 | 付C9〜C11 | K1〜K11 | Claude個人／Team・Enterprise（アプリ。地域選択は未確認）／API・Claude Code（商用。推論global・us、保存us）。Fable・Mythos級の30日保持は従来型のゼロデータ保持の組織が対象（K5） |
 | 付C12〜C15 | Y1〜Y11 | ChatGPT個人／Business（日本の可否は未確認。既存のワークスペースでは有効化・変更できない。ログのコピーは米国）／Enterprise・Edu／OpenAI API（日本はgpt-6-lunaの標準従量課金のみ。基盤モデルの学習に既定で使わない。一部の顧客では安全分類器の学習・安全評価に使うことがある）。保存と処理を分けた |
 | 付C16 | A1〜A7、I9 | Bedrock。DPAは未確認（§34）。Sonnet 4.5の提供終了予定（2027-04-08）を残した。Tierは、p.15の構成の一部として表記 |

@@ -171,6 +171,11 @@ def main():
     ap.add_argument("--apply", action="store_true", help="書き換える（既定は dry-run）")
     a = ap.parse_args()
     pages = deck_page_count()
+    # 引数の検査: 挿入したページ数は1以上、挿入位置は 1〜(現在のページ数+1)（+1は、末尾にページを足した場合）
+    if a.by < 1:
+        sys.exit("--by は1以上を指定してください（挿入したページ数）。")
+    if not (1 <= a.at <= pages + 1):
+        sys.exit("--at は 1〜%d を指定してください（現在 %d ページ。末尾にページを足した場合は %d）。" % (pages + 1, pages, pages + 1))
     results = []
     for path, fn in ((LEDGER, ledger_scope), (LEGAL, legal_scope), (README, readme_scope)):
         # すべてのファイルを先に検査する（途中で拒否されて、一部だけ適用された状態を作らない）
