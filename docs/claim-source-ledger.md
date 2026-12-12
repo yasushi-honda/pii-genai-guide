@@ -1,7 +1,7 @@
-<!-- page-refs: deck=42 pages, last shift +2 at p.3 (2026-12-12) -->
+<!-- page-refs: deck=43 pages, last shift +1 at p.39 (2026-12-12) -->
 # 主張と出典の対応表（検証台帳）
 
-対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全42ページ（p.3〜4は要点ページで、台帳§36。付録A〜C〔p.35〜38〕は§35。第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-12-12（公式情報の変更の有無の再確認は§34。第1〜14章分の全行の独立再検証は2026-10-29の§26）。保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
+対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全43ページ（p.3〜4は要点ページで、台帳§36。付録A〜C〔p.35〜38〕は§35、付録D〔p.39。名称の対照表〕は§37。第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-12-12（公式情報の変更の有無の再確認は§34。第1〜14章分の全行の独立再検証は2026-10-29の§26）。保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
 
 目的: 資料中の主要な主張が、どの一次情報のどの箇所に基づくかを一覧化し、行政・法務担当者が追跡できるようにする。
 
@@ -460,7 +460,7 @@ G11・A7は、本文の追加に伴って新設した行（§1〜§11の121行�
 
 ## 16. Gemini Notebook（旧NotebookLM）の3つの版とプラン別一覧（第13章、p.24〜26、2026-10-21。N24〜N28と外部回答の照合は2026-10-29追記）
 
-p.24は3つの版の比較カードとTier別の考え方、p.25はEnterprise版の日本での使える範囲と未確認事項、p.26はプラン別一覧（N17〜N22）。出典は38〜47を新設した。出典38〜47は現在p.41（出典一覧はp.39〜42）。（履歴: 2026-10-29にN24〜N28のため出典66を追加し、FAQを追加した。当時のFAQのページはp.23、出典一覧はp.27。第14章の追加後は出典一覧がp.27〜29、第15〜17章の追加後はp.33〜36〔出典38〜47はp.35〕、2026-12-12の付録A〜C追加後はp.37〜40、要点ページ挿入後はp.39〜42〔出典38〜47はp.41〕。）
+p.24は3つの版の比較カードとTier別の考え方、p.25はEnterprise版の日本での使える範囲と未確認事項、p.26はプラン別一覧（N17〜N22）。出典は38〜47を新設した。出典38〜47は現在p.42（出典一覧はp.40〜43）。（履歴: 2026-10-29にN24〜N28のため出典66を追加し、FAQを追加した。当時のFAQのページはp.23、出典一覧はp.27。第14章の追加後は出典一覧がp.27〜29、第15〜17章の追加後はp.33〜36〔出典38〜47はp.35〕、2026-12-12の付録A〜C追加後はp.37〜40、要点ページ挿入後はp.39〜42〔出典38〜47はp.41〕。）
 
 照合方法: Google公式ページは2026-10-21に生HTMLを取得し、本文を抽出して該当文を検索した（要約を介さない）。ISMAPポータルのPDFは本文を抽出して確認した。Workspace Data Regionsは最終更新2026-10-20（UTC）。
 
@@ -480,9 +480,9 @@ p.24は3つの版の比較カードとTier別の考え方、p.25はEnterprise版
 | N11 | Discover Sourcesは表の全ての場所で、保存・AI処理とも地域保証の対象外（機能自体を提供しない意味ではない）。Google検索グラウンディングで顧客データを一時記録 | 同表［出典17］ | 確認済 |
 | N12 | **食い違い2件**: ①MLPの注記は「米国・EUの基本機能のみ、国内リージョンは非対応」だが、表は日本の基本機能で対応。②概要ページは「データは米国またはEUのマルチリージョンに保存」と書き、日本の対応表との関係が書かれていない | locations［出典17］、Enterprise概要［出典38］ | 未確認（本文p.25で「未確認」と明記、担当窓口へ書面確認を推奨） |
 | N13 | 各版のTier判断（個人：Bまで不可／Workspace：Bは条件つき、Cは日本固定不可で不可／Enterprise：Cは条件つき） | N2〜N12からの本資料の整理 | 推奨水準（p.25のTier Cチェックリストは、N7・N9〜N12と出典38の「専用権限が必要」から導いた運用項目） |
-| N14 | Gemini Enterprise – Business版にもGemini Notebook（Enterprise）が含まれる（利用ガイドあり、1ノートブック300ソース） | Business版ヘルプ「Use Gemini Notebook Enterprise」［出典42］、Business版の製品ページ（"Includes Gemini Notebook"）［出典43］ | 確認済 |
+| N14 | Gemini Enterprise – Business版にもGemini Notebook（Enterprise）が含まれる（利用ガイドあり、1ノートブック300ソース） | Business版ヘルプ「Use Gemini Notebook Enterprise」［出典42］、Business版の製品ページ（"Includes Gemini Notebook"）［出典43］（【2026-12-12】出典[43]のURLは新版Gemini for businessの案内ページに変わり、旧Business版の記載としては再確認できない。2026-10-21時点の確認の記録として残す） | 確認済（2026-10-21時点） |
 | N15 | Business版はデータの保存・処理を地域に制限する管理設定・リージョナルエンドポイントを提供せず、必要なら（Standard等の）Gemini Enterpriseへの切替を案内。学習には許可なく使わない | Business版ヘルプ「Security and safety features」（最終更新2026-09-28、"It doesn't provide administrative settings or regional endpoints"）［出典42］。「(Standard等の)」は公式の文言ではなく、公式は「Gemini Enterpriseへの切替」と記載（2026-10-29に訂正） | 確認済（地域設定なし）。ただしBusiness版の申込手順（2026-10-08更新）には「データ所在のマルチリージョンを請求国で自動割当」とあり、同じ版の説明が食い違う（日本固定とは読めない）。規約はGoogle利用規約＋Business版の追加規約で、データはGoogle DPAに従い処理［出典44］。人のレビューの扱いは記載なし（未確認） |
-| N16 | Business版は$21/席/月から（製品ページ表示）。Standard・Plusは価格を公開せず営業へ問い合わせ。Notebook Enterprise単体の価格は公式で確認できず | Business版の製品ページ［出典43］。2026-10-21の検索で、Standard・Plus・Notebook単体の公開価格は見つからなかった | 一部確認（価格は変わりうる。本文には書いていない）。Standard・Plus・Notebook単体は「公開価格を確認できなかった」（公開されていないとは断定しない） |
+| N16 | Business版は$21/席/月から（製品ページ表示）。Standard・Plusは価格を公開せず営業へ問い合わせ。Notebook Enterprise単体の価格は公式で確認できず | Business版の製品ページ［出典43］（【2026-12-12】URLは新版の案内ページに変わり、$21の表示は再確認できない。2026-10-21時点の記録）。2026-10-21の検索で、Standard・Plus・Notebook単体の公開価格は見つからなかった | 一部確認（価格は変わりうる。本文には書いていない）。Standard・Plus・Notebook単体は「公開価格を確認できなかった」（公開されていないとは断定しない） |
 | N17 | 個人の有料プラン（Google AI Plus・Pro・Ultra）も、データの扱いは無料と同じ（フィードバックしない限り学習に使わない。フィードバック時は全体を人が見うる）。有料プランの特典は上限（ノートブック数・ソース数・生成回数）や機能など | Gemini Notebookのプランのヘルプ（Standard／Plus／Pro／Ultra各列の「Data Handling」は共通の1文）［出典46］。公式はデータ扱いを有料プラン別に分けて書いていない | 確認済（専用アプリの範囲。「有料でも同じ」は、公式がプラン別に分けていないことからの読み取り。別サービスへ共有したデータは共有先の条件に従う［出典40］） |
 | N18 | Workspaceの版は、「追加サービス」扱い（Business Base、Essentials Starter、Workspace Individual、G Suite、Cloud Identity、Chrome Enterprise、Android Enterprise）、「コアサービス」（Business Starter／Standard／Plus、Enterprise Essentials／Standard／Plus、Frontline各版、Nonprofits、Education各版等）、AIアドオン（AI Expanded Access・AI Ultra Access）に分かれる | Gemini Notebookの職場・学校アカウントのヘルプの版別表［出典39］（2026-10-21に生HTMLで取得） | 確認済。版別表は6列で、各列の規約の対応は表の並びの読み取りになるため、本文はグループ単位の記述に留めた |
 | N19 | 追加サービス扱いの版の規約はGoogle利用規約。コアサービス・AIアドオンの職場アカウントはGoogle Cloud利用規約。Education系はWorkspace for Education利用規約 | 同ヘルプの規約の行［出典39］、フィードバックページ［出典40］（"core service or an add-on"→Cloud利用規約） | 確認済 |
@@ -1202,7 +1202,7 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 
 **運用ルール**: 付録の各行は、台帳のIDを起点に作った転記・要約である。台帳のID（または、その根拠の原文）が変わったら、**該当する本文、付録、PDFを、同じ変更で更新する**（付録Cだけが古くならないようにする）。付録に新しい事実の主張は足していない。付録の行ラベルは「付A1」「付B1」「付C1」の形で、台帳の既存ID（A1〜A7＝§7のAWS、C1〜C19＝§9のチェックリスト）と区別する。付録が指す台帳のIDは、S2〜S4＝§4、V1＝§23、A1〜A7＝§7、C1〜C19＝§9（同じIDが別の節にもあるため）。
 
-**ページ**: 付録A＝p.35、付録B＝p.36、付録C-1（Google）＝p.37、付録C-2（Anthropic・OpenAI・AWS）＝p.38。出典一覧はp.39〜42。（履歴: 本節の作成時は、付録A〜Cがp.33〜36、出典一覧がp.37〜40。2026-12-12に要点ページ2ページを目次の直後へ挿入して、p.3以降が2ページずつ後ろへずれた。本節より前の節の文章中の「p.N」は、当時のページで、過去の検証記録として残している）。既存のp.1〜32の本文は変えていない。変えたのは、p.2（目次に付録の1行、注記の「必ず」を削除、注記の上余白を10pxから6pxに）と、p.3（導線の1文、出典一覧のページ番号は自動で更新）のみ。
+**ページ**: 付録A＝p.35、付録B＝p.36、付録C-1（Google）＝p.37、付録C-2（Anthropic・OpenAI・AWS）＝p.38。出典一覧はp.40〜43。（履歴: 本節の作成時は、付録A〜Cがp.33〜36、出典一覧がp.37〜40。2026-12-12に要点ページ2ページを目次の直後へ挿入して、p.3以降が2ページずつ後ろへずれた。本節より前の節の文章中の「p.N」は、当時のページで、過去の検証記録として残している）。既存のp.1〜32の本文は変えていない。変えたのは、p.2（目次に付録の1行、注記の「必ず」を削除、注記の上余白を10pxから6pxに）と、p.3（導線の1文、出典一覧のページ番号は自動で更新）のみ。
 
 **区分の定義**: 出典の種類（法令／通則編・外国提供編・Q&A／ベンダー公式／筆者の検証・検索）と、記述の性質（法令上の義務／対象事業者への要件／公式の説明／本資料の推奨水準／筆者の検証／筆者の確認〔不存在〕／法令の状況）を分けて示す。台帳の「読み方」と「推奨水準」の節に従う。「確認した範囲では示されていない」「規定は見当たらない」は、公式の記載ではなく、筆者の語の検索による不存在の確認（X7・I3）として区別した。
 
@@ -1276,3 +1276,36 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 | 読者別の読み方（経営層・情報システム担当・現場責任者） | 該当ページの章 | — | 章へのリンクのみ。ページ番号は `data-toc-target` で自動 |
 
 **確認できていない点**: p.19（第9章）の「今日からできる」「正直まだできない」の本文と、要点ページの同じ趣旨の文は、別々に書かれている。第9章の文言（口語、「2026年11月時点」）の修正は、公開向けの内容修正（別のPR）で行う。
+
+## 37. 公開向けの内容の品質改善（要点ページに続く2本目、2026-12-12）
+
+**位置づけ**: 「そのまま外部に出せる水準」にするための、表現・構成の修正。**新しい事実の主張は足していない**（付録Dの名称の対照表は、既存の台帳〔§32・§34〕の記録と、下記の原文確認の範囲）。修正は、別系統の読み取り専用の監査（内容面）の指摘を、1件ずつ本文で確認してから行った。
+
+| 区分 | 内容 | 扱い |
+|---|---|---|
+| 確認時点 | 表紙・第9章の「2026年11月時点」を「2026年12月12日時点」に統一。ISO形式の日付（本文中の5件）を和文形式に統一 | 反映 |
+| 出典一覧 | 見出し「すべて公式…で直接確認」を「公式ドキュメント・公式ポータル」に改め、[†]は筆者の検証と明記。「台帳§34」「再照合」「描画して再取得」などの作業メモを削除し、「版・更新日が前回と同じ文書は再取得を省略」「OpenAI Trust Portal [65] など一部は今回再取得していない」と実態を書いた（Codexの指摘。§34の「一部は未再取得」を落としていたため） | 反映 |
+| 名称の対照表（付録D、p.39） | Gemini Enterprise／新版Gemini for business／Business版／Gemini Notebook／Agent Platform の呼び名と、公式の現在の名称・出来事を別々の行に整理。p.22の「公式名は2026-12に…改称」は付録Dへの案内に改めた。Notebookの行は、出典[17]が記載する範囲（Enterprise版: NotebookLM Enterprise→Gemini Notebook Enterprise〔2026-07-16〕→Gemini Notebook for business〔2026-11-12〕、N1）に限定し、個人・Workspace版は確認していないと明記した（Codexの指摘） | 反映（原文の確認は下記） |
+| 内部参照 | 付録A・Bの「台帳ID」を「根拠記録ID」に、「確認先・台帳」を「確認先・根拠記録」に改め、検証台帳と論点シートの公開URLを導入文に付けた | 反映（IDの列は残した。公開リポジトリの台帳の行を指すため） |
+| 「未整理」 | 「判定なし」に統一し、付録C-1で意味（一次情報が足りずTierを示していない）を明記。付C2は、Tier Cの要件を満たさないため「C不可。A・Bは判定なし」にした | 反映 |
+| 章名 | 目次・ページ上部の見出し・フッターの章名を、目次の章名にそろえた（第3章・第3章補足・第4章・第7章補足・第8章・第10章・第11章） | 反映 |
+| 文言 | 第9章の「正直」「片手間で進めるのは難しい」を改め、「前章②」を「第8章②」にした。「次の2つ」を実際の構成に合わせた。「要確認」は、読者が取る行動（提供元に書面で確認）に書き換えた | 反映 |
+| 表記ゆれ | Standard/Plus→Standard／Plus、AWS Bedrock→Amazon Bedrock、「令和８年」→「令和8年」、PPCの初出に正式名を併記、表紙の「[n]は出典の番号」の重複説明を削除 | 反映 |
+| 出典[43] | 本文から参照されていない。付録Dの「Business版」の行に付けたが、[43]の現在のページ（新版Gemini for businessの案内）にはBusiness版の保存・処理の場所の記載がなく、根拠にならないため外した（別系統レビューの指摘）。番号と台帳（N14・N16）の根拠は維持。チェッカーでは理由つきの許可リストで扱う | 外した |
+
+**2026-12-12に原文で確認した範囲**（`curl` で取得した公式ページ）:
+- Google Cloud「Service Specific Terms」: 「33. Gemini for business (formerly Gemini Enterprise) (including Antigravity in Gemini for business)」、「Gemini platform (formerly Gemini Enterprise Agent Platform)」、「Gemini platform API (formerly Gemini Enterprise Agent Platform API)」の記載。
+- Gemini Enterprise のリリースノート: 題名「Gemini Enterprise (Classic) release notes」、「Gemini Notebook Enterprise is renamed to Gemini Notebook for business」の記載、モバイルアプリが「Google Gemini Business」に改称されたこと。
+- 従来版（Standard／Plus）と Gemini Notebook for business の日本ロケーションの文書の題名: 「Data residency for Gemini Enterprise Standard and Plus Editions and Gemini Notebook for business」。
+
+**別系統レビューの指摘による追加の原文確認**（2026-12-12、`curl`）:
+- Business版のヘルプ（出典[18]、support.google.com/g/answer/17140632、Last updated: November 11, 2026）の冒頭: 「You're viewing documentation for the classic version of Gemini Enterprise Business Edition. For the new version, see the Gemini Team documentation.」→ 付録Dの「Business版」の行に、「公式は、Business版の新版の文書を『Gemini Team』としている」と書いた。
+- cloud.google.com/gemini-enterprise/business（出典[43]のURL）は、現在は「Gemini for business」の案内ページ。版として Team plans（Team Standard・Team Premium）、Enterprise plans、Pay-as-you-go を挙げ、「Existing Gemini Enterprise Business edition customers can continue to log in」とある。Business版の保存・処理の場所の記載はない。→ 新版の行に Team を加え、「Teamの保存先は未確認」と書いた。「globalのみ」は、出典17の新版locations文書が対象とするEnterprise／Enterprise Plus／従量課金の3つについての記載に限定した。
+
+**今回は再取得していない点**（台帳§32・§34の記録に拠る）: 新版「Gemini for business」（Enterprise／Enterprise Plus／従量課金）が2026-12-09にGAで、現時点でglobalのみであること、Enterprise版のNotebookが2026-07-16に「Gemini Notebook」へ改称したこと、ISMAPの登録名。付録Dの該当行は、この記録を出典[17]の範囲で書いている。
+
+**監査の指摘のうち、そのまま採らなかったもの**:
+- 「第9章の『前章②』は、ISMAPの説明（第4章）を指して誤り」: 第8章の②は「安全管理措置（法23条）」で、ISMAP登録の確認は②に属するため、参照は誤りではなかった。「前章」が第8章を指すことが分かりにくいだけだったので、「第8章②」に書き換えた。
+- 「台帳IDが公開資料で意味不明」: 導入文に公開リポジトリの台帳へのリンクは既にあった。論点シートへの参照にリンクがなかったため、リンクを付けた。IDの列は削除していない。
+- 出典一覧の並び順（番号順でない）は、本文の番号を変えない前提で、公開に必須ではないため、PR4（余力枠）に回した。
+- 第9章と要点ページの「できること・できないこと」の重複は、第9章の本文を要点と別に残した（章の本文としての完結性を優先）。文言（口語・日付）は直した。
