@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "check:deck": "python3 -I scripts/check-deck-links.py",
     "generate:pdf": "node scripts/generate-pdf.mjs"
   },
   "dependencies": {

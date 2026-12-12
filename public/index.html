@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  元PDF「個人情報×生成AI 実務ガイド」(A4横・元は36ページ、現行は付録A〜Cを加えた40ページ) と同一の固定レイアウトHTML。
+  元PDF「個人情報×生成AI 実務ガイド」(A4横・元は36ページ、現行は要点2ページと付録A〜Cを加えた42ページ) と同一の固定レイアウトHTML。
   サイトのルート(/)としてそのまま配信される単一ソース。
   scripts/generate-pdf.mjs がこのファイルを開いて public/downloads/pii-genai-guide.pdf を生成する。
   本文を更新したら `pnpm generate:pdf` を再実行してPDFを再生成すること。
@@ -140,6 +140,7 @@
   ul.list li::marker{ color:#5A6B84; }
 
   .cols2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .cols3{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
   .box{
     border:1px solid #DCE3EC; border-radius:10px; padding:14px 16px; background:#FBFCFE;
   }
@@ -192,7 +193,7 @@
   }
   .toc-list .tn{ font-family:var(--font-mono); color:#2857A6; font-weight:700; width:30px; flex:none; }
   .toc-list .tt{ flex:1; font-weight:700; }
-  .toc-list .ts{ color:#5A6B84; font-size:11px; font-weight:400; display:block; margin-top:0; }
+  .toc-list .ts{ color:#5A6B84; font-size:11px; font-weight:400; display:inline; margin-left:10px; }
   .toc-list .tp{ font-family:var(--font-mono); color:#5A6B84; font-size:12.5px; }
   .toc-list a.toc-link{ display:flex; align-items:baseline; gap:10px; flex:1; color:inherit; text-decoration:none; }
   .toc-list a.toc-link:hover .tt, .toc-list a.toc-link:focus-visible .tt{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
@@ -248,7 +249,7 @@
   }
   @media (max-width:900px){
     .page{ width:100%; min-height:auto; padding:24px 18px 56px; }
-    .cols2, .refs-grid{ grid-template-columns:1fr; }
+    .cols2, .cols3, .refs-grid{ grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -292,11 +293,12 @@
   </section>
 
   <!-- ============ PAGE 2: TOC ============ -->
-  <section class="page" style="padding-top:10mm;">
+  <section class="page" id="sec-toc" data-toc="toc" style="padding-top:10mm;">
     <div class="page-body">
       <div class="eyebrow">Contents</div>
       <h2 class="h2" style="font-size:26px;">目次</h2>
       <ul class="toc-list" id="toc" style="margin-top:2px;">
+        <li><a class="toc-link" href="#sec-digest"><span class="tn">要</span><span class="tt">要点：まずここだけ読む<span class="ts">結論3点・Tierの早見・読者別の読み方</span></span><span class="tp" data-toc-target="digest"></span></a></li>
         <li><a class="toc-link" href="#sec-intro"><span class="tn">00</span><span class="tt">はじめに<span class="ts">なぜこの整理が必要か</span></span><span class="tp" data-toc-target="intro"></span></a></li>
         <li><a class="toc-link" href="#sec-pillars"><span class="tn">01</span><span class="tt">大原則：個人情報保護法の「2つの壁」<span class="ts">安全管理措置と、適法な取得・利用は独立している</span></span><span class="tp" data-toc-target="pillars"></span></a></li>
         <li><a class="toc-link" href="#sec-flow"><span class="tn">02</span><span class="tt">判定フロー：3つの質問<span class="ts">個人特定情報／要配慮個人情報／処理体制の3段階判定</span></span><span class="tp" data-toc-target="flow"></span></a></li>
@@ -325,7 +327,92 @@
     <div class="page-footer"><span>個人情報×生成AI 実務ガイド</span><span class="pn"></span></div>
   </section>
 
-  <!-- ============ PAGE 3: はじめに ============ -->
+  <!-- ============ PAGE 3: 要点① 結論と判定 ============ -->
+  <section class="page" id="sec-digest" data-toc="digest" style="padding-top:10mm;">
+    <div class="page-body">
+      <div class="eyebrow">要点 ①　まずここだけ読む</div>
+      <h2 class="h2">結論は3点です。詳しい根拠と条件は、各ページで確認してください</h2>
+      <p style="margin-top:6px;">この資料は、介護・福祉分野の民間事業者が、生成AIに個人情報を入れてよいかを判断するための整理です。この2ページは要約で、判断の根拠ではありません。必ず該当ページの条件を確認してください。</p>
+
+      <div class="cols3" style="margin-top:6px;">
+        <div class="box accent">
+          <h3 class="h3">① 「守る」と「扱ってよいか」は別の義務</h3>
+          <p style="font-size:12.5px; line-height:1.7;">「ISMAP登録済み」「学習に使われない」は、データを守る仕組み（法23条）の話です。利用目的の特定・通知、法が求める場面での要配慮個人情報の取得の同意・外国にある第三者への提供の同意などは別に満たす必要があり、技術だけでは代わりになりません。<br>→ <a href="#sec-pillars">第1章 <span data-toc-target="pillars"></span></a>・<a href="#sec-crossborder">第3章 <span data-toc-target="crossborder"></span></a></p>
+        </div>
+        <div class="box accent">
+          <h3 class="h3">② 3つの質問で、入れてよい水準を決める</h3>
+          <p style="font-size:12.5px; line-height:1.7;"><b>質問1</b> 個人を特定できる情報か。いいえなら匿名化データ（Tier A。組み合わせでの再識別を確認のうえ）。<br><b>質問2</b> 要配慮個人情報（病歴・障害・犯罪歴等）か。いいえなら通常の個人情報（Tier B）。<br><b>質問3</b> 保存とAI処理の両方が日本国内で完結し、3省2ガイドライン相当の組織的措置まで整っているか。はいなら条件つき（Tier C）、いいえなら利用を控えます。<br>→ <a href="#sec-flow">第2章 <span data-toc-target="flow"></span></a></p>
+        </div>
+        <div class="box accent">
+          <h3 class="h3">③ 実名の要配慮情報は、技術と法務の両方が前提</h3>
+          <p style="font-size:12.5px; line-height:1.7;">Tier Cの技術構成を整えても、同意・委託先との契約・安全管理措置などの法務対応が残ります。「ここまで整えば入力してよい前提環境」の必要条件は、チェックリストにまとめています。<br>→ <a href="#sec-tierc">第7章 <span data-toc-target="tierc"></span></a>・<a href="#sec-legal">第8章 <span data-toc-target="legal"></span></a>・<a href="#sec-checklist">第10章 <span data-toc-target="checklist"></span></a></p>
+        </div>
+      </div>
+
+      <h3 class="h3" style="margin-top:12px;">実名データの3段階（Tier A / B / C）</h3>
+      <div class="tbl-wrap" style="margin-top:4px;"><table>
+        <thead><tr><th style="width:17%;">Tier</th><th style="width:30%;">代表的な用途</th><th>技術要件（本資料の推奨水準）</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag good">A</span> 匿名化</td><td>個人が特定されない一般的な文章生成・要約・案内文</td><td>特別な要件なし。一般的なクラウドAIで可</td></tr>
+          <tr><td><span class="tag warn">B</span> 通常の個人情報（実名）</td><td>施設名・担当者名等を含む議事録・案内文</td><td>ISMAP登録済みクラウド（目安）＋DPA（データ処理契約）＋法が求める場面での本人同意</td></tr>
+          <tr><td><span class="tag stamp">C</span> 要配慮個人情報（実名）</td><td>ケース記録の要約、相談面談音声の議事録、書類のAI OCR化</td><td>Bの要件に加え、保存とAI処理が日本国内に完全に閉じること、APIキーレス認証、3省2ガイドライン相当の組織的措置（<a href="#sec-tiers">第5章 <span data-toc-target="tiers"></span></a>）</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:6px; font-size:var(--fs-caption); color:#5A6B84;">表の技術要件は本資料の推奨水準です。本人の同意など法令が求める事項（法17〜28条）は、これとは別に必要です。質問3の「はい」は、保存とAI処理の両方が日本国内に閉じていることを、サービス・版ごとに確認できた場合に限ります（国内保存だけで、AI処理の場所が未確認なら「はい」とは読みません）。</p>
+    </div>
+    <div class="page-footer"><span>要点 ①　結論と判定</span><span class="pn"></span></div>
+  </section>
+
+  <!-- ============ PAGE 4: 要点② できること・避けること・読み方 ============ -->
+  <section class="page" id="sec-digest2" data-toc="digest2" style="padding-top:10mm;">
+    <div class="page-body">
+      <div class="eyebrow">要点 ②　まずここだけ読む</div>
+      <h2 class="h2">今日からできること、避けること。そして、読者別の読み方</h2>
+
+      <div class="cols2" style="margin-top:8px;">
+        <div class="box good">
+          <h3 class="h3">今日からできること</h3>
+          <p style="font-size:13px; line-height:1.8;">個人が特定されない一般的な文章生成・要約・案内文は、今のツールのままで使えます。氏名等を仮名に置き換えても、年代・地域・利用施設の組み合わせなどから、本人が再識別できてしまう場合があります。迷ったら、入れません。<br>→ <a href="#sec-flow">第2章 <span data-toc-target="flow"></span></a>・<a href="#sec-summary">第9章 <span data-toc-target="summary"></span></a></p>
+        </div>
+        <div class="box stamp">
+          <h3 class="h3">まだ、できないこと・使わないもの</h3>
+          <p style="font-size:13px; line-height:1.8;">利用者の実名と病歴・生活歴等を、本人同意・委託先監督・越境移転対応・安全管理措置を整えないまま、今のツール・契約のままで入れることは避けてください。Google AI Studioの素のAPIキーも使いません（ISMAP未登録。無料枠は入力が製品改善に使われます）。<br>→ <a href="#sec-tiers">第5章 <span data-toc-target="tiers"></span></a>・<a href="#sec-summary">第9章 <span data-toc-target="summary"></span></a></p>
+        </div>
+      </div>
+
+      <h3 class="h3" style="margin-top:14px;">読者別の読み方</h3>
+      <div class="cols3" style="margin-top:4px;">
+        <div class="vcard">
+          <div class="vcard-head"><h3 class="h3">経営層・意思決定者</h3></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="digest"></span></span><span>要点（結論と判定）</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="legal"></span></span><span><a href="#sec-legal">第8章</a> 技術を固めても残る法務対応</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="summary"></span></span><span><a href="#sec-summary">第9章</a> まとめ：進め方</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="checklist"></span></span><span><a href="#sec-checklist">第10章</a> 入力してよい環境のチェックリスト</span></div>
+        </div>
+        <div class="vcard">
+          <div class="vcard-head"><h3 class="h3">情報システム担当</h3></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="tiers"></span></span><span><a href="#sec-tiers">第5章</a> Tier A / B / C</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="tierc"></span></span><span><a href="#sec-tierc">第7章</a> Tier Cの技術構成と根拠</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="geminicmp"></span></span><span><a href="#sec-geminicmp">第12〜17章</a> サービス別（Gemini・Notebook・Workspace・Antigravity・Claude・ChatGPT）</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="appendixC"></span></span><span><a href="#sec-appendixC">付録C</a> サービス別早見表</span></div>
+        </div>
+        <div class="vcard">
+          <div class="vcard-head"><h3 class="h3">現場責任者・施設長</h3></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="flow"></span></span><span><a href="#sec-flow">第2章</a> 判定フローと具体例</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="cases"></span></span><span><a href="#sec-cases">第6章</a> よくある間違いと正しい対応</span></div>
+          <div class="vrow n"><span class="lab wide"><span data-toc-target="sectors"></span></span><span><a href="#sec-sectors">第11章</a> 福祉の業種別早見表</span></div>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:12px;">
+        <h3 class="h3">サービス別の判定は、個別ページで確認してください</h3>
+        <p style="font-size:13px; line-height:1.8;">製品名が同じでも、版・契約・機能で判定が変わります（例：同じ「Gemini」でも、アプリと開発用で条件が異なります）。この要点にはサービス別の判定を載せていません。第12〜17章の各ページと、付録Cの早見表（<a href="#sec-appendixC"><span data-toc-target="appendixC"></span></a>・<a href="#sec-appendixC2"><span data-toc-target="appendixC2"></span></a>）で、使う版ごとに確認してください。根拠の強さと見解が分かれる点は<a href="#sec-appendixA">付録A・B <span data-toc-target="appendixA"></span></a>、出典は<a href="#sec-refs">出典一覧 <span data-toc-target="refs"></span></a>にあります。法的助言ではなく、運用前に専門家へ確認してください。</p>
+      </div>
+    </div>
+    <div class="page-footer"><span>要点 ②　できること・避けること・読み方</span><span class="pn"></span></div>
+  </section>
+
+  <!-- ============ PAGE 5: はじめに ============ -->
   <section class="page" id="sec-intro" data-toc="intro" style="padding-top:10mm;">
     <div class="page-body">
       <div class="eyebrow">00　はじめに</div>
@@ -754,7 +841,7 @@
           <p style="margin-top:8px;"><b>問題：</b>このAPIキーはISMAPリスト未登録の別製品で、無料枠は入力が製品改善に使われうる仕様です<sup class="cite"><a href="#r13" title="出典一覧 [13] へ移動">[13]</a></sup>。「自分たちで作ったから安心」という思い込みが、実は最も無防備な経路になっている典型例です。</p>
         </div>
         <div class="box good">
-          <p><b>OK：</b>同じ機能をVertex AI（Gemini Enterprise Agent Platform）のAPIで作り直す。ISMAP登録のある基盤ですが、日本のエンドポイント・対応モデル・保存先の指定など、第7章とp.20の条件を満たしてから、要配慮情報を扱います。</p>
+          <p><b>OK：</b>同じ機能をVertex AI（Gemini Enterprise Agent Platform）のAPIで作り直す。ISMAP登録のある基盤ですが、日本のエンドポイント・対応モデル・保存先の指定など、第7章と<span data-toc-target="geminicmp"></span>の条件を満たしてから、要配慮情報を扱います。</p>
           <p style="margin-top:8px;"><b>ポイント：</b>「内製・自作だから安全」とは限りません。むしろ管理者の目が届きにくく、リスクが放置されやすい経路です。</p>
         </div>
       </div>
@@ -1680,7 +1767,7 @@
       <div class="eyebrow">付録A　根拠の強さ早見表</div>
       <h2 class="h2" style="font-size:22px;">主張ごとに、出典の種類と、記述の性質（義務か、公式の説明か、本資料の推奨か）を分けて見る</h2>
       <p style="margin-top:4px; font-size:11px; line-height:1.5;">一次情報を出典とする整理で、本資料の推奨水準を含みます。法的助言ではありません。台帳IDは、<a href="https://github.com/yasushi-honda/pii-genai-guide/blob/main/docs/claim-source-ledger.md" target="_blank" rel="noopener noreferrer">台帳（claim-source-ledger.md）</a>の行に対応します。</p>
-      <div class="tbl-wrap" style="margin:3px 0 2px;"><table class="tbl-dense" style="font-size:8.8px;"><thead><tr><th style="width:4.5%;">#</th><th style="width:46%;">主張（条件・例外を含む）</th><th style="width:16%;">出典の種類</th><th style="width:12%;">記述の性質</th><th style="width:11%;">台帳ID</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付A1</td><td>要配慮個人情報の取得は、原則として本人の同意が必要（法20条2項。例外は1〜8号。判断能力が不十分な方は法定代理人の同意）。利用目的の特定・通知公表・目的外利用の制限（法17・18・21条）</td><td>法令・通則編</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">L1〜L3・X6</td><td class="mono">p.4・7・18</td></tr><tr><td class="mono">付A2</td><td>安全管理措置（法23条）と委託先の監督（法25条）。条文は「必要かつ適切」で、具体的な方法は定めていない</td><td>法令・通則編</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">L4</td><td class="mono">p.4・16</td></tr><tr><td class="mono">付A3</td><td>外国にある第三者への提供は、原則として、外国名等を示した本人の同意が必要（法28条1項・2項。委託先も対象）。例外：同等水準国（EEA・英国。GDPR等に服する提供先に限る）、基準適合体制（次行）、法27条1項各号の場合（法令に基づく場合など）。別に、そもそも「提供」に当たらない整理（クラウド事業者が契約上個人データを取り扱わず、アクセス制御が適切な場合。この場合も、外国の制度把握を含む安全管理措置と、サーバ所在国等を本人の知り得る状態に置くことが必要）</td><td>法令・外国提供編・Q&amp;A</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">L6・X1〜X5・X8</td><td class="mono">p.7</td></tr><tr><td class="mono">付A4</td><td>基準適合体制は、①提供先との契約・確認書等で法の趣旨に沿った措置を確保する、または②国際的な枠組みの認定（CBPR認証の取得など）。事前の届出は不要。「適切かつ合理的な方法」は個別判断</td><td>外国提供編（規則16条）</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">X10</td><td class="mono">p.7</td></tr><tr><td class="mono">付A5</td><td>基準適合体制を根拠に同意なしで提供した場合は、提供先で当該個人データの取扱いが継続する限り、年1回程度以上、実施状況と外国制度の影響を確認し、支障があれば必要かつ適切な措置、継続が困難なら提供を停止する。本人の求めには、遅滞なく、規則18条3項の7項目を情報提供する（業務の適正な実施に著しい支障のおそれがあるときは、全部または一部を提供しないことができる）。本人同意を根拠にした場合は不要</td><td>法令（法28条3項・規則18条）・外国提供編</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">X11</td><td class="mono">p.7</td></tr><tr><td class="mono">付A6</td><td>生成AI：同意なく個人データを入力し、応答出力以外で取り扱われる場合は、法違反となる可能性があり、機械学習に利用しないこと等の確認が求められる（PPC注意喚起）。応答出力のためだけに処理する場合の法28条上の扱いは、通則編・外国提供編・Q&amp;A・注意喚起で確認した範囲では示されていない</td><td>PPCの注意喚起（令和5年6月）／筆者の検索</td><td><span class="tag accent">公式の説明</span><br><span class="tag gray">筆者の確認（不存在）</span></td><td class="mono">S2・X7</td><td class="mono">p.8</td></tr><tr><td class="mono">付A7</td><td>ISMAPは政府のクラウド調達の制度で、基盤（IaaS・PaaS）の登録は上位のSaaSに自動で及ばない（ISMAP運営主体の説明）。民間事業者に登録サービスの利用を求める規定は、法令本文・通則編・外国提供編・Q&amp;Aでは見当たらない</td><td>ISMAP運営主体の公式文書／筆者の検索</td><td><span class="tag accent">公式の説明</span><br><span class="tag gray">筆者の確認（不存在）</span></td><td class="mono">I2〜I5</td><td class="mono">p.9</td></tr><tr><td class="mono">付A8</td><td>厚労省第7.0版は、医療機関等（介護事業者を含む）が対象。福祉施設への直接適用とは限らず、案件ごとに確認する。本資料は参考水準とする</td><td>厚労省ガイドライン</td><td><span class="tag warn">対象事業者への要件</span></td><td class="mono">M1・M4・D7</td><td class="mono">p.8・19</td></tr><tr><td class="mono">付A9</td><td>経産省・総務省第2.0版：対象事業者に、プライバシーマーク認定またはISMS認証（政府クラウド認証等で代替可）の取得を求める。誰が取得するか（事業者自身）と、基盤のISMAP登録や秘密保持契約では代替にならない点は、本資料の読み</td><td>経産省・総務省ガイドライン</td><td><span class="tag warn">対象事業者への要件</span></td><td class="mono">M6〜M8</td><td class="mono">p.8</td></tr><tr><td class="mono">付A10</td><td>厚労省Q&amp;A Q18：生成AIのプロンプトに医療情報を入力する場合で、医療情報が保存されないことが契約等で担保されていれば、国内法の適用を受けていることは必須ではない（不要になるのは国内法の確認のみ。同意等は別。「学習に使わない」のみの契約が当たるかは未確認）</td><td>厚労省Q&amp;A（令和8年9月）</td><td><span class="tag accent">公式の説明</span></td><td class="mono">M3</td><td class="mono">p.18</td></tr><tr><td class="mono">付A11</td><td>Tier A／B／C の技術要件、「別に整える項目」（DPA・3省2ガイドライン相当の組織的措置・ログ設計）の水準、ISMAP登録を目安とすること、チェックリスト（A区分は法令上の根拠が中心、B〜Eは推奨）。法23・25条の義務自体は別にある</td><td>本資料</td><td><span class="tag gray">本資料の推奨水準</span></td><td class="mono">推奨水準の節・C1〜C19</td><td class="mono">p.5・10・16・18</td></tr><tr><td class="mono">付A12</td><td>日本語OCRの精度比較、要約用軽量モデルのCPU評価</td><td>筆者の検証</td><td><span class="tag gray">筆者の検証[†]</span></td><td class="mono">O5・O8・O10・O12</td><td class="mono">p.14・15</td></tr></tbody></table></div>
+      <div class="tbl-wrap" style="margin:3px 0 2px;"><table class="tbl-dense" style="font-size:8.8px;"><thead><tr><th style="width:4.5%;">#</th><th style="width:46%;">主張（条件・例外を含む）</th><th style="width:16%;">出典の種類</th><th style="width:12%;">記述の性質</th><th style="width:11%;">台帳ID</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付A1</td><td>要配慮個人情報の取得は、原則として本人の同意が必要（法20条2項。例外は1〜8号。判断能力が不十分な方は法定代理人の同意）。利用目的の特定・通知公表・目的外利用の制限（法17・18・21条）</td><td>法令・通則編</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">L1〜L3・X6</td><td class="mono"><span data-toc-target="pillars"></span>・<span data-toc-num="crossborder"></span>・<span data-toc-num="checklist"></span></td></tr><tr><td class="mono">付A2</td><td>安全管理措置（法23条）と委託先の監督（法25条）。条文は「必要かつ適切」で、具体的な方法は定めていない</td><td>法令・通則編</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">L4</td><td class="mono"><span data-toc-target="pillars"></span>・<span data-toc-num="legal"></span></td></tr><tr><td class="mono">付A3</td><td>外国にある第三者への提供は、原則として、外国名等を示した本人の同意が必要（法28条1項・2項。委託先も対象）。例外：同等水準国（EEA・英国。GDPR等に服する提供先に限る）、基準適合体制（次行）、法27条1項各号の場合（法令に基づく場合など）。別に、そもそも「提供」に当たらない整理（クラウド事業者が契約上個人データを取り扱わず、アクセス制御が適切な場合。この場合も、外国の制度把握を含む安全管理措置と、サーバ所在国等を本人の知り得る状態に置くことが必要）</td><td>法令・外国提供編・Q&amp;A</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">L6・X1〜X5・X8</td><td class="mono"><span data-toc-target="crossborder"></span></td></tr><tr><td class="mono">付A4</td><td>基準適合体制は、①提供先との契約・確認書等で法の趣旨に沿った措置を確保する、または②国際的な枠組みの認定（CBPR認証の取得など）。事前の届出は不要。「適切かつ合理的な方法」は個別判断</td><td>外国提供編（規則16条）</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">X10</td><td class="mono"><span data-toc-target="crossborder"></span></td></tr><tr><td class="mono">付A5</td><td>基準適合体制を根拠に同意なしで提供した場合は、提供先で当該個人データの取扱いが継続する限り、年1回程度以上、実施状況と外国制度の影響を確認し、支障があれば必要かつ適切な措置、継続が困難なら提供を停止する。本人の求めには、遅滞なく、規則18条3項の7項目を情報提供する（業務の適正な実施に著しい支障のおそれがあるときは、全部または一部を提供しないことができる）。本人同意を根拠にした場合は不要</td><td>法令（法28条3項・規則18条）・外国提供編</td><td><span class="tag stamp">法令上の義務</span></td><td class="mono">X11</td><td class="mono"><span data-toc-target="crossborder"></span></td></tr><tr><td class="mono">付A6</td><td>生成AI：同意なく個人データを入力し、応答出力以外で取り扱われる場合は、法違反となる可能性があり、機械学習に利用しないこと等の確認が求められる（PPC注意喚起）。応答出力のためだけに処理する場合の法28条上の扱いは、通則編・外国提供編・Q&amp;A・注意喚起で確認した範囲では示されていない</td><td>PPCの注意喚起（令和5年6月）／筆者の検索</td><td><span class="tag accent">公式の説明</span><br><span class="tag gray">筆者の確認（不存在）</span></td><td class="mono">S2・X7</td><td class="mono"><span data-toc-target="scope"></span></td></tr><tr><td class="mono">付A7</td><td>ISMAPは政府のクラウド調達の制度で、基盤（IaaS・PaaS）の登録は上位のSaaSに自動で及ばない（ISMAP運営主体の説明）。民間事業者に登録サービスの利用を求める規定は、法令本文・通則編・外国提供編・Q&amp;Aでは見当たらない</td><td>ISMAP運営主体の公式文書／筆者の検索</td><td><span class="tag accent">公式の説明</span><br><span class="tag gray">筆者の確認（不存在）</span></td><td class="mono">I2〜I5</td><td class="mono"><span data-toc-target="ismap"></span></td></tr><tr><td class="mono">付A8</td><td>厚労省第7.0版は、医療機関等（介護事業者を含む）が対象。福祉施設への直接適用とは限らず、案件ごとに確認する。本資料は参考水準とする</td><td>厚労省ガイドライン</td><td><span class="tag warn">対象事業者への要件</span></td><td class="mono">M1・M4・D7</td><td class="mono"><span data-toc-target="scope"></span>・<span data-toc-num="sectors"></span></td></tr><tr><td class="mono">付A9</td><td>経産省・総務省第2.0版：対象事業者に、プライバシーマーク認定またはISMS認証（政府クラウド認証等で代替可）の取得を求める。誰が取得するか（事業者自身）と、基盤のISMAP登録や秘密保持契約では代替にならない点は、本資料の読み</td><td>経産省・総務省ガイドライン</td><td><span class="tag warn">対象事業者への要件</span></td><td class="mono">M6〜M8</td><td class="mono"><span data-toc-target="scope"></span></td></tr><tr><td class="mono">付A10</td><td>厚労省Q&amp;A Q18：生成AIのプロンプトに医療情報を入力する場合で、医療情報が保存されないことが契約等で担保されていれば、国内法の適用を受けていることは必須ではない（不要になるのは国内法の確認のみ。同意等は別。「学習に使わない」のみの契約が当たるかは未確認）</td><td>厚労省Q&amp;A（令和8年9月）</td><td><span class="tag accent">公式の説明</span></td><td class="mono">M3</td><td class="mono"><span data-toc-target="checklist"></span></td></tr><tr><td class="mono">付A11</td><td>Tier A／B／C の技術要件、「別に整える項目」（DPA・3省2ガイドライン相当の組織的措置・ログ設計）の水準、ISMAP登録を目安とすること、チェックリスト（A区分は法令上の根拠が中心、B〜Eは推奨）。法23・25条の義務自体は別にある</td><td>本資料</td><td><span class="tag gray">本資料の推奨水準</span></td><td class="mono">推奨水準の節・C1〜C19</td><td class="mono"><span data-toc-target="flow"></span>・<span data-toc-num="tiers"></span>・<span data-toc-num="legal"></span>・<span data-toc-num="checklist"></span></td></tr><tr><td class="mono">付A12</td><td>日本語OCRの精度比較、要約用軽量モデルのCPU評価</td><td>筆者の検証</td><td><span class="tag gray">筆者の検証[†]</span></td><td class="mono">O5・O8・O10・O12</td><td class="mono"><span data-toc-target="cost"></span>・<span data-toc-num="localai"></span></td></tr></tbody></table></div>
     </div>
     <div class="page-footer"><span>付録A　根拠の強さ早見表</span><span class="pn"></span></div>
   </section>
@@ -1690,7 +1777,7 @@
       <div class="eyebrow">付録B　見解が分かれる点</div>
       <h2 class="h2" style="font-size:22px;">一次情報で判断が定まっていない点は、個別の確認に進むための論点として整理します</h2>
       <p style="margin-top:4px; font-size:11px; line-height:1.5;">「言っていない」は、挙げた文書・版で確認した範囲での記載です。専門家によって見解が分かれうる点を含みます。本資料の扱いは推奨水準で、法令の最低要件ではありません。</p>
-      <div class="tbl-wrap" style="margin:6px 0 4px;"><table class="tbl-dense" style="font-size:10.8px;"><thead><tr><th style="width:5%;">#</th><th style="width:15%;">論点</th><th style="width:24%;">一次情報が言っていること</th><th style="width:22%;">言っていない（確認した範囲）</th><th style="width:16%;">本資料の扱い</th><th>確認先・台帳</th></tr></thead><tbody><tr><td class="mono">付B1</td><td><b>基準適合体制を、自社が使う国外AIサービスが満たすか</b></td><td>規則16条の基準（契約等で措置を確保、またはCBPR認証等）。「適切かつ合理的な方法」は個別に判断。事前の届出は不要。</td><td>特定のサービスや事業者が基準を満たすかの判断（外国提供編・令和7年12月版、Q&amp;A・令和8年10月30日版で確認した範囲）</td><td>国外処理を伴うときは同意取得を前提に置く（安全側）。基準適合体制の条件は付A4・付A5</td><td>自社の契約書面（DPA等）、法務の専門家、PPC<br><span class="mono" style="font-size:9.4px;">台帳X1・X2・X10・X11／論点シート論点1・2</span></td></tr><tr><td class="mono">付B2</td><td><b>要配慮個人情報を、生成AIに入力してよいか</b></td><td>取得時の原則同意（法20条2項）、安全管理措置（法23条）、PPC注意喚起（同意なく入力し応答出力以外で取り扱う場合の違反の可能性）</td><td>要配慮個人情報の生成AIへの入力に固有の上乗せ規制や、可否の判断基準（通則編・外国提供編・Q&amp;Aで確認した範囲）</td><td>Tier C の技術要件を、法令の最低要件ではなく推奨水準として置く</td><td>自組織のリスク判断と説明可能性、専門家<br><span class="mono" style="font-size:9.4px;">台帳L2・L4・S2・X7／論点シート論点1・10</span></td></tr><tr><td class="mono">付B3</td><td><b>委託先の監督を、どの水準で行うか</b></td><td>法25条は「必要かつ適切な監督」。医療・介護ガイダンスは、安全管理措置を契約に盛り込み定期的に確認するとし、再委託は事前報告または承認の手続を求めることが望ましいとする</td><td>DPAの有無、監督の実施記録の保持、保持運用の水準を、法令の義務として定めた記載（確認した範囲）</td><td>「別に整える項目」として推奨水準に置く（法25条の義務は別にある）</td><td>通則編・医療介護ガイダンス、契約書面、専門家<br><span class="mono" style="font-size:9.4px;">台帳L4・D6／論点シート論点10</span></td></tr><tr><td class="mono">付B4</td><td><b>設置場所・国外法の適用可能性の確認</b></td><td>厚労省第7.0版 企画管理編は、外部保存先が「国内法の適用及び執行の及ぶ範囲」にあることの確保と、設置場所・国外法の適用可能性の確認を求める（医療機関等向け）</td><td>福祉施設が医療情報を扱わない場合の直接の要求（確認した範囲）</td><td>チェックリストのB区分に置く。福祉のみは参考水準</td><td>厚労省ガイドライン、案件ごとの確認<br><span class="mono" style="font-size:9.4px;">台帳M3・M4・D7／論点シート論点7・8</span></td></tr><tr><td class="mono">付B5</td><td><b>生活保護受給歴などが、要配慮個人情報に当たるか</b></td><td>障害福祉サービスの利用は要配慮の例示。生活保護受給歴は列挙に記載がなく、直接該当するとは限らない</td><td>生活保護受給歴の該当性についての明示的な判断（通則編・Q&amp;Aで確認した範囲）</td><td>ケース記録に病歴等が併記されることが多いため、要配慮に準じた取扱いが妥当とした</td><td>通則編・Q&amp;A、専門家<br><span class="mono" style="font-size:9.4px;">台帳O1・O2／論点シート論点5</span></td></tr><tr><td class="mono">付B6</td><td><b>福祉分野の個別法の守秘義務・運営基準との関係</b></td><td>本資料は範囲外としている（p.3）</td><td>運営基準・個別法とクラウド・生成AI利用の関係（本資料は確認していない）</td><td>範囲外。運用前に専門家へ確認する</td><td>所管部門、専門家<br><span class="mono" style="font-size:9.4px;">台帳・論点シートの対象外</span></td></tr></tbody></table></div>
+      <div class="tbl-wrap" style="margin:6px 0 4px;"><table class="tbl-dense" style="font-size:10.8px;"><thead><tr><th style="width:5%;">#</th><th style="width:15%;">論点</th><th style="width:24%;">一次情報が言っていること</th><th style="width:22%;">言っていない（確認した範囲）</th><th style="width:16%;">本資料の扱い</th><th>確認先・台帳</th></tr></thead><tbody><tr><td class="mono">付B1</td><td><b>基準適合体制を、自社が使う国外AIサービスが満たすか</b></td><td>規則16条の基準（契約等で措置を確保、またはCBPR認証等）。「適切かつ合理的な方法」は個別に判断。事前の届出は不要。</td><td>特定のサービスや事業者が基準を満たすかの判断（外国提供編・令和7年12月版、Q&amp;A・令和8年10月30日版で確認した範囲）</td><td>国外処理を伴うときは同意取得を前提に置く（安全側）。基準適合体制の条件は付A4・付A5</td><td>自社の契約書面（DPA等）、法務の専門家、PPC<br><span class="mono" style="font-size:9.4px;">台帳X1・X2・X10・X11／論点シート論点1・2</span></td></tr><tr><td class="mono">付B2</td><td><b>要配慮個人情報を、生成AIに入力してよいか</b></td><td>取得時の原則同意（法20条2項）、安全管理措置（法23条）、PPC注意喚起（同意なく入力し応答出力以外で取り扱う場合の違反の可能性）</td><td>要配慮個人情報の生成AIへの入力に固有の上乗せ規制や、可否の判断基準（通則編・外国提供編・Q&amp;Aで確認した範囲）</td><td>Tier C の技術要件を、法令の最低要件ではなく推奨水準として置く</td><td>自組織のリスク判断と説明可能性、専門家<br><span class="mono" style="font-size:9.4px;">台帳L2・L4・S2・X7／論点シート論点1・10</span></td></tr><tr><td class="mono">付B3</td><td><b>委託先の監督を、どの水準で行うか</b></td><td>法25条は「必要かつ適切な監督」。医療・介護ガイダンスは、安全管理措置を契約に盛り込み定期的に確認するとし、再委託は事前報告または承認の手続を求めることが望ましいとする</td><td>DPAの有無、監督の実施記録の保持、保持運用の水準を、法令の義務として定めた記載（確認した範囲）</td><td>「別に整える項目」として推奨水準に置く（法25条の義務は別にある）</td><td>通則編・医療介護ガイダンス、契約書面、専門家<br><span class="mono" style="font-size:9.4px;">台帳L4・D6／論点シート論点10</span></td></tr><tr><td class="mono">付B4</td><td><b>設置場所・国外法の適用可能性の確認</b></td><td>厚労省第7.0版 企画管理編は、外部保存先が「国内法の適用及び執行の及ぶ範囲」にあることの確保と、設置場所・国外法の適用可能性の確認を求める（医療機関等向け）</td><td>福祉施設が医療情報を扱わない場合の直接の要求（確認した範囲）</td><td>チェックリストのB区分に置く。福祉のみは参考水準</td><td>厚労省ガイドライン、案件ごとの確認<br><span class="mono" style="font-size:9.4px;">台帳M3・M4・D7／論点シート論点7・8</span></td></tr><tr><td class="mono">付B5</td><td><b>生活保護受給歴などが、要配慮個人情報に当たるか</b></td><td>障害福祉サービスの利用は要配慮の例示。生活保護受給歴は列挙に記載がなく、直接該当するとは限らない</td><td>生活保護受給歴の該当性についての明示的な判断（通則編・Q&amp;Aで確認した範囲）</td><td>ケース記録に病歴等が併記されることが多いため、要配慮に準じた取扱いが妥当とした</td><td>通則編・Q&amp;A、専門家<br><span class="mono" style="font-size:9.4px;">台帳O1・O2／論点シート論点5</span></td></tr><tr><td class="mono">付B6</td><td><b>福祉分野の個別法の守秘義務・運営基準との関係</b></td><td>本資料は範囲外としている（<span data-toc-target="intro"></span>）</td><td>運営基準・個別法とクラウド・生成AI利用の関係（本資料は確認していない）</td><td>範囲外。運用前に専門家へ確認する</td><td>所管部門、専門家<br><span class="mono" style="font-size:9.4px;">台帳・論点シートの対象外</span></td></tr></tbody></table></div>
     </div>
     <div class="page-footer"><span>付録B　見解が分かれる点</span><span class="pn"></span></div>
   </section>
@@ -1699,8 +1786,8 @@
     <div class="page-body">
       <div class="eyebrow">付録C-1　サービス別早見表（Google）</div>
       <h2 class="h2" style="font-size:22px;">製品・版ごとの、保存・処理、学習・人のレビュー、ISMAP、Tier を横に並べて比較する（Google）</h2>
-      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第12〜15章の判定の転記です（2026年12月12日時点。本資料の推奨水準）。Tierは、本文p.18のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。</p>
-      <div class="tbl-wrap" style="margin:4px 0 2px;"><table class="tbl-dense" style="font-size:8.9px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C1</td><td><b>Gemini Enterprise 従来版（Standard／Plus）</b></td><td>日本（asia-northeast1）を指定すると、基本機能で保存・AI処理が日本の範囲。「GA with allowlist」（窓口へ問い合わせ）。日本非対応のモデル・機能は、管理者の設定でグローバル送信</td><td>DPA：契約書面で確認（Business版は別規約）</td><td>あり（C26-0114-2。従来版）</td><td>A・B・C条件つき（基本機能に限る。他は機能ごとに確認）</td><td class="mono">p.20・21</td></tr><tr><td class="mono">付C2</td><td><b>Gemini for business 新版（Enterprise／Enterprise Plus／PAYG。2026-12-09 GA）</b></td><td>現時点でglobalのみ（地域別の保存・ML処理の約束は未対応）</td><td>—</td><td>新版の範囲は未確認</td><td>未整理（Tier Cの要件「日本で完結」を満たさない）</td><td class="mono">p.20・21</td></tr><tr><td class="mono">付C3</td><td><b>Agent Platform（旧Vertex AI）API</b></td><td>日本のエンドポイントを指定。globalは保証なし。データを預かる各サービス（自社のDB等）の保存先も日本に指定（Tier Cの条件）。3.5 Flashは日本では単一ゾーンのProvisioned Throughputのみ</td><td>Cloud DPA</td><td>あり（Vertex AI Platform、C21-0004-2。改称後の範囲は未確認）</td><td>A・B・C条件つき（自社で作り込む場合）</td><td class="mono">p.20・21</td></tr><tr><td class="mono">付C4</td><td><b>Workspace の Geminiアプリ</b></td><td>コアサービスの版でも、日本に固定できない</td><td>コアサービスの版：人のレビューなし。ドメイン外の生成AIの学習に許可なく使わない。追加サービス扱い・個人：人のレビューや製品改善に使うことがある。契約（Workspace規約かCloud規約）とDPAを確認</td><td>あり（Workspace、C21-0005-2）</td><td>コアサービスの版：A・B条件つき・C不可。Education・Nonprofits：Aのみ、B・Cは未整理。追加サービス・個人：Aのみ</td><td class="mono">p.25・26</td></tr><tr><td class="mono">付C5</td><td><b>Workspace Business の team plan（2026-12-07より後の新規契約で含まれる場合）</b></td><td>データリージョンの対象外</td><td>追加サービス扱い（Google利用規約）</td><td>未整理</td><td>未整理</td><td class="mono">p.25</td></tr><tr><td class="mono">付C6</td><td><b>Gemini Notebook 個人／Workspace版</b></td><td>個人：選べない。Workspace版：データリージョンの対象外で、日本に固定できない</td><td>個人：フィードバック時は人が見うる。Workspace版：人のレビューなし・学習に使わない（Business Base等は対象外）</td><td>個人：確認できず。Workspace：C21-0005-2の開示書に記載があるが、基盤のVertex AI PlatformはWorkspace言明の対象外と併記</td><td>個人：Aのみ。Workspace版（コアサービスの版）：A・B条件つき・C不可。追加サービス扱い（Business Base等）：Aのみ</td><td class="mono">p.22・24</td></tr><tr><td class="mono">付C7</td><td><b>Gemini Notebook Enterprise版</b></td><td>日本を指定可（allowlist、基本機能のみ）。日本で確認できているのはStandard／Plus（Frontline・従量課金は未確認）。ただし、AI処理（MLP）の注記と表、概要ページの「米国・EUのマルチリージョンに保存」の、Google文書内の食い違いが2件ある（未確認）</td><td>Cloud規約</td><td>あり（C26-0114-2）</td><td>A・B・C条件つき（Tier Cは、食い違い2件の両方を、契約する版について書面で確認した後）</td><td class="mono">p.23・24</td></tr><tr><td class="mono">付C8</td><td><b>Antigravity 個人／組織向け</b></td><td>個人：記載なし。組織向け：国内非対応（global・us・eu）。第三者モデル（Claude）もglobal・us・eu</td><td>個人：入力・操作の記録を製品改善に使い、従業員・委託先が閲覧しうる。組織向け：固有の「学習に使わない」記載なし（Cloud規約の学習制限が及ぶかは未確認）。team planは別規約</td><td>組織向け：C26-0114-2の登録あり。言明対象範囲にAntigravityの記載なし</td><td>個人：Aのみ。組織向け（Standard／Plusのシート、Cloudプロジェクト）：A・B条件つき・C不可。team plan・Workspace単独：未整理</td><td class="mono">p.27・28</td></tr></tbody></table></div>
+      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第12〜15章の判定の転記です（2026年12月12日時点。本資料の推奨水準）。Tierは、本文<span data-toc-target="checklist"></span>のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。</p>
+      <div class="tbl-wrap" style="margin:4px 0 2px;"><table class="tbl-dense" style="font-size:8.9px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C1</td><td><b>Gemini Enterprise 従来版（Standard／Plus）</b></td><td>日本（asia-northeast1）を指定すると、基本機能で保存・AI処理が日本の範囲。「GA with allowlist」（窓口へ問い合わせ）。日本非対応のモデル・機能は、管理者の設定でグローバル送信</td><td>DPA：契約書面で確認（Business版は別規約）</td><td>あり（C26-0114-2。従来版）</td><td>A・B・C条件つき（基本機能に限る。他は機能ごとに確認）</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C2</td><td><b>Gemini for business 新版（Enterprise／Enterprise Plus／PAYG。2026-12-09 GA）</b></td><td>現時点でglobalのみ（地域別の保存・ML処理の約束は未対応）</td><td>—</td><td>新版の範囲は未確認</td><td>未整理（Tier Cの要件「日本で完結」を満たさない）</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C3</td><td><b>Agent Platform（旧Vertex AI）API</b></td><td>日本のエンドポイントを指定。globalは保証なし。データを預かる各サービス（自社のDB等）の保存先も日本に指定（Tier Cの条件）。3.5 Flashは日本では単一ゾーンのProvisioned Throughputのみ</td><td>Cloud DPA</td><td>あり（Vertex AI Platform、C21-0004-2。改称後の範囲は未確認）</td><td>A・B・C条件つき（自社で作り込む場合）</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C4</td><td><b>Workspace の Geminiアプリ</b></td><td>コアサービスの版でも、日本に固定できない</td><td>コアサービスの版：人のレビューなし。ドメイン外の生成AIの学習に許可なく使わない。追加サービス扱い・個人：人のレビューや製品改善に使うことがある。契約（Workspace規約かCloud規約）とDPAを確認</td><td>あり（Workspace、C21-0005-2）</td><td>コアサービスの版：A・B条件つき・C不可。Education・Nonprofits：Aのみ、B・Cは未整理。追加サービス・個人：Aのみ</td><td class="mono"><span data-toc-target="workspacecmp"></span>・<span data-toc-num="workspacedetail"></span></td></tr><tr><td class="mono">付C5</td><td><b>Workspace Business の team plan（2026-12-07より後の新規契約で含まれる場合）</b></td><td>データリージョンの対象外</td><td>追加サービス扱い（Google利用規約）</td><td>未整理</td><td>未整理</td><td class="mono"><span data-toc-target="workspacecmp"></span></td></tr><tr><td class="mono">付C6</td><td><b>Gemini Notebook 個人／Workspace版</b></td><td>個人：選べない。Workspace版：データリージョンの対象外で、日本に固定できない</td><td>個人：フィードバック時は人が見うる。Workspace版：人のレビューなし・学習に使わない（Business Base等は対象外）</td><td>個人：確認できず。Workspace：C21-0005-2の開示書に記載があるが、基盤のVertex AI PlatformはWorkspace言明の対象外と併記</td><td>個人：Aのみ。Workspace版（コアサービスの版）：A・B条件つき・C不可。追加サービス扱い（Business Base等）：Aのみ</td><td class="mono"><span data-toc-target="notebookcmp"></span>・<span data-toc-num="notebookplans"></span></td></tr><tr><td class="mono">付C7</td><td><b>Gemini Notebook Enterprise版</b></td><td>日本を指定可（allowlist、基本機能のみ）。日本で確認できているのはStandard／Plus（Frontline・従量課金は未確認）。ただし、AI処理（MLP）の注記と表、概要ページの「米国・EUのマルチリージョンに保存」の、Google文書内の食い違いが2件ある（未確認）</td><td>Cloud規約</td><td>あり（C26-0114-2）</td><td>A・B・C条件つき（Tier Cは、食い違い2件の両方を、契約する版について書面で確認した後）</td><td class="mono"><span data-toc-target="notebookdetail"></span>・<span data-toc-num="notebookplans"></span></td></tr><tr><td class="mono">付C8</td><td><b>Antigravity 個人／組織向け</b></td><td>個人：記載なし。組織向け：国内非対応（global・us・eu）。第三者モデル（Claude）もglobal・us・eu</td><td>個人：入力・操作の記録を製品改善に使い、従業員・委託先が閲覧しうる。組織向け：固有の「学習に使わない」記載なし（Cloud規約の学習制限が及ぶかは未確認）。team planは別規約</td><td>組織向け：C26-0114-2の登録あり。言明対象範囲にAntigravityの記載なし</td><td>個人：Aのみ。組織向け（Standard／Plusのシート、Cloudプロジェクト）：A・B条件つき・C不可。team plan・Workspace単独：未整理</td><td class="mono"><span data-toc-target="antigravitycmp"></span>・<span data-toc-num="antigravitydetail"></span></td></tr></tbody></table></div>
     </div>
     <div class="page-footer"><span>付録C-1　サービス別早見表（Google）</span><span class="pn"></span></div>
   </section>
@@ -1709,8 +1796,8 @@
     <div class="page-body">
       <div class="eyebrow">付録C-2　サービス別早見表（Anthropic・OpenAI・AWS）</div>
       <h2 class="h2" style="font-size:22px;">製品・版ごとの、保存・処理、学習・人のレビュー、ISMAP、Tier を横に並べて比較する（Anthropic・OpenAI・AWS）</h2>
-      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第7章・第16〜17章の判定の転記です（2026年12月12日時点。本資料の推奨水準）。Tierは、本文p.18のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。</p>
-      <div class="tbl-wrap" style="margin:4px 0 2px;"><table class="tbl-dense" style="font-size:9.8px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C9</td><td><b>Claude 個人（Free／Pro／Max、Claude Codeの個人アカウント）</b></td><td>米国ほかで処理・保存されうる</td><td>許可すると学習に使い最長5年保持。安全審査の対象とフィードバックは、許可しなくても学習に使う</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono">p.29・30</td></tr><tr><td class="mono">付C10</td><td><b>Claude Team／Enterprise（Claudeアプリ）</b></td><td>日本の指定は確認できない（アプリの地域選択は未確認）</td><td>既定で学習に使わない。削除後30日。商用規約、DPA組込み。契約主体 Anthropic, PBC</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono">p.29・30</td></tr><tr><td class="mono">付C11</td><td><b>Claude API（Claude Platform）、Claude Code（商用）</b></td><td>推論はglobalかusのみ、保存はusのみ（日本の指定は直販で不可。日本等の地域指定はBedrock・Vertex経由として案内）</td><td>既定で学習に使わない。入出力は30日以内に削除。Fable・Mythos級は、従来型のゼロデータ保持でも30日保持（Enterprise Frontier Safeguardsは公開ベータで別方式）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono">p.29・30</td></tr><tr><td class="mono">付C12</td><td><b>ChatGPT 個人（Free／Plus／Pro）</b></td><td>記載なし</td><td>学習に使うことがある（設定でオフにできる。フィードバックは例外）。一時チャットは安全のため最長30日コピーを保持しうる</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono">p.31・32</td></tr><tr><td class="mono">付C13</td><td><b>ChatGPT Business</b></td><td>保存：地域選択式で、日本の可否は未確認（既存のワークスペースでは有効化・変更できない）。選んだ地域は主たるコンテンツの保存のみで、安全・不正検知のログのコピーは米国に残る。処理：ChatGPTの推論は日本に固定できない</td><td>既定で学習に使わない。DPAは締結可。保持期間の設定は、公式の記載が食い違う（未確認）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono">p.31・32</td></tr><tr><td class="mono">付C14</td><td><b>ChatGPT Enterprise／Edu</b></td><td>保存：新規ワークスペースで日本を選べる。処理：ChatGPTの推論を固定できるのは欧州・米国・UAEのみで、日本は不可</td><td>既定で学習に使わない。DPAはEnterpriseで締結可（Eduは学生データプライバシー契約）。契約主体 OpenAI OpCo, LLC（米国。注文書で別指定がある場合を除く）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono">p.31・32</td></tr><tr><td class="mono">付C15</td><td><b>OpenAI API</b></td><td>保存：プロジェクトで日本を選べる。処理：日本はgpt-6-lunaの標準従量課金のみ（ホステッドツール不可。ゼロデータ保持の要否は未確認）</td><td>基盤モデルの学習に既定で使わない（一部の顧客〔Modified Retention未有効で営業管理外〕では、安全分類器の学習・安全評価に使うことがある）。DPAは締結可</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono">p.31・32</td></tr><tr><td class="mono">付C16</td><td><b>AWS Bedrock（日本国内クロスリージョン推論 jp.）</b></td><td>宛先は東京・大阪のみ。モデルごとに日本プロファイルを確認（Sonnet 4.5〔2027年4月8日に提供終了予定〕・Haiku 4.5・Haiku 5.5・Sonnet 5.5・Opus 5.5・Nova 2 Liteなど）。APACやグローバルのプロファイルは国外を経由しうる</td><td>DPA：未確認</td><td>あり（Amazon Bedrockを含む。Marketplaceを除く）</td><td>p.13の構成の一部。国内推論だけでTier Cとは読まない</td><td class="mono">p.13・14</td></tr></tbody></table></div>
+      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第7章・第16〜17章の判定の転記です（2026年12月12日時点。本資料の推奨水準）。Tierは、本文<span data-toc-target="checklist"></span>のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。</p>
+      <div class="tbl-wrap" style="margin:4px 0 2px;"><table class="tbl-dense" style="font-size:9.8px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C9</td><td><b>Claude 個人（Free／Pro／Max、Claude Codeの個人アカウント）</b></td><td>米国ほかで処理・保存されうる</td><td>許可すると学習に使い最長5年保持。安全審査の対象とフィードバックは、許可しなくても学習に使う</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C10</td><td><b>Claude Team／Enterprise（Claudeアプリ）</b></td><td>日本の指定は確認できない（アプリの地域選択は未確認）</td><td>既定で学習に使わない。削除後30日。商用規約、DPA組込み。契約主体 Anthropic, PBC</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C11</td><td><b>Claude API（Claude Platform）、Claude Code（商用）</b></td><td>推論はglobalかusのみ、保存はusのみ（日本の指定は直販で不可。日本等の地域指定はBedrock・Vertex経由として案内）</td><td>既定で学習に使わない。入出力は30日以内に削除。Fable・Mythos級は、従来型のゼロデータ保持でも30日保持（Enterprise Frontier Safeguardsは公開ベータで別方式）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C12</td><td><b>ChatGPT 個人（Free／Plus／Pro）</b></td><td>記載なし</td><td>学習に使うことがある（設定でオフにできる。フィードバックは例外）。一時チャットは安全のため最長30日コピーを保持しうる</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C13</td><td><b>ChatGPT Business</b></td><td>保存：地域選択式で、日本の可否は未確認（既存のワークスペースでは有効化・変更できない）。選んだ地域は主たるコンテンツの保存のみで、安全・不正検知のログのコピーは米国に残る。処理：ChatGPTの推論は日本に固定できない</td><td>既定で学習に使わない。DPAは締結可。保持期間の設定は、公式の記載が食い違う（未確認）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C14</td><td><b>ChatGPT Enterprise／Edu</b></td><td>保存：新規ワークスペースで日本を選べる。処理：ChatGPTの推論を固定できるのは欧州・米国・UAEのみで、日本は不可</td><td>既定で学習に使わない。DPAはEnterpriseで締結可（Eduは学生データプライバシー契約）。契約主体 OpenAI OpCo, LLC（米国。注文書で別指定がある場合を除く）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C15</td><td><b>OpenAI API</b></td><td>保存：プロジェクトで日本を選べる。処理：日本はgpt-6-lunaの標準従量課金のみ（ホステッドツール不可。ゼロデータ保持の要否は未確認）</td><td>基盤モデルの学習に既定で使わない（一部の顧客〔Modified Retention未有効で営業管理外〕では、安全分類器の学習・安全評価に使うことがある）。DPAは締結可</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C16</td><td><b>AWS Bedrock（日本国内クロスリージョン推論 jp.）</b></td><td>宛先は東京・大阪のみ。モデルごとに日本プロファイルを確認（Sonnet 4.5〔2027年4月8日に提供終了予定〕・Haiku 4.5・Haiku 5.5・Sonnet 5.5・Opus 5.5・Nova 2 Liteなど）。APACやグローバルのプロファイルは国外を経由しうる</td><td>DPA：未確認</td><td>あり（Amazon Bedrockを含む。Marketplaceを除く）</td><td><span data-toc-target="tierc"></span>の構成の一部。国内推論だけでTier Cとは読まない</td><td class="mono"><span data-toc-target="tierc"></span>・<span data-toc-num="cost"></span></td></tr></tbody></table></div>
     </div>
     <div class="page-footer"><span>付録C-2　サービス別早見表（Anthropic・OpenAI・AWS）</span><span class="pn"></span></div>
   </section>
@@ -1905,6 +1992,10 @@
     var key = el.getAttribute('data-toc-target');
     var n = pageIndexByToc[key];
     el.textContent = n ? ('p.' + n) : '';
+  });
+  document.querySelectorAll('[data-toc-num]').forEach(function(el){
+    var n = pageIndexByToc[el.getAttribute('data-toc-num')];
+    el.textContent = n ? String(n) : '';
   });
 })();
 </script>
