@@ -1,7 +1,7 @@
-<!-- page-refs: deck=44 pages, last shift +1 at p.45 (2026-12-12) -->
+<!-- page-refs: deck=45 pages, last shift +1 at p.40 (2026-12-17) -->
 # 主張と出典の対応表（検証台帳）
 
-対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全44ページ（p.3〜4は要点ページで、台帳§36。付録A〜C〔p.35〜38〕は§35、付録D〔p.39。名称の対照表〕は§37、奥付〔p.44〕は§38。第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-12-12（公式情報の変更の有無の再確認は§34。第1〜14章分の全行の独立再検証は2026-10-29の§26）。デジタル庁 DS-930（国の参考文書。民間への効力なし）の確認記録は§41（2026-12-17）、保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
+対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全45ページ（p.3〜4は要点ページで、台帳§36。付録A〜C〔p.35〜38〕は§35、付録D〔p.39。名称の対照表〕は§37、付録E〔p.40。DS-930との対応〕は§42、奥付〔p.45〕は§38。第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-12-17（公式情報の再確認と本文の変更は§42。前回の再確認は§34。第1〜14章分の全行の独立再検証は2026-10-29の§26）。デジタル庁 DS-930（国の参考文書。民間への効力なし）の確認記録は§41（2026-12-17）、保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
 
 目的: 資料中の主要な主張が、どの一次情報のどの箇所に基づくかを一覧化し、行政・法務担当者が追跡できるようにする。
 
@@ -98,7 +98,7 @@
 | M3 | 第7.0版 企画管理編は、外部保存先に対し、情報機器等が「国内法の適用及び執行の及ぶ範囲」にあることの確保、設置場所（地域・国）と国外法の適用可能性の確認を求める（論点シート7。本文はp.20のチェック項目「設置場所と国外法の適用可能性を確認した」に要約のみで、p.10には記載がない。2026-10-29に訂正） | 第7.0版 企画管理編 PDF（外部保存に関する項目：「保存された情報を格納する情報機器等が、国内法の適用及び執行の及ぶ範囲にあることを確実にすること」、委託先選定の確認事項 h「医療情報を保存する情報機器が設置されている場所(地域、国)」・i「委託先事業者に対する国外法の適用可能性」）。例外：厚労省ガイドラインQ&A（令和8年9月）Q18は、生成AIのプロンプトとして医療情報を入力する場合、医療情報が保存されないことが契約等で担保されていれば、国内法の適用を受けていないサーバを利用可能とする（企画管理編7章 遵守事項⑤は保存された情報が対象）。本文p.20のチェック項目に2026-11-13に反映（原文はPDFから直接確認。出典[24]のページに掲載）。「保存されない」の範囲はQ&Aが定義していない：ゼロデータ保持（ZDR）は該当しうる具体例だが（筆者の読み）、「学習に使わない」のみの契約や、不正監視のための一時保持ログが「保存」に当たるかは未確認。本文は「保存なし契約は国内法確認のみ不要。Q18。同意等は別」と書き、例外が外すのは遵守事項⑤の国内法の確認だけで、個人情報保護法の同意（法20条2項）・委託先監督・越境移転（法28条）等は別であることを明示した（2026-11-13）。ZDRとは書いていない | 確認済 |
 | M4 | 第7.0版は主に医療機関等向けで、福祉施設に直接適用とは限らない。ただし第2.0版は、介護事業者でも「医療従事者の指示に基づいて作成・記録した情報」を含む医療情報を取り扱うシステムを「医療情報システム等」に含める（M6）。福祉施設への適用は案件ごとに確認し、本資料では参考水準として用いる（p.10） | 第7.0版は「医療機関等」を対象とする旨の記載（厚労省ページ）、第2.0版 第2章2.1（本ガイドラインが対象とする医療情報と事業者）。個別案件への当てはめは本資料の解釈。章番号は2026-10-18に「第1章」から訂正 | 推奨水準 |
 | M5 | 医療機関等が外部保存の委託先を選ぶ際の確認事項に、プライバシーマーク認定またはISMS認証の取得があり、いずれもない場合の代替の確認手段としてISMAP等の別の認証、または外部監査を挙げる（論点シート7）。個人情報保護法本文・通則編・外国提供編にはプライバシーマーク・ISMSの記載がない（論点シート7） | 第7.0版 企画管理編 PDF（委託先選定の確認事項 f・g）。法令本文・通則編・外国提供編の全文で「プライバシーマーク」「ISMS」を検索し出現0件 | 確認済（医療機関向けの要求。不存在の確認） |
-| M6 | 第2.0版の「対象事業者」は、①医療機関等との契約等に基づき医療情報システム等を提供する事業者、②契約関係がなくても必要な資源・役務を提供する事業者、③患者等の指示で医療情報を受領する事業者。「契約等」には運用・管理・保守の契約等が含まれ、売買契約等のみで運用・管理・保守の契約がない場合は含まれない。「医療従事者の指示に基づいて作成・記録した情報」を含む医療情報を取り扱う介護事業者が利用するシステムも「医療情報システム等」に含まれる（論点シート7。p.10には要約のみ） | 第2.0版（令和7年3月28日、経産省PDF `01gl_20250328_rev1.pdf`）第2章2.1の対象範囲の記述と注10・11。2026-10-12に本文68ページを取得して確認、2026-10-18に再取得（章番号は「第1章」から訂正） | 確認済（個別案件への当てはめは解釈） |
+| M6 | 第2.0版の「対象事業者」は、①医療機関等との契約等に基づき医療情報システム等を提供する事業者、②契約関係がなくても必要な資源・役務を提供する事業者、③患者等の指示で医療情報を受領する事業者。「契約等」には運用・管理・保守の契約等が含まれ、売買契約等のみで運用・管理・保守の契約がない場合は含まれない。「医療従事者の指示に基づいて作成・記録した情報」を含む医療情報を取り扱う介護事業者が利用するシステムも「医療情報システム等」に含まれる（論点シート7。p.10には要約のみ） 【2026-12-17】公式の記述は「システムも含まれる」で、対象事業者は提供側。本文の表現を補足（§42.2 #3）。 | 第2.0版（令和7年3月28日、経産省PDF `01gl_20250328_rev1.pdf`）第2章2.1の対象範囲の記述と注10・11。2026-10-12に本文68ページを取得して確認、2026-10-18に再取得（章番号は「第1章」から訂正） | 確認済（個別案件への当てはめは解釈） |
 | M7 | 第2.0版 4.4：対象事業者は、プライバシーマーク認定またはISMS認証を取得すること。プライバシーマークが望ましい。医療情報を直接取り扱わない対象事業者にも取得が強く求められる。政府の「クラウドセキュリティ認証等」（ISMAP〔ISMAP-LIU除く〕、FedRAMP〔LI-SaaS除く〕、SOC2、SOC3）は同等と認められ、代えることも可能（取得する主体は原文から明確には読み取れず、p.10は「事業者自身の」と読んで記載＝解釈）。認証取得をもってガイドラインの水準を満たすわけではない（論点シート7。p.10には要約のみで、「取得のみでは水準を満たさない」はp.10から外した） | 第2.0版 4.4「対象事業者の適格性を評価する第三者認証等の取得に係る要件」、表4-1 | 確認済 |
 | M8 | 第2.0版 4.4の認証要件の主語は対象事業者自身で、利用するクラウド基盤のISMAP登録や、秘密保持契約（NDA）では代替できないと読む（p.10、論点シート7） | 第2.0版 4.4は認証等の取得を対象事業者に求め、秘密保持契約への言及がない（本文の秘密保持への言及は、3章の善管注意義務と並べた説明のみ。原文の語は「守秘義務」。2026-10-18に確認）。ISMAPポータルは、登録済みIaaS/PaaS上のSaaSを同等とみなせないとする（出典[4]、I4）。以上からの読みで、公式FAQ等では未確認 | 一部確認（解釈） |
 
@@ -460,7 +460,7 @@ G11・A7は、本文の追加に伴って新設した行（§1〜§11の121行�
 
 ## 16. Gemini Notebook（旧NotebookLM）の3つの版とプラン別一覧（第13章、p.24〜26、2026-10-21。N24〜N28と外部回答の照合は2026-10-29追記）
 
-p.24は3つの版の比較カードとTier別の考え方、p.25はEnterprise版の日本での使える範囲と未確認事項、p.26はプラン別一覧（N17〜N22）。出典は38〜47を新設した。出典38〜47は現在p.42（出典一覧はp.40〜43）。（履歴: 2026-10-29にN24〜N28のため出典66を追加し、FAQを追加した。当時のFAQのページはp.23、出典一覧はp.27。第14章の追加後は出典一覧がp.27〜29、第15〜17章の追加後はp.33〜36〔出典38〜47はp.35〕、2026-12-12の付録A〜C追加後はp.37〜40、要点ページ挿入後はp.39〜42〔出典38〜47はp.41〕。）
+p.24は3つの版の比較カードとTier別の考え方、p.25はEnterprise版の日本での使える範囲と未確認事項、p.26はプラン別一覧（N17〜N22）。出典は38〜47を新設した。出典38〜47は現在p.43（出典一覧はp.41〜44）。（履歴: 2026-10-29にN24〜N28のため出典66を追加し、FAQを追加した。当時のFAQのページはp.23、出典一覧はp.27。第14章の追加後は出典一覧がp.27〜29、第15〜17章の追加後はp.33〜36〔出典38〜47はp.35〕、2026-12-12の付録A〜C追加後はp.37〜40、要点ページ挿入後はp.39〜42〔出典38〜47はp.41〕。）
 
 照合方法: Google公式ページは2026-10-21に生HTMLを取得し、本文を抽出して該当文を検索した（要約を介さない）。ISMAPポータルのPDFは本文を抽出して確認した。Workspace Data Regionsは最終更新2026-10-20（UTC）。
 
@@ -889,18 +889,18 @@ F9、V1〜V3の第2.0版部分は、上記M6・M7に依存する行のため、�
 
 | # | 主張 | 根拠 | 区分 |
 |---|---|---|---|
-| J1 | 組織向けAntigravityの対象は、Gemini Enterprise Standard／Plusのシート、またはGoogle Cloudプロジェクト＋API（従量課金）。シートでは別のAntigravityライセンスは不要。Cloudブログは対象を「Standard、Plus、Standard Emerging Market」と記載。Antigravity IDE（単体）は組織向けでは非対応で、対象はApp・CLI・IDE拡張（p.29〜30） | antigravity.google/docs/enterprise（「Connect with your Gemini Enterprise Standard or Gemini Enterprise Plus seat license」「No separate per-user Antigravity license is required」「Antigravity IDE (standalone) is not supported for enterprise deployments」）、Google Cloudブログ 2026-08-21（「eligible Gemini Enterprise Standard, Plus, and Standard Emerging Market licenses」）［出典52・54］。docsのページ自身に更新日の表示はない | 確認済 |
-| J2 | 【2026-12-07の更新：antigravity.google/docs/faq と docs/enterprise に「Google Workspace plans don't currently include Antigravity plans, higher rate limits, or AI credits, even if your organization subscribes to a Workspace plan with Gemini features.」「By default, a Workspace account signed in with Continue with Google gets a limited starter quota, unless your Workspace administrator has turned off access for individuals.」「You don't need Gemini Enterprise to use Antigravity with a Workspace account.」が追加された。本文は「Workspaceプランには含まれず、制限付きの無料枠のみ。学習・保存の扱いは未確認」とした。判定（J12）は変えていない。以下は2026-10-29時点の記録（履歴）】 Workspace Business（Starter／Standard／Plus）単独で使えると書いた記載は、確認した範囲（antigravity.googleのdocs 5ページ、Cloudブログ）にない。FAQは「Google Workspace accounts: Your Workspace administrator must explicitly provision Antigravity for your account. If it isn't provisioned, sign-in fails.」とだけ書く。組織向けの手順に出るのはGemini EnterpriseライセンスとCloudプロジェクトのみ（p.29〜30） | antigravity.google/docs/faq、docs/enterprise［出典52・53］ | 確認済（記載がないこと）。2026-10-29時点の結論で、2026-12-07に更新：Workspaceアカウントはstarter quotaで使える（Continue with Googleでの既定。管理者が個人のアクセスを止められる）。未確認なのは、その場合のデータの扱い |
+| J1 | 組織向けAntigravityの対象は、Gemini Enterprise Standard／Plusのシート、またはGoogle Cloudプロジェクト＋API（従量課金）。シートでは別のAntigravityライセンスは不要。Cloudブログは対象を「Standard、Plus、Standard Emerging Market」と記載。Antigravity IDE（単体）は組織向けでは非対応で、対象はApp・CLI・IDE拡張（p.29〜30） 【2026-12-17】組織向けの入口に Gemini Team・Workspace 従量課金が加わった（§42.2 #2）。 | antigravity.google/docs/enterprise（「Connect with your Gemini Enterprise Standard or Gemini Enterprise Plus seat license」「No separate per-user Antigravity license is required」「Antigravity IDE (standalone) is not supported for enterprise deployments」）、Google Cloudブログ 2026-08-21（「eligible Gemini Enterprise Standard, Plus, and Standard Emerging Market licenses」）［出典52・54］。docsのページ自身に更新日の表示はない | 確認済 |
+| J2 | 【2026-12-07の更新：antigravity.google/docs/faq と docs/enterprise に「Google Workspace plans don't currently include Antigravity plans, higher rate limits, or AI credits, even if your organization subscribes to a Workspace plan with Gemini features.」「By default, a Workspace account signed in with Continue with Google gets a limited starter quota, unless your Workspace administrator has turned off access for individuals.」「You don't need Gemini Enterprise to use Antigravity with a Workspace account.」が追加された。本文は「Workspaceプランには含まれず、制限付きの無料枠のみ。学習・保存の扱いは未確認」とした。判定（J12）は変えていない。以下は2026-10-29時点の記録（履歴）】 Workspace Business（Starter／Standard／Plus）単独で使えると書いた記載は、確認した範囲（antigravity.googleのdocs 5ページ、Cloudブログ）にない。FAQは「Google Workspace accounts: Your Workspace administrator must explicitly provision Antigravity for your account. If it isn't provisioned, sign-in fails.」とだけ書く。組織向けの手順に出るのはGemini EnterpriseライセンスとCloudプロジェクトのみ（p.29〜30） 【2026-12-17】「無料枠のみ」は不正確になった。従量課金・Team の入口がある（§42.2 #2）。 | antigravity.google/docs/faq、docs/enterprise［出典52・53］ | 確認済（記載がないこと）。2026-10-29時点の結論で、2026-12-07に更新：Workspaceアカウントはstarter quotaで使える（Continue with Googleでの既定。管理者が個人のアクセスを止められる）。未確認なのは、その場合のデータの扱い |
 | J3 | 個人アカウント向けは、Google利用規約から派生した規約。無料でも使え（FAQ：「Personal Google Accounts … can use Google Antigravity on any plan, including the free tier」）、Google AI Ultraの特典に「Access to third-party models」がある。組織向けの個別契約は現在非対応（「Organizational tiers through a custom contract」） | antigravity.google/docs/plans（「available to individual accounts under terms derived from Google's Terms of Service, and to teams under Google Cloud terms in Gemini Enterprise」）、docs/faq（無料での利用）［出典53］ | 確認済 |
 | J4 | 個人アカウントの入力・操作の記録（Interactions）は、Google・Alphabetの研究、製品、機械学習技術の評価・開発・改善に使われ、「Google employees and contractors may access, view, review and use Interactions」。設定で利用方法を変えられるが、削除はメールでの依頼で、削除依頼までは規約に従って使われる。FAQは「opt out of data collection」と書き、規約本文の「change your preference on how such data is used」と表現が異なる（p.29〜30） | antigravity.google/terms、docs/faq［出典53］。規約はプロンプト・コードを明示して列挙せず、設定名とオフ時の扱いは書かれていない 【2026-12-12】設定名は「Enable Telemetry」（Settings > Account。antigravity.google/docs/settings）。オフでも、提供・フィードバック処理・安全確保のための利用は続く（terms）。オフにしたときの人のレビューの扱いは規約に明記なし | 確認済（文言）／オフ時の扱いは未確認 |
-| J5 | 組織向けの規約は「Every session runs under Google Cloud's enterprise security controls, data residency guarantees, and the Google Cloud Terms of Service」。Cloudブログは「Maintain data ownership under Google Cloud's Terms of Service, ensuring all agent activity executes strictly within your secure cloud boundary」。**Antigravity固有の「学習に使わない」という明記は、antigravity.googleのdocs・Cloudブログにない**（p.29〜30） | docs/enterprise、Cloudブログ［出典52・54］ | 確認済（記載がないこと） |
+| J5 | 組織向けの規約は「Every session runs under Google Cloud's enterprise security controls, data residency guarantees, and the Google Cloud Terms of Service」。Cloudブログは「Maintain data ownership under Google Cloud's Terms of Service, ensuring all agent activity executes strictly within your secure cloud boundary」。**Antigravity固有の「学習に使わない」という明記は、antigravity.googleのdocs・Cloudブログにない**（p.29〜30） 【2026-12-17】公式 docs に「Prompts and responses aren't used to train AI models」の記載が出た。契約上の保証かは未確認（§42.2 #2）。 | docs/enterprise、Cloudブログ［出典52・54］ | 確認済（記載がないこと） |
 | J6 | Cloudのサービス固有条項（AI/ML Services）に「Training Restriction」があり、「Google will not use Customer Data to train or fine-tune any AI/ML models without Customer's prior permission or instruction」。この条項がAntigravityのプロンプト・コードに及ぶかは、Antigravityのページに記載がなく未確認。なお、同じ条項の別の節（Third-Party Enterprise Models）は「Gemini Enterprise, Antigravity for Enterprise」を名指しする（p.30） | Google Cloud「Service Specific Terms」（ページの最終更新表記 October 27, 2026）の「Training Restriction」と「Third-Party Enterprise Models」の節［出典34］ | 一部確認（条項の文言は確認済。Antigravityへの適用範囲は未確認） |
-| J7 | 組織向けで管理者がオプトインすると、Claude Opus 5.5・Claude Sonnet 5.5が使える。推論は`global`・`us`・`eu`で行われ、「in-country regions are not supported」。Claude Sonnet 4.6・Opus 4.6・GPT-OSS-120bは企業の列で❌。主要な推論・計画・コード生成は選んだ第三者モデルが行い、軽量なGeminiが文脈管理などでバックグラウンド動作して第一者トークンを消費する。サービス固有条項は、Anthropicのモデルは「Anthropic Usage Policy」「Supported Regions Policy」「Service Specific Terms」に従うこと、第三者モデル提供者との直接契約があればその条項が優先することを定める（p.29〜30） 【2026-12-12】現行の対応モデル表に、Sonnet 4.6・Opus 4.6・GPT-OSS-120bの行は掲載がない。Opus 5.5・Sonnet 5.5がglobal・us・euのみ、国内は非対応は不変 | antigravity.google/docs/enterprise（「third-party models」の節とモデル表）、Gemini Enterpriseロケーション（「Inference is available in the global, us, and eu locations (in-country regions aren't supported). Third-party models are turned off by default and require administrator opt-in」）、サービス固有条項「Third-Party Enterprise Models」［出典17・34・52］ | 確認済 |
+| J7 | 組織向けで管理者がオプトインすると、Claude Opus 5.5・Claude Sonnet 5.5が使える。推論は`global`・`us`・`eu`で行われ、「in-country regions are not supported」。Claude Sonnet 4.6・Opus 4.6・GPT-OSS-120bは企業の列で❌。主要な推論・計画・コード生成は選んだ第三者モデルが行い、軽量なGeminiが文脈管理などでバックグラウンド動作して第一者トークンを消費する。サービス固有条項は、Anthropicのモデルは「Anthropic Usage Policy」「Supported Regions Policy」「Service Specific Terms」に従うこと、第三者モデル提供者との直接契約があればその条項が優先することを定める（p.29〜30） 【2026-12-12】現行の対応モデル表に、Sonnet 4.6・Opus 4.6・GPT-OSS-120bの行は掲載がない。Opus 5.5・Sonnet 5.5がglobal・us・euのみ、国内は非対応は不変 【2026-12-17】OpenAI の GPT-6.2 Sol・GPT-6 Luna が追加（allowlist、global のみ）（§42.2 #2）。 | antigravity.google/docs/enterprise（「third-party models」の節とモデル表）、Gemini Enterpriseロケーション（「Inference is available in the global, us, and eu locations (in-country regions aren't supported). Third-party models are turned off by default and require administrator opt-in」）、サービス固有条項「Third-Party Enterprise Models」［出典17・34・52］ | 確認済 |
 | J8 | Gemini Enterpriseのロケーション表で、AI developer tools（Antigravity app・CLI・IDE拡張、Android Studio）は「選んだモデルの保存（at-rest DRZ）とML処理（MLP）の約束に従う」。国内リージョンの列は「At-rest DRZ not supported. MLP not supported.」（列の読み取りはH5と同じ）。docs/enterpriseも「Regional data residency constraints apply to first-party Gemini models」で、ロケーションはglobal・us・euのみ（日本の記載なし）。サインイン時にはus・euを選んでもglobalのエンドポイントに接続する（p.29〜30） | Gemini Enterprise「Data residency」（Last updated 2026-10-28 UTC。2026-10-29に生HTMLで取得）、docs/enterprise［出典17・52］ | 確認済 |
 | J9 | 管理者の機能：プロンプト・エージェントの回答・メタデータを記録する監査ログ（切り替え1つ）、ワークスペースのサンドボックス・ブラウザ・MCPサーバーへのアクセスの設定、VPC Service Controls、リクエスト・レスポンスのログ（p.30） | Cloudブログ（「Central audit logging」「Configurable security policies」）、docs/enterprise（「Request and response logging」「Satisfies private networking (VPC Service Controls)」）［出典52・54］ | 確認済 |
 | J10 | エージェント特有の記載：規約は「You are solely responsible for: (a) the actions and tasks performed by an AI Agent; … (c) authorizing an AI Agent's access and connection to data, applications, and systems」。docsは、既定の隔離ターミナル（ワークスペースと一時ディレクトリのみ、ネットワークなし）または「Request Review」を保ち、「Turbo / Always proceed」は隔離した開発コンテナや使い捨てブランチに限るよう案内する。プロンプトインジェクション・データ流出を明示した警告と、Gmail・Driveのコネクタへの言及は、取得した範囲にない（p.29〜30） | antigravity.google/terms、docs/enterprise、docs/permissions［出典52・53］ | 確認済（取得範囲の記載） |
 | J11 | ISMAPクラウドサービスリスト（2026-10-29に描画、重複を除いて103件）に「Antigravity」「Anthropic」「Claude」の語はない。Gemini Enterprise（C26-0114-2、「Gemini Enterprise (including Agentspace) and Gemini Notebook Enterprise」）の登録はあるが、その言明対象範囲PDFにAntigravity、developer tools、Claude、Anthropic、第三者モデルの記載がない。生成AI情報PDF（2025年9月23日付。テキスト層が壊れているため、画像で目視）は、生成AIを含むサービスとして「Agentspace」「NotebookLM Enterprise」のみを挙げ、対象外のサービスは「該当無し」。Antigravityの企業向け提供（2026-08-21のブログ）より前の日付で、Antigravityがこの登録の範囲に含まれるかは未確認（p.29〜30） | ISMAPクラウドサービスリスト（描画）と、同リストの2つのPDF（`pdftotext`で検索）［出典5］ | 確認済（記載がないこと）／範囲への該当は未確認 |
-| J12 | 本文の整理（Tier）：個人はAのみ。組織向け（Gemini Enterpriseシート、またはCloudプロジェクト）はA・B条件つき・C不可。Workspaceアカウントのstarter quotaは、利用はできるが（2026-12-07に確認）データの扱いが未確認のため判定しない。Bの条件は、契約（Cloud規約）とDPAの適用、管理者による有効化と監査ログ、第三者モデルを有効にする場合の外国の整理、エージェントの承認設定、個人アカウントでの入力禁止。Cは、AI developer toolsが国内リージョン非対応のため不可 | J1〜J11、H14、第10章の整理 | 推奨水準（法令の要件ではない。法的な保証ではない） |
+| J12 | 本文の整理（Tier）：個人はAのみ。組織向け（Gemini Enterpriseシート、またはCloudプロジェクト）はA・B条件つき・C不可。Workspaceアカウントのstarter quotaは、利用はできるが（2026-12-07に確認）データの扱いが未確認のため判定しない。Bの条件は、契約（Cloud規約）とDPAの適用、管理者による有効化と監査ログ、第三者モデルを有効にする場合の外国の整理、エージェントの承認設定、個人アカウントでの入力禁止。Cは、AI developer toolsが国内リージョン非対応のため不可 【2026-12-17】Team・Workspace 従量課金は「C は不可・B は保留」（筆者判断。§42.2 #2）。 | J1〜J11、H14、第10章の整理 | 推奨水準（法令の要件ではない。法的な保証ではない） |
 
 ### 外部回答との照合（2026-10-29）
 - 「Workspaceのビジネスアカウント（法人向け契約）でAntigravityを使うほうが圧倒的に安全」：個人アカウントより管理・規約の面で強いという方向はJ3〜J5と合致。ただし**対象はGemini Enterpriseのシート（またはCloudプロジェクト）で、Workspace Businessを対象とする記載はない**（J1・J2）。**不正確**。
@@ -1202,7 +1202,7 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 
 **運用ルール**: 付録の各行は、台帳のIDを起点に作った転記・要約である。台帳のID（または、その根拠の原文）が変わったら、**該当する本文、付録、PDFを、同じ変更で更新する**（付録Cだけが古くならないようにする）。付録に新しい事実の主張は足していない。付録の行ラベルは「付A1」「付B1」「付C1」の形で、台帳の既存ID（A1〜A7＝§7のAWS、C1〜C19＝§9のチェックリスト）と区別する。付録が指す台帳のIDは、S2〜S4＝§4、V1＝§23、A1〜A7＝§7、C1〜C19＝§9（同じIDが別の節にもあるため）。
 
-**ページ**: 付録A＝p.35、付録B＝p.36、付録C-1（Google）＝p.37、付録C-2（Anthropic・OpenAI・AWS）＝p.38。出典一覧はp.40〜43。（履歴: 本節の作成時は、付録A〜Cがp.33〜36、出典一覧がp.37〜40。2026-12-12に要点ページ2ページを目次の直後へ挿入して、p.3以降が2ページずつ後ろへずれた。本節より前の節の文章中の「p.N」は、当時のページで、過去の検証記録として残している）。既存のp.1〜32の本文は変えていない。変えたのは、p.2（目次に付録の1行、注記の「必ず」を削除、注記の上余白を10pxから6pxに）と、p.3（導線の1文、出典一覧のページ番号は自動で更新）のみ。
+**ページ**: 付録A＝p.35、付録B＝p.36、付録C-1（Google）＝p.37、付録C-2（Anthropic・OpenAI・AWS）＝p.38。出典一覧はp.41〜44。（履歴: 本節の作成時は、付録A〜Cがp.33〜36、出典一覧がp.37〜40。2026-12-12に要点ページ2ページを目次の直後へ挿入して、p.3以降が2ページずつ後ろへずれた。本節より前の節の文章中の「p.N」は、当時のページで、過去の検証記録として残している）。既存のp.1〜32の本文は変えていない。変えたのは、p.2（目次に付録の1行、注記の「必ず」を削除、注記の上余白を10pxから6pxに）と、p.3（導線の1文、出典一覧のページ番号は自動で更新）のみ。
 
 **区分の定義**: 出典の種類（法令／通則編・外国提供編・Q&A／ベンダー公式／筆者の検証・検索）と、記述の性質（法令上の義務／対象事業者への要件／公式の説明／本資料の推奨水準／筆者の検証／筆者の確認〔不存在〕／法令の状況）を分けて示す。台帳の「読み方」と「推奨水準」の節に従う。「確認した範囲では示されていない」「規定は見当たらない」は、公式の記載ではなく、筆者の語の検索による不存在の確認（X7・I3）として区別した。
 
@@ -1424,3 +1424,98 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 - **Azure OpenAI Service（東日本）の日本での処理条件・学習・ISMAP**は、本資料で確認していない（今回は扱わない決定。論点シートに記録）。表6の接続経路の例は、各ベンダーの一次情報で確認するまで、本資料の判定に使わない。
 - DS-930 が引用する DS-920 は、本資料の出典 [26] と同じ第2.0版（2026-06-12、Normative）である（DS-920 の本文PDFの表題で確認。§42）。
 - DS-930 の記述を根拠に、個人情報保護法上の委託・第三者提供・28条の整理を変更しない（DS-930 は法令の代わりにならない。論点シート論点20）。
+
+## 42. 2026-12-17 の全体再確認と、本文の変更（第1.1版。付録E〔p.40〕の追加を含む）
+
+前回の再確認（§34、2026-12-12）の5日後に、手順書（docs/factcheck-runbook.md）の5担当で、公式一次情報を再確認した。あわせて、DS-930（§41）との対応を付録E（p.40）として追加した。**前回（§34）は Last-Modified／SHA-256 を記録していなかったため、全文書を再取得した（スキップなし）。** 次回用の基準値は 42.7。
+
+### 42.1 結果の概要
+
+| 担当 | 範囲 | 結果 |
+|---|---|---|
+| 法令・PPC・ISMAP（DS-930 の追加確認を含む） | 台帳§1〜§4・§9・§20 | 事実の誤りなし。DS-920 は第2.0版（2026-06-12、Normative）で出典 [26] と一致。PPC の注意喚起に更新なし。ISMAP の4登録に変更なし（備考2件を台帳のみ記録） |
+| 医療・介護・福祉 | §5・§10・§19 | 事実の不一致なし。厚労省第7.0版、経産省・総務省第2.0版、PPC ガイダンスとも版・内容の変更なし。「介護事業者も対象」の表現のみ補足 |
+| Google Cloud | §6・§8・§11・§18 | 本文の修正は1点（Gemini Team の保存先）。他は前回と同一 |
+| Workspace・Notebook・Antigravity | §16・§21〜§24・§27 | 変更あり: Antigravity（組織向けの入口、学習の記載、OpenAI モデル）、Team の保存先、アプリ名。Notebook・Workspace は変更なし |
+| Claude・ChatGPT・AWS | §7・§28・§29 | 事実の変更なし（日付のみ更新）。OpenAI Trust Portal は Playwright で実レンダリングして確認 |
+
+**私（作業者）が原本で直接確認したもの**: Gemini Team の保存先（公式 Team 文書を取得し、原文を照合）、漏えい等の報告期限・本人通知（e-Gov API で施行規則を照合）、DS-920 本文PDFの表題、Antigravity・アプリ改称の引用（担当が保存した公式の取得物を、引用ごとに照合）、経産省・総務省第2.0版 2.1 の注（取得PDFで照合）。担当の報告は誤りうるため、本文に反映した点は、すべて原本の引用と照合した。
+
+### 42.2 本文を変えた点（事実の変更）
+
+| # | 本文 | 変更前 | 変更後 | 根拠 |
+|---|---|---|---|---|
+| 1 | p.23・p.39（付C2） | Gemini Team の保存先は未確認 | Team も global のみ（地域指定・データレジデンシーの制御なし）。ただし Team 文書は「地域の固定が必要なら Enterprise／Enterprise Plus へ」と案内し、新版 Enterprise は現時点で global のみのため、**公式文書の間に食い違いがある（未確認として残す）** | docs.cloud.google.com/gemini-enterprise/client/team/admin/security-and-data（Last-Modified 2026-12-15 20:10 GMT、Last updated 2026-12-15 UTC。原文「Gemini Team uses Google's global infrastructure to optimize performance and availability and doesn't provide regional processing or data residency controls.」「Google doesn't use your data or chat history to train AI models without your permission.」）。Cloud SST §33(d)、Privacy Hub も同旨 〔出典 [67]〕 |
+| 2 | p.29・p.30・付C8（Antigravity） | 組織向けは Standard／Plus のシート・Cloud プロジェクト。「Workspace プランには含まれず、無料枠のみ」。固有の「学習に使わない」記載はない。Workspace各版 単独は「判定なし」 | 組織向けの入口に、Gemini Team と Workspace 従量課金（プリペイド）が加わる（global のみ。DRZ・VPC-SC・HIPAA 等は非対応、Antigravity の追加規約）。公式 docs に「Prompts and responses aren't used to train AI models」の記載がある（契約上の保証かは未確認）。第三者モデルに OpenAI（GPT-6.2 Sol／GPT-6 Luna）が追加。Team・Workspace 従量課金は「C は不可・B は保留」（筆者判断） | antigravity.google/docs/business・docs/workspace・docs/faq（Last-Modified 2026-12-16 23:56 GMT）。「standard Google Workspace subscriptions don't bundle Antigravity usage automatically」「Both Gemini Team and self-service Google Workspace pay-as-you-go accounts use global data processing」。新版 Gemini for business のリリースノート 2026-12-15「Google Antigravity is available for the Enterprise, Enterprise Plus, and Pay-as-you-go plans」。ロケーション文書「GPT-6.2 Sol and GPT-6 Luna in GA with allowlist in the global location only」〔出典 [68]〕。台帳 J1・J2・J5・J7・J12 を更新 |
+| 3 | p.10・p.21 | 「医療従事者の指示に基づく情報を扱う介護事業者も対象です」「介護事業者のシステムでも…第2.0版の対象」 | 「介護事業者のシステムも、医療従事者の指示に基づく情報を扱えば『医療情報システム等』に含まれ、提供事業者は対象事業者になりえます」。介護事業者自身に認証取得を求める趣旨に読めないようにした | 経産省・総務省第2.0版 2.1 の注（取得PDFで照合）「なお、「医療従事者の指示に基づいて作成・記録した情報」を含む医療情報を取り扱う介護事業者が利用するシステムも、「医療情報システム等」に含まれる。」第2.0版の「対象事業者」は、システムの提供側。台帳 M6 の主張は変わらず |
+| 4 | p.39（付録D） | （記載なし） | モバイルアプリのストア名が2026-12-08付で「Google Gemini Business」に変わった。本資料の「Business 版」とは別 | Gemini Enterprise (Classic) リリースノートのフィード、2026-12-08 の項（「Mobile app renamed to Google Gemini Business」）。**連絡事項にあった「12-14」は誤り（12-08 の項）** 〔出典 [17]〕 |
+| 5 | p.9 | 「…本人の知り得る状態に置くことが必要です（Q10-25）」 | 「…求められます（Q10-25。保有個人データの安全管理措置）」 | §20。原文は保有個人データの安全管理措置（法32条1項4号）の文脈 |
+| 6 | 付録E（p.40）新設、p.4・p.11 | — | DS-930 との対応（§41.3）。p.4 に付録Eへの案内、p.11 に「DS-930 も ISMAP は前提にとどまる」を追記 〔出典 [69]〕 | §41。民間への効力はない参考文書として示す |
+| 7 | 表紙・目次・奥付・出典一覧 | 第1.0版・最終確認 12-12・出典66件 | 第1.1版・最終確認 12-17・出典69件（[67] Team 文書、[68] Antigravity docs、[69] DS-930）。出典一覧の「OpenAI Trust Portal は今回再取得していません」を削除（今回 Playwright で確認）。「JS 描画で取得できなかった ISMAP 解説（KB）の本文などは12月12日の確認のまま」と明記 | 本節 |
+
+### 42.3 言い切りの表現の監査（根拠の有無）
+
+**言い換えた（本資料の推奨水準と分かる書き方に）**
+- p.12「Google AI Studioの素のAPIキーはNG」→「避ける（本資料の推奨）」（法令・公式の要件ではなく、本資料の推奨水準）
+- p.15「人の確認が前提です」→「前提とすることを推奨します」（筆者判断で、公式要件ではない）
+- p.24「運用ルールが前提」→「整えることを推奨」
+- p.30「外国の整理が追加で必要」→「追加で行うことを推奨」
+- p.9「必要です」→「求められます」（上の #5）
+
+**見送った（判断と理由）**
+- p.3・p.12 の「要件」（Tier C の3省2ガイドライン相当の組織的措置）: 医療・介護の担当は「推奨水準の明記がない」と報告したが、**表の見出しが「技術要件（本資料の推奨水準）」**、p.12 の導入が「法令の最低要件ではなく、本資料の推奨水準」と明記している。誤検出と判断し、直さない
+- p.10「事業者自身の政府クラウド認証等で代替可」に「と読みます」を添える案: 台帳で解釈と記載済み。軽微のため見送り
+- p.34 の見出し「Tier Cは不可」、p.37 の「C不可」: ページの冒頭・脚注に「本資料の推奨水準」「本資料のTier判定」の注記がある。任意の提案のため見送り
+- p.16「問い合わせが必須」: 公式の購入条件（「contact your Google Cloud account representative」）に根拠があるため維持
+
+### 42.4 変更なし・台帳のみ記録（本文は変更しない）
+
+- **Gemini Frontier モデル（Gemini 4 Neon・Carbon など）は、不正監視のためプロンプトと出力を最長30日保存する**（Cloud SST §34、新版の compliance 文書）。本文 p.22・23 は日本非対応として挙げるだけで、30日保存には触れていない。**ユーザーの決定により、台帳のみ**
+- Claude Platform on AWS という新しい経路（処理者は Anthropic で、Bedrock〔処理者は AWS〕とは別）。p.32 に区別の一文を足すかは、ページの余白と優先度から、今回は台帳のみ。次回の判断事項
+- ISMAP の備考: C26-0114-2 は「2026/11/16 更新申請が行われている Google Cloud Platform（C21-0004-2）に製品及び統制管理を統合するため、有効期限以降も登録は有効」。C21-0005-2 は「2026/08/28 クラウドサービスの登録に係る特記事項を変更」。登録の有効性に変更はなく、本文 p.11 は維持。将来 C21-0004-2 に統合される可能性がある（統合後の番号は未確認）
+- e-Gov の個人情報保護法に、台帳に無い施行予定が3件（2027-04-01 入管法等改正、2027-04-16 科学技術・イノベーション創出の活性化に関する法律の改正、2028-12-23 民法等整備法）。法26条・28条の規律への影響は、今回未確認
+- PPC の令和8年改正法のページに、2026-12-16 付の資料③（第380回決定。課徴金など）が増えた。法26条・28条の現行の規律は変わらない。政令・規則の公布は確認できない。次回の目安は 2027-01-17 前後
+- 厚労省第7.0版のシステム運用編が、概説編と同じ 2026-09-18 に更新されていた（台帳 §34 は概説編のみ記録）。引用箇所はこの編にないため、本文への影響なし。PPC 医療・介護ガイダンス Q&A（事例集）A4-31 は、外部保存で国内法の適用を受けることの確認を求める（Q18 の例外には触れず、対象が外部保存と生成AIで分かれるため矛盾しない）
+- 厚労省 Q&A Q18「国内法の適用を受けていることは必須ではありません」は、p.20 の「国内法確認のみ不要」と一致
+- OpenAI API の日本の行に、新しい脚注「画像入力は追加承認が必要」。台帳 Y1「Include environments」・Y6「Codex Web 対象外」は、現行の公式記事に載っていない（本文にも書いていないため、台帳側だけが古い）
+- Anthropic の個人向け保持記事の補足（5年保持は、設定を有効にした後の新規・再開した会話だけが対象）。本文と矛盾しない
+- Nano Banana 3 は global のみ。新版の compliance 文書は、認証が段階的に展開中で、ISMAP の行はない
+- 個人版 Antigravity に、Fable 5 のテレメトリ要件（30日保持）が追記。個人は A のみのため判定に影響しない
+- p.27 FAQ「12月7日より後の新規契約の Business」の日付の限定は、現行ページで確認できない（対象の版は Business Starter／Standard／Plus。Enterprise 版・Education は対象外）。本文は変更せず、次回に確認
+
+### 42.5 漏えい等の報告期限・本人通知（法令原典での照合）
+
+- 法（個人情報の保護に関する法律）は 2026-11-02 施行版、施行規則は 2026-06-14 施行版が現行（e-Gov のリビジョン `415AC0000000057_20261102_508AC0000000062`、`428M60020000003_20260614_508M60020000002`）
+- 確報（施行規則第8条第2項）: 「前項の場合において、個人情報取扱事業者は、当該事態を知った日から三十日以内（当該事態が前条第三号に定めるものである場合にあっては、六十日以内）に、当該事態に関する前項各号に定める事項を報告しなければならない。」（e-Gov API で取得し、照合）
+- 本人通知（施行規則第10条）: 「個人情報取扱事業者は、法第二十六条第二項本文の規定による通知をする場合には、第七条各号に定める事態を知った後、当該事態の状況に応じて速やかに、…」。**日数の定めはなく、確報の後に通知するわけではない**
+- 速報は規則8条1項で「速やかに」。本文の p.4〜p.12 には、確報の日数を書いた箇所はない（付録E でも、期限の根拠は法令原典としている）
+
+### 42.6 確認できていない点・保留
+
+- Notebook Enterprise の MLP の注記と表の記載不一致（台帳 N12）: 前回から未解消。p.25 の「未確認」を維持
+- Gemini Team の保存先に関する公式文書間の食い違い（上の #1）: 未確認として残す
+- ChatGPT Business の保持期間: 公式ページ同士の食い違い（enterprise-privacy は管理者が設定、learn.chatgpt.com は無期限）が続く。解消せず
+- Antigravity の Gemini Admin Console 経路で Claude を使えるか: 公式内に食い違い（担当の報告）。解消せず
+- ISMAP の KB0011070・KB0010005・KB0010826、Google LLC の生成AI開示書（令和7年12月24日）、Google Cloud ブログ（2026-04-28）、同等水準国告示のPDF本体、DS-920 の根拠のデジタル庁ニュース本体: 今回は再取得していない（JS 描画など）。12月12日の確認のまま
+- e-Gov の法17〜28条・66〜71条の逐語再照合は、26条と施行規則のみ
+- 新版 Enterprise の Antigravity 専用の管理ページの URL、Workspace 従量課金への Cloud DPA の適用、無料枠のみの Workspace アカウントのデータの扱い、Claude アプリ（Team・Enterprise）の地域選択、ChatGPT Business で日本を選べるか、AWS の日本向け DPA: 公式に記載がない、または未確認
+- PPC 医療・介護ガイダンス本体97ページの全文通読、福祉の業種別法令（社会福祉法、障害者総合支援法、児童福祉法等）と運営基準: 範囲外（前回に続き）
+- Gemini 3.8 Flash の日本の単一ゾーン PT の限定、為替の再計算（p.16）: 前回のまま
+
+### 42.7 次回用の基準値（2026-12-17 取得）
+
+- **法令・PPC**: DS-920 本文PDF Last-Modified Fri, 19 Jun 2026 06:01:09 GMT／SHA-256 `dbe4497a86bbd1c9ccd9c9c0ba5483bb8cc20c0b70569f7482cfc9d08e09175f`。通則編PDF（260614_guidelines01.pdf）Last-Modified 2026-06-04 05:08:57 GMT／SHA-256 `0d8b670c90f2e268…`。外国提供編PDF（251212_guidelines02.pdf）2025-12-10／`d97bdffaba32f1f7…`。Q&A PDF（261030_appi_qa.pdf）2026-10-30／`340135149262df23…`。PPC 生成AI注意喚起PDF 2023-06-05／`49bbd6617dba0668…`。ISMAP 言明対象範囲PDF（SHA-256 先頭16桁）Gemini `296c5dc773f6e0a8`、GCP `f54b7298c67d0fb9`、AWS `309a4f66958bee47`
+- **医療・介護**: 厚労省第7.0版 概説編 2026-09-18 10:13:37 GMT／ETag `"c89e0-65bbf2759bc7e"`／SHA-256 `e3d8c9b5f6cc178f…`、経営管理編 2026-06-29／`fec841b6b87aff8a…`、企画管理編 2026-06-29／`f87040d2793bdb98…`、システム運用編 2026-09-18／`45542199fecd9ba5…`、保守委託機関編 2026-06-29／`4f66b479f265a87a…`、Q&A（令和8年9月）2026-09-29／`7e4f630b0dcaf6ed…`。経産省・総務省第2.0版 本文（01gl_20250328_rev1.pdf、68p、PDF作成日 2025-05-16）Last-Modified 2026-06-24 06:20:44 GMT／`12eb3dc9f29276098f511b9d680143121dccbdcc2cbc416d3f5c62b25eee8dcc`。PPC 医療・介護ガイダンス本体 2026-03-23／`05d72b2cb6bdcfc1…`。※経産省のページは Chrome 風の User-Agent が必要（手順書§8）
+- **Google**（SHA-256 先頭12桁／Last-Modified）: Gemini Enterprise 新版 locations `a0a31ce68c7c`／2026-12-15 20:10 GMT、classic locations `bbb8afbdf0b4`／2026-12-16 22:00 GMT、新版 compliance `b786e8357857`／2026-12-15、Team security-and-data `7ec36c3030d3`／2026-12-15 20:10:38 GMT。Cloud SST Last modified December 11, 2026（Last-Modified 2026-12-11 09:01:06 GMT）、Cloud 利用規約 December 4, 2026、Workspace Privacy Hub Last updated December 10, 2026、Workspace Gemini Admin Console ヘルプ 2026-12-16、antigravity.google の docs（enterprise・plans・faq・workspace・teams・business・terms）Last-Modified 2026-12-16 23:56 GMT。Cloud DPA の Last-Modified は 2026-12-15 12:59 GMT（本文差分は特定できず）
+- **Anthropic・OpenAI・AWS**（SHA-256 先頭12桁）: privacy.claude.com 10023580 `d42cec5e7800`／10023548 `83fc2577a3f3`／7996866 `8e0d9db5f91c`／8956058 `9de3a3403df6`／10015870 `c688038e095d`／15425996 `f34cc8bc5f1e`／7996868 `1af07166abfa`。商用規約 `7ff1ebc9b8dc`（Effective Jun 17, 2025）、DPA `41199ebeefb9`（Feb 24, 2025）、消費者規約 `99794f9bd2f2`、プライバシーポリシー `4eb116717c79`（Dec 10, 2026）、data-residency `1fb098bbe4ea`、regional-compliance `e6fde41cc2a7`。OpenAI help 5722486 `02671e2c7ff5`、9903489 `d860cc0ab675`、enterprise-privacy `59f14de0833d`（Updated January 8, 2026）、services-agreement `ffcb6db6f161`（Effective January 1, 2026）、developers data-residency `0015f71d2991`、your-data `1e7f22bb1a16`。trust.openai.com は Playwright で描画（ISO 27001 の通知 2025-08-26、SOC 2 2026 年版の通知 2026-08-29）。AWS inference-profiles-support `6e5af593df37`（2026-12-17 05:37 GMT）、cross-region-inference `f7073ced8933`、Transcribe endpoints `80567b6b3af0`、モデルカード（Anthropic・Nova 25件）。AWS 公式ブログ（Bedrock の ISMAP 言明）Last-Modified 2026-12-15 18:47:07 GMT
+
+### 42.8 版と日付の扱い
+
+- 表紙の「最終確認」・奥付・本文の「2026年12月12日時点」を、**確認済みの範囲について 2026-12-17 に進めた**（ユーザーの決定）。確認できていない点（42.6）は、本文に「12月12日の確認のまま」「未確認」と残した。改訂履歴の「2026年12月12日（第1.0版）」の行は、そのまま残し、「2026年12月17日（第1.1版）」の行を追加した
+- 版を第1.1版に上げた。理由は、事実の追加・変更（Gemini Team の保存先、Antigravity の入口・学習の記載、OpenAI モデルの追加）と、DS-930 との対応（付録E）の追加（手順書 §7「事実の変更・判定の変更で上げる」）
+- **誤りの記録**: 一括置換の途中で、DS-930 自身の版「第1.0版」を「第1.1版」と置換し、また「12月12日の確認のまま」の注記を「12月17日」に置換してしまった。PDF 生成の前に発見して直した（付録E・出典 [69]・出典一覧の注記・奥付）。以後、版と日付の置換は、対象を限定して行う
+
+### 42.9 ページ数・レイアウト
+
+- 付録Eの挿入で、全44ページ→45ページ（付録E＝p.40、出典一覧＝p.41〜44、奥付＝p.45）。`scripts/shift-page-refs.py --at 40 --by 1` で、台帳の手書き `p.N` を振り直した（4件。除外17件は履歴・出典PDF側のページ）
+- 追記・置換で高さが上限（793.7px）を超えた15ページを、同じ意味のまま文を短縮して収めた（p.3・p.5・p.19・p.20 は追記を取りやめた）。`generate:pdf` は、フォントの許可リスト外（「↔」）を p.40 で検出したため、「は」に置換した
