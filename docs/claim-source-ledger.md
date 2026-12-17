@@ -1312,7 +1312,7 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 - 出典一覧の並び順（番号順でない）は、本文の番号を変えない前提で、公開に必須ではないため、PR4（余力枠）に回した。
 - 第9章と要点ページの「できること・できないこと」の重複は、第9章の本文を要点と別に残した（章の本文としての完結性を優先）。文言（口語・日付）は直した。
 
-## 38. 奥付（p.44）と利用条件の追加（2026-12-12）
+## 38. 奥付（当時p.44、2026-12-17時点でp.45）と利用条件の追加（2026-12-12）
 
 **位置づけ**: 外部へ公開する資料として、版・改訂履歴・利用条件・問い合わせ先を、資料の最終ページに表示した。**事実の主張は足していない**。表示の内容は、ユーザーが決めた項目（Xアカウント・利用条件・問い合わせ先）と、Gitの履歴から確認できる事実。
 
@@ -1551,3 +1551,13 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 | 6 | 台帳 §42.2 #1 が付C2 を p.39 としている（付C2 は p.37、p.39 は付録D） | 妥当 | 「p.23・p.37（付C2）・p.39（付録D）」に直した |
 
 1回目・2回目で、codex review は上限の2回に達した（1ブランチ2回）。以後の変更は、`pnpm generate:pdf`・`pnpm check`・`pnpm check:deck`・SHA-256 の照合と、目視で確認する。
+
+### 42.12 PR レビュー（pr-review-toolkit:code-reviewer、読み取り専用）の指摘と対応（2026-12-17）
+
+高・中の指摘なし。低が3件。付録Eの全10行は、DS-930 原文との照合（改行・空白を除く）で一致し、不整合（版・日付・出典69件・ページ番号・ハッシュ・id の重複）も見つからなかった。
+
+| # | 指摘 | 検証 | 対応 |
+|---|---|---|---|
+| L1 | 付録Eの導入文の「対象外」が、DS-930 の対象外と読める（DS-930 は 2.3 でエージェントの権限・CI/CD を扱う） | 妥当 | 「エージェントの権限・CI/CD・品質の記述は、本資料の対象外のため載せていません」に改めた |
+| L2 | p.30「必要ならVPC Service Controls（Team・Workspace経路は非対応。監査ログは申請制）」の「申請制」の掛かり先が曖昧 | 妥当（取得原本で確認）。「Compliance logging for Gemini Enterprise in the Gemini Admin Console is enabled on request」は Admin Console 経由の Enterprise。Team・Workspace 従量課金は「self-serve Cloud Audit Logs … not supported」 | 「管理者が有効化と監査ログを設定。Team・Workspaceは、VPC-SC・自己管理の監査ログが非対応」に改めた（字数のため、「Admin Console 経由の Enterprise の監査ログは申請制」は本文に載せず、台帳のみ。出典: antigravity.google の Enterprise 向けの項「Compliance logging for Gemini Enterprise in the Gemini Admin Console is enabled on request.」） |
+| L3 | 台帳§38の見出しの「奥付（p.44）」が旧ページ番号のまま | 妥当（履歴の節のため振り直しの対象外） | 「奥付（当時p.44、2026-12-17時点でp.45）」に改めた |

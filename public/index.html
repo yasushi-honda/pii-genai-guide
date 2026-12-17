@@ -1594,8 +1594,8 @@
         <div class="box accent" style="padding:9px 14px;">
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">Bで入力する前の確認項目</h3>
           <ul class="ck" style="font-size:12px; margin-top:3px;">
-            <li>契約（Cloud規約）とDPAの適用、学習に使われない旨を、契約書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></li>
-            <li>管理者が有効化と監査ログを設定。必要ならVPC Service Controls（Team・Workspace経路は非対応。監査ログは申請制）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup></li>
+            <li>契約（Cloud規約）とDPAの適用、学習に使わない旨を書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></li>
+            <li>管理者が有効化と監査ログを設定。Team・Workspaceは、VPC-SC・自己管理の監査ログが非対応<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup></li>
             <li>第三者モデルを有効にするなら、global・us・euで処理される前提で法28条を整理<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></li>
             <li>承認設定を保つ。自動承認（Turbo／Always proceed）は隔離環境だけ<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></li>
             <li>個人アカウントでの入力禁止（内規。推奨）、組織的措置・ログ設計・外国の制度の把握（第10章）</li>
@@ -1604,8 +1604,8 @@
         <div class="box stamp" style="padding:9px 14px;">
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">確認できていない点</h3>
           <ul class="list" style="font-size:12px; margin:2px 0 0; line-height:1.55;">
-            <li>無料枠のみのWorkspaceアカウントの扱い、従量課金へのCloud DPAの適用</li>
-            <li>AntigravityがGemini EnterpriseのISMAP言明対象範囲に含まれるか（書類に記載なし）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></li>
+            <li>無料枠のみのWorkspaceの扱い、従量課金へのCloud DPA適用</li>
+            <li>Antigravityが、Gemini EnterpriseのISMAP言明対象か（記載なし）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></li>
             <li>第三者モデル（Claude・OpenAI）の、提供元側の保持・学習の扱い</li>
             <li>個人アカウントで「Enable Telemetry」をオフにしたときのデータの扱い（オフでも提供・安全確保のための利用は続く）</li>
             <li>生成AIが入力を応答出力のためだけに処理する場合の法28条上の扱いは、PPCの資料に示されていない</li>
@@ -1865,7 +1865,7 @@
     <div class="page-body">
       <div class="eyebrow">付録E　国の参考文書との対応</div>
       <h2 class="h2" style="font-size:22px;">デジタル庁のDS-930は、政府機関向けの参考文書です：本資料との対応</h2>
-      <p style="margin-top:6px; font-size:12px; line-height:1.65;">デジタル庁は2026年12月17日に「AI駆動開発実践ガイドブック」（DS-930、第1.0版）を公表しました<sup class="cite"><a href="#r69" title="出典一覧 [69] へ移動">[69]</a></sup>。<b>国が政府機関・受託者向けに示した参考文書（Informative）</b>で、民間の介護・福祉事業者を拘束せず、本資料の推奨水準とも、法令の最低要件とも別です。対象は政府情報システムの開発・保守でのAIツール利用で、一般的な文書作成は対象外ですが、AIツールに入力する情報の制限は、あらゆる利用に共通するとされます。上位は統一基準群と、DS-100・DS-310・DS-920です。入力前の確認、委託・ログ・インシデントが本資料と重なり、エージェントの権限・CI/CD・品質などは対象外です。</p>
+      <p style="margin-top:6px; font-size:12px; line-height:1.65;">デジタル庁は2026年12月17日に「AI駆動開発実践ガイドブック」（DS-930、第1.0版）を公表しました<sup class="cite"><a href="#r69" title="出典一覧 [69] へ移動">[69]</a></sup>。<b>国が政府機関・受託者向けに示した参考文書（Informative）</b>で、民間の介護・福祉事業者を拘束せず、本資料の推奨水準とも、法令の最低要件とも別です。対象は政府情報システムの開発・保守でのAIツール利用で、一般的な文書作成は対象外ですが、AIツールに入力する情報の制限は、あらゆる利用に共通するとされます。上位は統一基準群と、DS-100・DS-310・DS-920です。入力前の確認と、委託・ログ・インシデントが重なります。エージェントの権限・CI/CD・品質は、本資料の対象外のため省きます。</p>
       <div class="tbl-wrap" style="margin:4px 0 2px;"><table class="tbl-dense" style="font-size:10.8px;"><thead><tr><th style="width:40%;">DS-930の記述・条件</th><th style="width:13%;">根拠の性質</th><th style="width:9%;">本文</th><th style="width:38%;">判定と注意</th></tr></thead><tbody>
         <tr><td>承認されていないクラウドサービスの業務利用は認められない（個人アカウントのChatGPT等を含む）</td><td>政府ルール</td><td class="mono"><span data-toc-target="checklist"></span></td><td>同旨。根拠は政府の規則で、民間には当てはまらない。本資料の禁止は推奨水準</td></tr>
         <tr><td>承認時の確認の例：学習に使われないことを契約で確認／処理・保存場所／組織アカウント。学習不使用は「リージョンではなく契約・設定で担保」</td><td>実践例</td><td class="mono"><span data-toc-target="crossborder"></span>・<span data-toc-num="checklist"></span></td><td>同旨。DPA・同意など民間の法務対応は本資料のみ</td></tr>
