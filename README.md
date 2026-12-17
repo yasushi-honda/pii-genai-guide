@@ -55,7 +55,7 @@ PDF自身、両方のSHA-256を記録したマニフェスト）と実ファイ�
 
 ## 検証台帳
 
-資料中の主要な主張と一次情報の対応は [docs/claim-source-ledger.md](docs/claim-source-ledger.md) にまとめています（2026-12-12時点。公式情報の変更の有無の再確認は§34、第1〜14章の全行の独立再検証は台帳§26、第13章のGemini Notebookは§16、第15〜17章のAntigravity・Claude・ChatGPTは§27〜§29）。本文を更新したら、対応する行も更新してください。
+資料中の主要な主張と一次情報の対応は [docs/claim-source-ledger.md](docs/claim-source-ledger.md) にまとめています（2026-12-17時点。公式情報の再確認と本文の変更は§42、デジタル庁 DS-930 の確認記録は§41、前回の再確認は§34、第1〜14章の全行の独立再検証は台帳§26、第13章のGemini Notebookは§16、第15〜17章のAntigravity・Claude・ChatGPTは§27〜§29）。本文を更新したら、対応する行も更新してください。
 法務担当者に確認してほしい論点は [docs/legal-review-issues.md](docs/legal-review-issues.md) に絞って整理しています。
 
 本文のページ参照・リンクの整合は `pnpm check:deck`（CIでも実行）で検査します。ページを挿入したときの台帳・論点シートのページ番号の振り直しは `scripts/shift-page-refs.py` です（手順は [docs/factcheck-runbook.md](docs/factcheck-runbook.md) §7）。要点ページ（p.3〜4）の対応表は台帳§36です。
