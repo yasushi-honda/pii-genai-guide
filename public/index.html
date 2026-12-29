@@ -28,7 +28,7 @@
 <meta property="og:image" content="https://yasushi-honda.github.io/pii-genai-guide/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="個人情報×生成AI 実務ガイド（第1.2版）の表紙" />
+<meta property="og:image:alt" content="個人情報×生成AI 実務ガイド（第1.3版）の表紙" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://yasushi-honda.github.io/pii-genai-guide/og.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -305,10 +305,10 @@
     <div class="page-body" style="display:flex; flex-direction:column; justify-content:center; height:100%;">
       <div class="eyebrow">AIガバナンス実務資料</div>
       <h1 style="font-size:var(--fs-cover-title); font-weight:800; line-height:1.4;">個人情報×生成AI<br>実務ガイド</h1>
-      <p class="lede" style="font-size:var(--fs-cover-sub); margin-top:14px; max-width:46em;">個人情報を扱う組織のための、判定フローと要配慮個人情報を扱う場合の技術構成 — 2026年12月17日時点の公式一次情報（11+は29日）を根拠に組み立て直す実務資料（筆者の検証値は<span class="mono">[†]</span>で明示）</p>
+      <p class="lede" style="font-size:var(--fs-cover-sub); margin-top:14px; max-width:46em;">個人情報を扱う組織のための、判定フローと要配慮個人情報を扱う場合の技術構成 — 2026年12月29日時点の公式一次情報を根拠に組み立て直す実務資料（筆者の検証値は<span class="mono">[†]</span>で明示）</p>
 
       <div class="cover-tags">
-        <span class="tag accent">第1.2版（12月29日）・全体の最終確認 12月17日</span>
+        <span class="tag accent">第1.3版・最終確認 2026年12月29日</span>
         <span class="tag accent">一次情報ベース・出典72件</span>
         <span class="tag accent">CC BY 4.0</span>
         <span class="tag accent">対象：主に介護・福祉分野の民間事業者（医療は別枠、行政機関等は別途確認）</span>
@@ -467,7 +467,7 @@
       </div>
 
       <h3 class="h3" style="margin-top:12px;">この資料の狙い</h3>
-      <p>この資料は、上記のような現場の疑問に対して、2026年12月17日時点で確認できる公式一次情報を根拠に（筆者の検証値は<span class="mono">[†]</span>で明示）、次の内容を整理し直したものです（第2章・第7章が中心で、第11章以降は補足です）。</p>
+      <p>この資料は、上記のような現場の疑問に対して、2026年12月29日時点で確認できる公式一次情報を根拠に（筆者の検証値は<span class="mono">[†]</span>で明示）、次の内容を整理し直したものです（第2章・第7章が中心で、第11章以降は補足です）。</p>
       <div class="guide" style="margin:0 0 6px;">
         <div class="vrow n"><span class="lab" style="width:7.2em;">第2章 <span class="mono" data-toc-target="flow"></span></span><span><b>判定フロー</b> — 手元のデータをAIに入れてよいかを、3つの質問で判定する方法</span></div>
         <div class="vrow n"><span class="lab" style="width:7.2em;">第7章 <span class="mono" data-toc-target="tierc"></span></span><span><b>技術構成</b> — 要配慮個人情報を実名で扱わざるを得ない場合に、現実的に組める技術構成とその根拠</span></div>
@@ -483,7 +483,7 @@
         <ul class="list" style="font-size:12.5px; line-height:1.7; margin:4px 0 0;">
           <li><b>対象</b>：主に介護・福祉分野の民間事業者（福祉施設・介護事業所等）。自治体・行政機関等は法の第5章で規律が異なるため参考情報にとどめます（<a href="#sec-scope">補足</a>）。</li>
           <li><b>医療情報</b>：医療機関等が関与する情報は別枠。対象事業者には医療情報ガイドラインの要件が加わります（福祉は案件別に確認）（<a href="#sec-scope">補足</a>）。</li>
-          <li><b>位置づけ</b>：2026年12月17日時点（11+は29日）の公式一次情報に基づく整理と推奨水準です。法令の最低要件と区別して示し、法的助言ではありません。根拠の強さと見解が分かれる点は付録（<span data-toc-target="appendixA"></span>）。福祉分野の個別法の守秘義務は範囲外です。運用前に専門家へ確認してください。</li>
+          <li><b>位置づけ</b>：2026年12月29日時点の公式一次情報に基づく整理と推奨水準です。法令の最低要件と区別して示し、法的助言ではありません。根拠の強さと見解が分かれる点は付録（<span data-toc-target="appendixA"></span>）。福祉分野の個別法の守秘義務は範囲外です。運用前に専門家へ確認してください。</li>
         </ul>
       </div>
     </div>
@@ -541,7 +541,7 @@
           </tbody>
         </table>
       </div>
-      <p style="font-size:var(--fs-caption); color:#5A6B84;">条文番号は2026年12月17日時点で施行中の法に基づく（11月2日施行の改正は引用条文に影響なし）<sup class="cite"><a href="#r3" title="出典一覧 [3] へ移動">[3]</a></sup>。令和8年改正は主要部分が未施行<sup class="cite"><a href="#r16" title="出典一覧 [16] へ移動">[16]</a></sup>。</p>
+      <p style="font-size:var(--fs-caption); color:#5A6B84;">条文番号は2026年12月29日時点で施行中の法に基づく（11月2日施行の改正は引用条文に影響なし）<sup class="cite"><a href="#r3" title="出典一覧 [3] へ移動">[3]</a></sup>。令和8年改正は主要部分が未施行<sup class="cite"><a href="#r16" title="出典一覧 [16] へ移動">[16]</a></sup>。</p>
     </div>
     <div class="page-footer"><span>01　大原則</span><span class="pn"></span></div>
   </section>
@@ -690,7 +690,7 @@
 
       <p>個人情報保護委員会（PPC）は、EEA（EU加盟国等）と英国を、我が国と同等の水準にあると認められる国として指定しています（GDPR等に服する提供先に限る）<sup class="cite"><a href="#r1" title="出典一覧 [1] へ移動">[1]</a></sup><sup class="cite"><a href="#r2" title="出典一覧 [2] へ移動">[2]</a></sup>。米国は対象外です。生成AIは処理地を米国等から選ぶ設計が多く、外国にある第三者に当たって上の例外にも該当しないなら、外国名等を示す本人同意が必要です。基準適合体制は、契約等で提供先に法の趣旨に沿う措置の実施を確保させるか、CBPR認証の取得などが要件で、これによる提供後も年1回程度以上、実施状況と外国制度の影響の確認が必要です（規則16条、法28条3項）<sup class="cite"><a href="#r1" title="出典一覧 [1] へ移動">[1]</a></sup>。同意は書面に限られませんが、判断能力が十分でない方は法定代理人等の同意が必要です<sup class="cite"><a href="#r3" title="出典一覧 [3] へ移動">[3]</a></sup>。</p>
 
-      <p>他方、クラウド事業者が契約上個人データを取り扱わず、アクセス制御も適切なら「提供」に当たりません（Q7-53・Q12-3・Q12-4）。この場合も、外国の制度等の把握を含む安全管理措置と、サーバ所在国等を本人の知り得る状態に置くことが求められます（Q10-25。保有個人データの安全管理措置）<sup class="cite"><a href="#r15" title="出典一覧 [15] へ移動">[15]</a></sup>。生成AIが入力を応答出力のためだけに処理する場合の法28条上の扱いは、2026年12月17日時点でPPCの通則編・外国提供編・Q&A等に見当たらず、国外処理なら同意取得を前提とし、契約・運用を専門家に確認してください。</p>
+      <p>他方、クラウド事業者が契約上個人データを取り扱わず、アクセス制御も適切なら「提供」に当たりません（Q7-53・Q12-3・Q12-4）。この場合も、外国の制度等の把握を含む安全管理措置と、サーバ所在国等を本人の知り得る状態に置くことが求められます（Q10-25。保有個人データの安全管理措置）<sup class="cite"><a href="#r15" title="出典一覧 [15] へ移動">[15]</a></sup>。生成AIが入力を応答出力のためだけに処理する場合の法28条上の扱いは、2026年12月29日時点でPPCの通則編・外国提供編・Q&A等に見当たらず、国外処理なら同意取得を前提とし、契約・運用を専門家に確認してください。</p>
     </div>
     <div class="page-footer"><span>03　越境移転規制（法28条）</span><span class="pn"></span></div>
   </section>
@@ -719,7 +719,7 @@
       <div style="margin-top:12px;">
         <div class="box">
           <h3 class="h3" style="font-size:15px;">③ 令和8年改正法（2026年7月17日公布）は主要部分が未施行<sup class="cite"><a href="#r16" title="出典一覧 [16] へ移動">[16]</a></sup></h3>
-          <p>原則として公布から2年以内に政令で定める日に施行されます（一部は公布日や6か月後など）。PPCは2028年ごろと見込みます。主要部分は2026年12月17日時点で未施行のため、現行法に基づきます。概要資料は、統計作成等の同意規制の見直し、委託先への規律、16歳未満の個人情報、課徴金制度を挙げます。法28条1項も用語整理の改正対象で、27条の見直しと併せ影響しうるため、政令公表後に確認します。</p>
+          <p>原則として公布から2年以内に政令で定める日に施行されます（一部は公布日や6か月後など）。PPCは2028年ごろと見込みます。主要部分は2026年12月29日時点で未施行のため、現行法に基づきます。概要資料は、統計作成等の同意規制の見直し、委託先への規律、16歳未満の個人情報、課徴金制度を挙げます。法28条1項も用語整理の改正対象で、27条の見直しと併せ影響しうるため、政令公表後に確認します。</p>
         </div>
         <div class="box" style="margin-top:8px;">
           <h3 class="h3" style="font-size:15px;">④ 福祉・介護分野と医療情報ガイドラインの位置づけ</h3>
@@ -822,7 +822,7 @@
         <li class="stamp" style="list-style:none; margin-left:-1.3em; padding:4px 12px; background:#F7E6E4; border-radius:8px;">❌ <b>Google AI Studioの素のAPIキー</b>は避ける（本資料の推奨）。ISMAPリスト未登録。無料枠は入力が製品改善に使われ、有料でも一時保存・キャッシュが国を問わず行われうる<sup class="cite"><a href="#r13" title="出典一覧 [13] へ移動">[13]</a></sup></li>
       </ul>
 
-      <p style="margin-top:6px; font-size:var(--fs-small);"><b>補足（Gemini Enterpriseの無料トライアル）：</b>30日間の無料トライアルがあり（Business版はIT設定不要）<sup class="cite"><a href="#r12" title="出典一覧 [12] へ移動">[12]</a></sup>、「トグルがオン」＝「正式に契約済み」とは限りません。契約状況を確認してください。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);"><b>補足（従来版Business版の無料トライアル）：</b>30日間の無料トライアルがあり、複雑なIT設定は不要とされています<sup class="cite"><a href="#r12" title="出典一覧 [12] へ移動">[12]</a></sup>、「トグルがオン」＝「正式に契約済み」とは限りません。契約状況を確認してください。</p>
     </div>
     <div class="page-footer"><span>05　実名データの3段階</span><span class="pn"></span></div>
   </section>
@@ -1096,7 +1096,7 @@
         </div>
         <div class="box stamp">
           <h3 class="h3">❌ まだ、できない</h3>
-          <p>利用者の実名と病歴・生活歴等を<b>そのまま</b>一般的なAIツールに入力すること。本人同意・委託先監督・越境移転対応・安全管理措置を個別に整えないまま行うのは避けてください。「今の契約・今のツールのまま」でこれらを満たしていると確認できるケースは、本資料が確認した範囲（2026年12月17日時点）では限られます。</p>
+          <p>利用者の実名と病歴・生活歴等を<b>そのまま</b>一般的なAIツールに入力すること。本人同意・委託先監督・越境移転対応・安全管理措置を個別に整えないまま行うのは避けてください。「今の契約・今のツールのまま」でこれらを満たしていると確認できるケースは、本資料が確認した範囲（2026年12月29日時点）では限られます。</p>
         </div>
       </div>
 
@@ -1301,7 +1301,7 @@
           <tbody>
             <tr><td>正式名・登録</td><td>ISMAP登録名は「Gemini Enterprise (including Agentspace) and Gemini Notebook Enterprise」（C26-0114-2）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup><sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>旧Vertex AI。ISMAP言明書上は「Vertex AI Platform」で、Google Cloud（C21-0004-2）の一部（名称変更後の範囲は未確認）<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup></td></tr>
             <tr><td>日本での保存・AI処理</td><td>日本（asia-northeast1）を指定すると、アプリが預かるデータの保存とAI処理が、基本機能では日本の範囲。ただし「GA with allowlist」で、Googleの担当窓口への問い合わせが必要<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>AI処理：日本のリージョナルエンドポイントを指定（globalは保証なし）。保存：Agent Platformが預かるデータは選んだロケーションに留まる。自社アプリのDB等（他のGCPサービス）は別<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup>。Gemini 3.5 Flashの日本提供は単一ゾーンのProvisioned Throughput（<span data-toc-target="cost"></span>）<sup class="cite"><a href="#r9" title="出典一覧 [9] へ移動">[9]</a></sup><sup class="cite"><a href="#r10" title="出典一覧 [10] へ移動">[10]</a></sup></td></tr>
-            <tr><td>日本で完結しないもの</td><td>Gemini 3.7／3.6 Flash・4系（管理者が警告を承認するとグローバル送信。3.8 Flashは2026年11月12日から日本対応）、Google検索によるグラウンディング、動画生成、AI開発ツールなど<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>Gemini 3.7／3.6 Flash、3.5 Flash-Liteは日本の対応表にない（3.8 Flashは日本に印あり）。globalを指定すると保証なし<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup></td></tr>
+            <tr><td>日本で完結しないもの</td><td>Gemini 3.7 Flash・4系・Helium（管理者が警告を承認するとグローバル送信。3.8 Flashは2026年11月12日から日本対応）、Google検索によるグラウンディング、動画生成、AI開発ツールなど<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td>Gemini 3.7／3.6 Flash、3.5 Flash-Liteは日本の対応表にない（3.8 Flashは日本に印あり）。globalを指定すると保証なし<sup class="cite"><a href="#r33" title="出典一覧 [33] へ移動">[33]</a></sup></td></tr>
             <tr><td>Tier Cの見立て（推奨水準）</td><td><b>条件を満たせば、技術要件（保存とAI処理が日本）を満たしうる</b>。条件：従来版のStandard／Plus（他の版は未確認。Business版は日本に固定できない<sup class="cite"><a href="#r18" title="出典一覧 [18] へ移動">[18]</a></sup>。新版のEnterprise／Enterprise Plus／従量課金は現時点でglobalのみ<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。Teamもglobalのみ<sup class="cite"><a href="#r67" title="出典一覧 [67] へ移動">[67]</a></sup>）、allowlistで日本が有効化済み、日本非対応のモデル・機能を使わない。<b>基本機能に限る</b>（他は機能ごとに確認）</td><td><b>条件を満たせば、技術要件を満たしうる</b>。条件：エンドポイントを日本に指定、日本対応のモデル（3.5 Flashなど）、globalを使わない。データを預かる各サービスの保存先も日本に指定</td></tr>
           </tbody>
         </table>
@@ -1331,7 +1331,7 @@
     <div class="page-body">
       <div class="eyebrow">13　Gemini Notebook（旧NotebookLM）の3つの版（かんたん対照表）</div>
       <h2 class="h2">同じ名前でも版で別物：Tier A / B / C のどこまで使えるか</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">資料を読み込ませて質問・要約できるGoogleのAIノートです。Enterprise版は2026年7月16日に「Gemini Notebook Enterprise」へ改称（名称の対照は<a href="#sec-appendixD"><span data-toc-target="appendixD"></span></a>）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。<b>アカウントの種類</b>で規約・保存・人の目の扱いが変わります（2026年12月17日時点、本資料の推奨水準）。プラン別は<span data-toc-target="notebookplans"></span>。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">資料を読み込ませて質問・要約できるGoogleのAIノートです。Enterprise版は2026年7月16日に「Gemini Notebook Enterprise」へ改称（名称の対照は<a href="#sec-appendixD"><span data-toc-target="appendixD"></span></a>）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。<b>アカウントの種類</b>で規約・保存・人の目の扱いが変わります（2026年12月29日時点、本資料の推奨水準）。プラン別は<span data-toc-target="notebookplans"></span>。</p>
 
       <div class="cols3" style="margin-top:6px;">
         <div class="vcard">
@@ -1388,7 +1388,7 @@
           <tbody>
             <tr><td><b>基本機能</b><br>資料の追加、質問・チャット、要約</td><td>保存（at-rest DRZ）：対応。AI処理（MLP）：表では対応<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td><span class="tag warn">条件つきで可</span> 食い違い①②（下）の両方を書面で確認した後</td></tr>
             <tr><td><b>Content Studio</b><br>音声解説・スライド・インフォグラフィック・動画解説</td><td>日本（国内リージョン）では<b>提供されない</b>。米国・EUでは保存は対応、AI処理は非対応<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td><span class="tag stamp">使えない</span> 日本で完結させる前提では対象外</td></tr>
-            <tr><td><b>Discover Sources</b><br>Web上の情報源の自動探索</td><td>全ての場所で、地域保証（保存・AI処理）の<b>対象外</b>。Google検索による裏づけ機能で、顧客データを一時的に記録<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td><span class="tag stamp">使わない</span> 実名の資料を扱う環境では無効に</td></tr>
+            <tr><td><b>情報源のWeb検索</b><br>Web上の情報源の自動探索</td><td>全ての場所で、地域保証（保存・AI処理）の<b>対象外</b>。Google検索による裏づけ機能で、顧客データを一時的に記録<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></td><td><span class="tag stamp">使わない</span> 実名の資料を扱う環境では無効に</td></tr>
           </tbody>
         </table>
       </div>
@@ -1413,7 +1413,7 @@
           <ul class="ck" style="font-size:11.5px; margin-top:2px;">
             <li>契約の種類・版を書面で確認（トライアルの「オン」≠契約済み）。利用者に専用の権限を付与<sup class="cite"><a href="#r38" title="出典一覧 [38] へ移動">[38]</a></sup></li>
             <li>担当窓口で日本を有効化（allowlist）し、日本のロケーションでノートブックを作る<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></li>
-            <li>基本機能のみ使う。Content Studio・Discover Sourcesは使わない<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></li>
+            <li>基本機能のみ使う。Content Studio・Web検索は使わない<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup></li>
           </ul>
           <ul class="ck" style="font-size:11.5px; margin-top:2px;">
             <li>食い違い①②を担当窓口へ書面で確認し、回答を保管</li>
@@ -1431,7 +1431,7 @@
     <div class="page-body">
       <div class="eyebrow">13　Gemini Notebookのプラン別一覧</div>
       <h2 class="h2">無料・有料・Workspace・Enterprise：プランごとの規約とTier</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">データの扱いを決めるのは<b>料金ではなくアカウントの種類</b>です（2026年12月17日時点、本資料の推奨水準）。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">データの扱いを決めるのは<b>料金ではなくアカウントの種類</b>です（2026年12月29日時点、本資料の推奨水準）。</p>
 
       <div class="tbl-wrap" style="margin:6px 0 4px;">
         <table style="font-size:10.5px;">
@@ -1470,7 +1470,7 @@
     <div class="page-body">
       <div class="eyebrow">14　Google WorkspaceのGemini（かんたん対照表）</div>
       <h2 class="h2">「Workspaceに入っているGemini」と「Gemini Enterprise」は別物です</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月17日時点。Geminiアプリ（チャット）やGmail・Docsなどで使えるGeminiは、Workspaceの契約（対象の版）に含まれ、含まれる機能は版で異なります<sup class="cite"><a href="#r49" title="出典一覧 [49] へ移動">[49]</a></sup><sup class="cite"><a href="#r51" title="出典一覧 [51] へ移動">[51]</a></sup>。Gemini Enterprise（Standard／Plus）は別製品で、Workspaceに接続して使います（2026年12月7日より後の新規契約のBusinessは、下のFAQを参照）<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月29日時点。Geminiアプリ（チャット）やGmail・Docsなどで使えるGeminiは、Workspaceの契約（対象の版）に含まれ、含まれる機能は版で異なります<sup class="cite"><a href="#r49" title="出典一覧 [49] へ移動">[49]</a></sup><sup class="cite"><a href="#r51" title="出典一覧 [51] へ移動">[51]</a></sup>。Gemini Enterprise（Standard／Plus）は別製品で、Workspaceに接続して使います（Businessの team plan は、下のFAQを参照）<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
 
       <div class="cols2" style="margin-top:4px;">
         <div class="vcard">
@@ -1506,7 +1506,7 @@
       <div class="cols2" style="margin-top:6px;">
         <div class="box stamp" style="padding:10px 14px;">
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">お客様からよくある質問</h3>
-          <p style="font-size:12px; line-height:1.55; margin-top:2px;"><b>「Business Standardなら、Gemini Enterpriseも入っていますよね？」</b><br>Gemini Enterprise（Standard／Plus）は別製品です。12月7日より後の新規契約のBusinessには、「team plan」（追加サービス扱い。データリージョン対象外）が含まれる場合があります<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
+          <p style="font-size:12px; line-height:1.55; margin-top:2px;"><b>「Business Standardなら、Gemini Enterpriseも入っていますよね？」</b><br>Gemini Enterprise（Standard／Plus）は別製品です。対象のBusinessには、順次「team plan」（追加サービス扱い。データリージョン対象外）が含まれます<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。</p>
         </div>
         <div class="box accent" style="padding:10px 14px;">
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">この比較の位置づけ</h3>
@@ -1522,7 +1522,7 @@
     <div class="page-body">
       <div class="eyebrow">14　Google WorkspaceのGemini（版別の判定と条件）</div>
       <h2 class="h2">版によって保護が違います：使えるTierと、入力する前の確認項目</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">Geminiアプリについての整理です（2026年12月17日時点、本資料の推奨水準）。データの扱いを決めるのは<b>料金ではなく、アカウントと版の区分</b>です。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">Geminiアプリについての整理です（2026年12月29日時点、本資料の推奨水準）。データの扱いを決めるのは<b>料金ではなく、アカウントと版の区分</b>です。</p>
 
       <div class="tbl-wrap" style="margin:6px 0 4px;">
         <table style="font-size:10.5px;">
@@ -1568,7 +1568,7 @@
     <div class="page-body">
       <div class="eyebrow">15　Google Antigravity（かんたん対照表）</div>
       <h2 class="h2">「Workspaceのビジネスアカウントで使えば安全」とは言い切れません</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月17日時点。Antigravityは、個人（Google利用規約）と組織向け（Standard／Plusのシート、Cloudプロジェクト。Cloud規約。team planは別規約）で、データの扱いが分かれます<sup class="cite"><a href="#r53" title="出典一覧 [53] へ移動">[53]</a></sup><sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup>。Workspace契約に含まれず、従量課金かGemini Teamで有効にできます（日本に固定不可）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup>。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月29日時点。Antigravityは、個人（Google利用規約）と組織向け（Standard／Plusのシート、Cloudプロジェクト。Cloud規約。team plan等は別規約）で、データの扱いが分かれます<sup class="cite"><a href="#r53" title="出典一覧 [53] へ移動">[53]</a></sup><sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup>。Workspace契約に含まれず、従量課金かGemini Teamで有効にできます（日本に固定不可）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup>。</p>
 
       <div class="cols2" style="margin-top:4px;">
         <div class="vcard">
@@ -1587,9 +1587,9 @@
           <div style="font-size:12px; font-weight:700; margin-top:5px; color:#1B3E7C;">Bの条件</div>
           <ul class="ck" style="font-size:12px; margin-top:3px;">
             <li>契約（Cloud規約）とDPAの適用を確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></li>
-            <li>管理者が有効化と監査ログを設定。第三者モデルは有効にする前に外国の整理（次頁）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r54" title="出典一覧 [54] へ移動">[54]</a></sup></li>
+            <li>有効化と監査ログ（Admin Console管理はglobalのみ）。第三者モデルは有効にする前に外国の整理（次頁）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r54" title="出典一覧 [54] へ移動">[54]</a></sup></li>
           </ul>
-          <div class="vrow ng" style="margin-top:5px;"><span class="lab" style="width:8.4em;">つまずきやすい点</span><span>Gemini Enterpriseは別製品<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。team planは別規約（本判定外）<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></span></div>
+          <div class="vrow ng" style="margin-top:5px;"><span class="lab" style="width:8.4em;">つまずきやすい点</span><span>Gemini Enterpriseは別製品<sup class="cite"><a href="#r50" title="出典一覧 [50] へ移動">[50]</a></sup>。team plan等は別規約（本判定外）<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></span></div>
         </div>
       </div>
       <div class="vband" style="margin-top:6px; align-items:flex-start;"><span class="tag accent" style="flex:none;">別に整える項目</span><span style="font-size:12px;">①法が求める場面での本人同意（法28条など）。②〜④は推奨水準（法23・25条は別）　②DPA：契約書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>　③組織的措置　④ログ設計。加えて、Antigravityはファイル変更・コマンド実行・ブラウザ操作を自律的に行うため、入力の範囲がチャットより広くなります。承認設定を保つことを推奨します<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></span></div>
@@ -1610,16 +1610,16 @@
     <div class="page-body">
       <div class="eyebrow">15　Google Antigravity（版別の判定と条件）</div>
       <h2 class="h2">使えるTierと、入力する前の確認項目</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月17日時点、本資料の推奨水準。データの扱いを決めるのは<b>アカウントの区分と、選ぶモデル</b>です。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月29日時点、本資料の推奨水準。データの扱いを決めるのは<b>アカウントの区分と、選ぶモデル</b>です。</p>
 
       <div class="tbl-wrap" style="margin:6px 0 4px;">
         <table style="font-size:10.5px;">
           <thead><tr><th style="width:21%;">区分</th><th style="width:16%;">規約</th><th style="width:29%;">学習・人のレビュー</th><th style="width:20%;">保存・処理場所</th><th>使えるTier</th></tr></thead>
           <tbody>
             <tr><td><b>個人</b>（無料、Google AI Pro・Ultra）</td><td>Google利用規約から派生した規約<sup class="cite"><a href="#r53" title="出典一覧 [53] へ移動">[53]</a></sup></td><td>入力・操作の記録を製品改善に使う。Googleの従業員・委託先が閲覧しうる。削除は依頼制<sup class="cite"><a href="#r53" title="出典一覧 [53] へ移動">[53]</a></sup></td><td>記載なし</td><td><span class="tag good">A</span> のみ</td></tr>
-            <tr><td><b>組織向け</b>（Gemini Enterprise Standard／Plusのシート、Cloudプロジェクト）</td><td>Google Cloud規約<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td>公式docsに「学習に使わない」記載あり。契約上の保証かは未確認<sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup><sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></td><td>国内リージョンは非対応（保存・処理とも）。global・us・euのみ<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
-            <tr><td><b>第三者モデル</b>（Claude Opus 5.5／Sonnet 5.5、OpenAI GPT-6.2 Sol／GPT-6 Luna（allowlist）。管理者のオプトイン）</td><td>Cloud規約。Claudeは、Anthropicの利用ポリシー等への準拠が条件。OpenAIは未確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></td><td>Claude・OpenAIとも、提供元側の保持・学習の扱いは記載なし（未確認）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td>Claude：global・us・eu。OpenAI：globalのみ。国内は非対応<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td>有効にする場合は、外国の整理を追加で行うことを推奨</td></tr>
-            <tr><td><b>Workspace従量課金</b>（Business／EnterpriseのStarter〜Plus）、<b>Gemini Team</b></td><td>追加規約。globalのみ。地域の固定・VPC-SC等は非対応<sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup></td><td>—</td><td>—</td><td><span class="tag gray">Cは不可・Bは保留</span></td></tr>
+            <tr><td><b>組織向け</b>（Gemini Enterprise Standard／Plusのシート、Cloudプロジェクト）</td><td>Google Cloud規約<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td>公式docsに「学習に使わない」記載あり。契約上の保証かは未確認<sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup><sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></td><td>国内は非対応。global・us・eu（Admin Consoleはglobal）<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
+            <tr><td><b>第三者モデル</b>（Claude Opus 5.5／Sonnet 5.5、OpenAI GPT-6.2 Sol／GPT-6 Luna（allowlist）。管理者のオプトイン）</td><td>Cloud規約。各社の利用ポリシー等への準拠が条件<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></td><td>Claude・OpenAIとも、提供元側の保持・学習の扱いは記載なし（未確認）<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td>Claude：global・us・eu。OpenAI：globalのみ。国内は非対応<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup><sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></td><td>有効にする場合は、外国の整理を追加で行うことを推奨</td></tr>
+            <tr><td><b>Workspace従量課金</b>（Business／EnterpriseのStarter〜Plus）、<b>Gemini Team</b></td><td>追加規約。globalのみ。地域固定・VPC-SC等は非対応。team planはISO・SOC対象外<sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup></td><td>—</td><td>—</td><td><span class="tag gray">Cは不可・Bは保留</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1630,9 +1630,9 @@
           <h3 class="h3" style="font-size:14px; margin-bottom:2px;">Bで入力する前の確認項目</h3>
           <ul class="ck" style="font-size:12px; margin-top:3px;">
             <li>契約（Cloud規約）とDPAの適用、学習に使わない旨を書面で確認<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup></li>
-            <li>管理者が有効化と監査ログを設定。Team・Workspaceは、VPC-SC・自己管理の監査ログが非対応<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup></li>
+            <li>有効化と監査ログを設定。Team・Workspaceは、VPC-SC・自己管理の監査ログが非対応<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup><sup class="cite"><a href="#r68" title="出典一覧 [68] へ移動">[68]</a></sup></li>
             <li>第三者モデルを有効にするなら、global・us・euで処理される前提で法28条を整理<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></li>
-            <li>承認設定を保つ。自動承認（Turbo／Always proceed）は隔離環境だけ<sup class="cite"><a href="#r52" title="出典一覧 [52] へ移動">[52]</a></sup></li>
+            <li>承認設定を保つ。Turboは隔離環境だけ（推奨）</li>
             <li>個人アカウントでの入力禁止（内規。推奨）、組織的措置・ログ設計・外国の制度の把握（第10章）</li>
           </ul>
         </div>
@@ -1656,7 +1656,7 @@
     <div class="page-body">
       <div class="eyebrow">16　Claude（Anthropic直販）（かんたん対照表）</div>
       <h2 class="h2">個人プランと、Team・Enterprise・APIでは、学習の扱いが逆です</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月17日時点。対象はAnthropicの直販（Claudeアプリ、API、Claude Code）です。Bedrock・Vertex経由は第7章の範囲です。個人プランは学習に使うかを設定で選べる方式（既定値の画面表示は未確認）、商用（Team・Enterprise・API）は既定で学習に使いません<sup class="cite"><a href="#r55" title="出典一覧 [55] へ移動">[55]</a></sup><sup class="cite"><a href="#r56" title="出典一覧 [56] へ移動">[56]</a></sup><sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup>。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月29日時点。対象はAnthropicの直販（Claudeアプリ、API、Claude Code）です。Bedrock・Vertex経由は第7章の範囲です。個人プランは学習に使うかを設定で選べる方式（既定値の画面表示は未確認）、商用（Team・Enterprise・API）は既定で学習に使いません<sup class="cite"><a href="#r55" title="出典一覧 [55] へ移動">[55]</a></sup><sup class="cite"><a href="#r56" title="出典一覧 [56] へ移動">[56]</a></sup><sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup>。</p>
 
       <div class="cols2" style="margin-top:4px;">
         <div class="vcard">
@@ -1703,7 +1703,7 @@
     <div class="page-body">
       <div class="eyebrow">16　Claude（Anthropic直販）（版別の判定と条件）</div>
       <h2 class="h2">直販では、保存・処理を日本に固定できません</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">Anthropicの直販についての整理です（2026年12月17日時点、本資料の推奨水準）。データの扱いを決めるのは<b>契約の区分（個人か、商用か）</b>です。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">Anthropicの直販についての整理です（2026年12月29日時点、本資料の推奨水準）。データの扱いを決めるのは<b>契約の区分（個人か、商用か）</b>です。</p>
 
       <div class="tbl-wrap" style="margin:6px 0 4px;">
         <table style="font-size:10.5px;">
@@ -1711,8 +1711,8 @@
           <tbody>
             <tr><td><b>個人</b>（Free／Pro／Max。Ultraのアプリは未確認）、Claude Codeの個人アカウント（Ultra含む）</td><td>消費者規約、プライバシーポリシー<sup class="cite"><a href="#r56" title="出典一覧 [56] へ移動">[56]</a></sup></td><td>設定で許可すると学習に使い、最長5年保持。許可しなくても、安全審査の対象とフィードバックは使う。削除後30日<sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup><sup class="cite"><a href="#r58" title="出典一覧 [58] へ移動">[58]</a></sup></td><td>米国ほかで処理・保存されうる<sup class="cite"><a href="#r56" title="出典一覧 [56] へ移動">[56]</a></sup></td><td><span class="tag good">A</span> のみ</td></tr>
             <tr><td><b>Team／Enterprise</b>（Claudeアプリ）</td><td>商用規約、DPA組込み<sup class="cite"><a href="#r55" title="出典一覧 [55] へ移動">[55]</a></sup></td><td>既定で学習に使わない。削除後30日。アプリのチャットは、ゼロデータ保持の対象製品に挙がっていない<sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup></td><td>日本の指定は確認できない（アプリの地域選択は未確認）<sup class="cite"><a href="#r59" title="出典一覧 [59] へ移動">[59]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
-            <tr><td><b>API</b>（Claude Platform）、Claude Code（商用）</td><td>商用規約、DPA組込み<sup class="cite"><a href="#r55" title="出典一覧 [55] へ移動">[55]</a></sup></td><td>既定で学習に使わない。入出力は30日以内に削除。ゼロデータ保持は、一部のAPIとClaude Code for Enterpriseで個別審査。Fable・Mythos級は、従来型のゼロデータ保持でも30日保持（EFS〔公開ベータ〕は別方式）<sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup><sup class="cite"><a href="#r58" title="出典一覧 [58] へ移動">[58]</a></sup></td><td>推論はglobalかusのみ。保存はusのみ<sup class="cite"><a href="#r59" title="出典一覧 [59] へ移動">[59]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
-            <tr><td><b>Bedrock・Vertex・Foundry経由</b></td><td>各クラウドの契約</td><td>各クラウドの扱い</td><td>日本を含む地域指定がBedrock・Vertexで案内されている（FoundryのAsia-Pacificは「対象外」の表示）。Fable・Mythos級は30日保持<sup class="cite"><a href="#r59" title="出典一覧 [59] へ移動">[59]</a></sup><sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup></td><td><span class="tag gray">第7章で整理</span></td></tr>
+            <tr><td><b>API</b>（Claude Platform）、Claude Code（商用）</td><td>商用規約、DPA組込み<sup class="cite"><a href="#r55" title="出典一覧 [55] へ移動">[55]</a></sup></td><td>既定で学習に使わない。入出力は30日以内に削除。ゼロデータ保持は個別審査。Fable・Mythos級、Opus 5.6は原則30日保持（例外あり）<sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup><sup class="cite"><a href="#r58" title="出典一覧 [58] へ移動">[58]</a></sup></td><td>推論はglobalかusのみ。保存はusのみ<sup class="cite"><a href="#r59" title="出典一覧 [59] へ移動">[59]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
+            <tr><td><b>Bedrock・Vertex・Foundry経由</b></td><td>各クラウドの契約</td><td>各クラウドの扱い（Fable等の30日保持は上と同じ）</td><td>Bedrock・Vertexは日本を含む指定の案内あり（FoundryはAsia-Pacific対象外）。Claude Platform on AWS等のAnthropic運営型は日本不可<sup class="cite"><a href="#r59" title="出典一覧 [59] へ移動">[59]</a></sup><sup class="cite"><a href="#r57" title="出典一覧 [57] へ移動">[57]</a></sup></td><td><span class="tag gray">第7章で整理</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1749,7 +1749,7 @@
     <div class="page-body">
       <div class="eyebrow">17　ChatGPT（OpenAI直販）（かんたん対照表）</div>
       <h2 class="h2">保存先を日本にできても、ChatGPTの推論は固定できません</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月17日時点。対象はOpenAIの直販（ChatGPT、API）です。個人（Free／Plus／Pro）は内容を学習に使うことがあり、Business・Enterprise・Edu・APIは既定で学習に使いません<sup class="cite"><a href="#r61" title="出典一覧 [61] へ移動">[61]</a></sup><sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup>。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月29日時点。対象はOpenAIの直販（ChatGPT、API）です。個人（Free／Plus／Pro）は内容を学習に使うことがあり、Business・Enterprise・Edu・APIは既定で学習に使いません<sup class="cite"><a href="#r61" title="出典一覧 [61] へ移動">[61]</a></sup><sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup>。</p>
 
       <div class="cols2" style="margin-top:4px;">
         <div class="vcard">
@@ -1770,7 +1770,7 @@
           <div style="font-size:12px; font-weight:700; margin-top:5px; color:#1B3E7C;">日本の保存と処理</div>
           <ul class="ck" style="font-size:12px; margin-top:3px;">
             <li>保存：Enterprise／Eduは新規ワークスペースで、APIはプロジェクトで日本を選べる<sup class="cite"><a href="#r63" title="出典一覧 [63] へ移動">[63]</a></sup><sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></li>
-            <li>処理：ChatGPTの推論を域内に固定できるのは欧州・米国・UAEのみ。APIの日本はgpt-6-lunaのみ（ゼロデータ保持の要否は未確認）<sup class="cite"><a href="#r63" title="出典一覧 [63] へ移動">[63]</a></sup><sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></li>
+            <li>処理：ChatGPTの推論を域内に固定できるのは欧州・米国・UAEのみ。APIの日本はgpt-6-lunaのみ（資格の確認が必要）<sup class="cite"><a href="#r63" title="出典一覧 [63] へ移動">[63]</a></sup><sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></li>
           </ul>
         </div>
       </div>
@@ -1795,7 +1795,7 @@
     <div class="page-body">
       <div class="eyebrow">17　ChatGPT（OpenAI直販）（版別の判定と条件）</div>
       <h2 class="h2">保存は日本にできても、ChatGPTの処理は国外になります</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月17日時点、本資料の推奨水準。決め手は<b>契約の区分</b>と、<b>保存と処理を分けて見ること</b>です。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">2026年12月29日時点、本資料の推奨水準。決め手は<b>契約の区分</b>と、<b>保存と処理を分けて見ること</b>です。</p>
 
       <div class="tbl-wrap" style="margin:6px 0 4px;">
         <table style="font-size:10.5px;">
@@ -1804,7 +1804,7 @@
             <tr><td><b>個人</b>（Free／Plus／Pro）</td><td>個人向けの規約<sup class="cite"><a href="#r61" title="出典一覧 [61] へ移動">[61]</a></sup></td><td>学習に使うことがある（設定でオフ）。フィードバックは例外<sup class="cite"><a href="#r61" title="出典一覧 [61] へ移動">[61]</a></sup></td><td>記載なし</td><td><span class="tag good">A</span> のみ</td></tr>
             <tr><td><b>Business</b></td><td>サービス契約。DPA可<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup></td><td>既定で学習に使わない。保持期間の設定は、OpenAIの記載が食い違う（未確認）<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup></td><td>地域選択は段階的に提供中。保存のみ。安全・不正検知のログのコピーは米国<sup class="cite"><a href="#r63" title="出典一覧 [63] へ移動">[63]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
             <tr><td><b>Enterprise／Edu</b></td><td>サービス契約。DPA可（Eduは学生データプライバシー契約）<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup></td><td>既定で学習に使わない。削除後30日以内に消去<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup></td><td>保存：日本を選べる（新規ワークスペース）。推論：日本に固定できない（域内固定は欧州・米国・UAEのみ）<sup class="cite"><a href="#r63" title="出典一覧 [63] へ移動">[63]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
-            <tr><td><b>API</b></td><td>サービス契約、DPA可<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup></td><td>既定で基盤モデルの学習に使わない（一部顧客は安全分類器の学習に使用）。不正監視ログは既定で最長30日。機能が保存するデータは別（エンドポイントごと）。ゼロデータ保持は承認制<sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></td><td>日本：保存あり。地域内処理は gpt-6-lunaの標準従量課金のみ。ゼロデータ保持や承認の要否は未確認<sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
+            <tr><td><b>API</b></td><td>サービス契約、DPA可<sup class="cite"><a href="#r62" title="出典一覧 [62] へ移動">[62]</a></sup></td><td>既定で基盤モデルの学習に使わない（一部顧客は安全分類器の学習に使用）。不正監視ログは既定で最長30日。機能が保存するデータは別（エンドポイントごと）。ゼロデータ保持は承認制<sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></td><td>日本：保存あり。地域内処理は gpt-6-lunaの標準従量課金のみ。営業窓口で資格の確認が必要（セルフ設定は保留の告知）<sup class="cite"><a href="#r64" title="出典一覧 [64] へ移動">[64]</a></sup></td><td><span class="tag good">A</span> <span class="tag warn">B 条件つき</span> <span class="tag stamp">C 不可</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1861,8 +1861,8 @@
     <div class="page-body">
       <div class="eyebrow">付録C-1　サービス別早見表（Google）</div>
       <h2 class="h2" style="font-size:22px;">製品・版ごとの、保存・処理、学習・人のレビュー、ISMAP、Tier を横に並べて比較する（Google）</h2>
-      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第12〜15章の判定の転記です（2026年12月17日時点。本資料の推奨水準）。Tierは、本文<span data-toc-target="checklist"></span>のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。「判定なし」は、一次情報が足りずTierを示していないことです。</p>
-      <div class="tbl-wrap" style="margin:3px 0 1px;"><table class="tbl-dense" style="font-size:8.9px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C1</td><td><b>Gemini Enterprise 従来版（Standard／Plus）</b></td><td>日本（asia-northeast1）を指定すると、基本機能で保存・AI処理が日本の範囲。「GA with allowlist」（窓口へ問い合わせ）。日本非対応のモデル・機能は、管理者の設定でグローバル送信</td><td>DPA：契約書面で確認（Business版は別規約）</td><td>あり（C26-0114-2。従来版）</td><td>A・B・C条件つき（基本機能に限る。他は機能ごとに確認）</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C2</td><td><b>Gemini for business 新版（Enterprise／Enterprise Plus／PAYG。2026年12月9日 GA）</b></td><td>現時点でglobalのみ（地域別の保存・ML処理の約束は未対応）。Teamもglobalのみ<sup class="cite"><a href="#r67" title="出典一覧 [67] へ移動">[67]</a></sup></td><td>—</td><td>新版の範囲は未確認</td><td>C不可（Tier Cの要件「日本で完結」を満たさない）。A・Bは判定なし</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C3</td><td><b>Agent Platform（旧Vertex AI）API</b></td><td>日本のエンドポイントを指定。globalは保証なし。データを預かる各サービス（自社のDB等）の保存先も日本に指定（Tier Cの条件）。3.5 Flashは日本では単一ゾーンのProvisioned Throughputのみ</td><td>Cloud DPA</td><td>あり（Vertex AI Platform、C21-0004-2。改称後の範囲は未確認）</td><td>A・B・C条件つき（自社で作り込む場合）</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C4</td><td><b>Workspace の Geminiアプリ</b></td><td>コアサービスの版でも、日本に固定できない</td><td>コアサービスの版：人のレビューなし。ドメイン外の生成AIの学習に許可なく使わない。追加サービス扱い・個人：人のレビューや製品改善に使うことがある。契約（Workspace規約かCloud規約）とDPAを確認</td><td>あり（Workspace、C21-0005-2）</td><td>コアサービスの版：A・B条件つき・C不可。Education・Nonprofits：Aのみ、B・Cは判定なし。追加サービス・個人：Aのみ</td><td class="mono"><span data-toc-target="workspacecmp"></span>・<span data-toc-num="workspacedetail"></span></td></tr><tr><td class="mono">付C5</td><td><b>Workspace Business の team plan（2026年12月7日より後の新規契約で含まれる場合）</b></td><td>データリージョンの対象外</td><td>追加サービス扱い（Google利用規約）</td><td>未確認</td><td>判定なし</td><td class="mono"><span data-toc-target="workspacecmp"></span></td></tr><tr><td class="mono">付C6</td><td><b>Gemini Notebook 個人／Workspace版</b></td><td>個人：選べない。Workspace版：データリージョンの対象外で、日本に固定できない</td><td>個人：フィードバック時は人が見うる。Workspace版：人のレビューなし・学習に使わない（Business Base等は対象外）</td><td>個人：確認できず。Workspace：C21-0005-2の開示書に記載があるが、基盤のVertex AI PlatformはWorkspace言明の対象外と併記</td><td>個人：Aのみ。Workspace版（コアサービスの版）：A・B条件つき・C不可。追加サービス扱い（Business Base等）：Aのみ</td><td class="mono"><span data-toc-target="notebookcmp"></span>・<span data-toc-num="notebookplans"></span></td></tr><tr><td class="mono">付C7</td><td><b>Gemini Notebook Enterprise版</b></td><td>日本を指定可（allowlist、基本機能のみ）。日本で確認できているのはStandard／Plus（Frontline・従量課金は未確認）。ただし、AI処理（MLP）の注記と表、概要ページの「米国・EUのマルチリージョンに保存」の、Google文書内の食い違いが2件ある（未確認）</td><td>Cloud規約</td><td>あり（C26-0114-2）</td><td>A・B・C条件つき（Tier Cは、食い違い2件の両方を、契約する版について書面で確認した後）</td><td class="mono"><span data-toc-target="notebookdetail"></span>・<span data-toc-num="notebookplans"></span></td></tr><tr><td class="mono">付C8</td><td><b>Antigravity 個人／組織向け</b></td><td>個人：記載なし。組織向け：国内非対応（global・us・eu。team plan・Workspace従量課金はglobalのみ）。Claudeもglobal・us・eu、OpenAIはglobalのみ</td><td>個人：入力・操作の記録を製品改善に使い、従業員・委託先が閲覧しうる。組織向け：公式docsに「学習に使わない」記載あり（保証かは未確認）。team plan・Workspaceは別規約</td><td>組織向け：C26-0114-2の登録あり。言明対象範囲にAntigravityの記載なし</td><td>個人：Aのみ。組織向け（シート、Cloudプロジェクト）：A・B条件つき・C不可。team plan・Workspace従量課金：C不可・Bは保留</td><td class="mono"><span data-toc-target="antigravitycmp"></span>・<span data-toc-num="antigravitydetail"></span></td></tr></tbody></table></div>
+      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第12〜15章の判定の転記です（2026年12月29日時点。本資料の推奨水準）。Tierは、本文<span data-toc-target="checklist"></span>のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。「判定なし」は、一次情報が足りずTierを示していないことです。</p>
+      <div class="tbl-wrap" style="margin:3px 0 1px;"><table class="tbl-dense" style="font-size:8.9px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C1</td><td><b>Gemini Enterprise 従来版（Standard／Plus）</b></td><td>日本（asia-northeast1）を指定すると、基本機能で保存・AI処理が日本の範囲。「GA with allowlist」（窓口へ問い合わせ）。日本非対応のモデル・機能は、管理者の設定でグローバル送信</td><td>DPA：契約書面で確認（Business版は別規約）</td><td>あり（C26-0114-2。従来版）</td><td>A・B・C条件つき（基本機能に限る。他は機能ごとに確認）</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C2</td><td><b>Gemini for business 新版（Enterprise／Enterprise Plus／PAYG。2026年12月9日 GA）</b></td><td>現時点でglobalのみ（地域別の保存・ML処理の約束は未対応）。Teamもglobalのみ<sup class="cite"><a href="#r67" title="出典一覧 [67] へ移動">[67]</a></sup></td><td>—</td><td>新版の範囲は未確認</td><td>C不可（Tier Cの要件「日本で完結」を満たさない）。A・Bは判定なし</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C3</td><td><b>Agent Platform（旧Vertex AI）API</b></td><td>日本のエンドポイントを指定。globalは保証なし。データを預かる各サービス（自社のDB等）の保存先も日本に指定（Tier Cの条件）。3.5 Flashは日本では単一ゾーンのProvisioned Throughputのみ</td><td>Cloud DPA</td><td>あり（Vertex AI Platform、C21-0004-2。改称後の範囲は未確認）</td><td>A・B・C条件つき（自社で作り込む場合）</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr><tr><td class="mono">付C4</td><td><b>Workspace の Geminiアプリ</b></td><td>コアサービスの版でも、日本に固定できない</td><td>コアサービスの版：人のレビューなし。ドメイン外の生成AIの学習に許可なく使わない。追加サービス扱い・個人：人のレビューや製品改善に使うことがある。契約（Workspace規約かCloud規約）とDPAを確認</td><td>あり（Workspace、C21-0005-2）</td><td>コアサービスの版：A・B条件つき・C不可。Education・Nonprofits：Aのみ、B・Cは判定なし。追加サービス・個人：Aのみ</td><td class="mono"><span data-toc-target="workspacecmp"></span>・<span data-toc-num="workspacedetail"></span></td></tr><tr><td class="mono">付C5</td><td><b>Workspace Business の team plan（対象の版。順次展開）</b></td><td>データリージョンの対象外</td><td>追加サービス扱い（Google利用規約）</td><td>許可なく学習に使わない。ISO・SOC認証の対象外</td><td>判定なし</td><td class="mono"><span data-toc-target="workspacecmp"></span></td></tr><tr><td class="mono">付C6</td><td><b>Gemini Notebook 個人／Workspace版</b></td><td>個人：選べない。Workspace版：データリージョンの対象外で、日本に固定できない</td><td>個人：フィードバック時は人が見うる。Workspace版：人のレビューなし・学習に使わない（Business Base等は対象外）</td><td>個人：確認できず。Workspace：C21-0005-2の開示書に記載があるが、基盤のVertex AI PlatformはWorkspace言明の対象外と併記</td><td>個人：Aのみ。Workspace版（コアサービスの版）：A・B条件つき・C不可。追加サービス扱い（Business Base等）：Aのみ</td><td class="mono"><span data-toc-target="notebookcmp"></span>・<span data-toc-num="notebookplans"></span></td></tr><tr><td class="mono">付C7</td><td><b>Gemini Notebook Enterprise版</b></td><td>日本を指定可（allowlist、基本機能のみ）。日本で確認できているのはStandard／Plus（Frontline・従量課金は未確認）。ただし、AI処理（MLP）の注記と表、概要ページの「米国・EUのマルチリージョンに保存」の、Google文書内の食い違いが2件ある（未確認）</td><td>Cloud規約</td><td>あり（C26-0114-2）</td><td>A・B・C条件つき（Tier Cは、食い違い2件の両方を、契約する版について書面で確認した後）</td><td class="mono"><span data-toc-target="notebookdetail"></span>・<span data-toc-num="notebookplans"></span></td></tr><tr><td class="mono">付C8</td><td><b>Antigravity 個人／組織向け</b></td><td>個人：記載なし。組織向け：国内非対応（global・us・eu。Admin Console管理・team plan・従量課金はglobalのみ）。Claudeもglobal・us・eu、OpenAIはglobalのみ</td><td>個人：入力・操作の記録を製品改善に使い、従業員・委託先が閲覧しうる。組織向け：公式docsに「学習に使わない」記載あり（保証かは未確認）。team plan・Workspaceは別規約</td><td>組織向け：C26-0114-2の登録あり。言明対象範囲にAntigravityの記載なし</td><td>個人：Aのみ。組織向け（シート、Cloudプロジェクト）：A・B条件つき・C不可。team plan・Workspace従量課金：C不可・Bは保留</td><td class="mono"><span data-toc-target="antigravitycmp"></span>・<span data-toc-num="antigravitydetail"></span></td></tr></tbody></table></div>
     </div>
     <div class="page-footer"><span>付録C-1　サービス別早見表（Google）</span><span class="pn"></span></div>
   </section>
@@ -1871,8 +1871,8 @@
     <div class="page-body">
       <div class="eyebrow">付録C-2　サービス別早見表（Anthropic・OpenAI・AWS）</div>
       <h2 class="h2" style="font-size:22px;">製品・版ごとの、保存・処理、学習・人のレビュー、ISMAP、Tier を横に並べて比較する（Anthropic・OpenAI・AWS）</h2>
-      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第7章・第16〜17章の判定の転記です（2026年12月17日時点。本資料の推奨水準）。Tierは、本文<span data-toc-target="checklist"></span>のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。</p>
-      <div class="tbl-wrap" style="margin:4px 0 2px;"><table class="tbl-dense" style="font-size:9.8px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C9</td><td><b>Claude 個人（Free／Pro／Max、Claude Codeの個人アカウント）</b></td><td>米国ほかで処理・保存されうる</td><td>許可すると学習に使い最長5年保持。安全審査の対象とフィードバックは、許可しなくても学習に使う</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C10</td><td><b>Claude Team／Enterprise（Claudeアプリ）</b></td><td>日本の指定は確認できない（アプリの地域選択は未確認）</td><td>既定で学習に使わない。削除後30日。商用規約、DPA組込み。契約主体 Anthropic, PBC</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C11</td><td><b>Claude API（Claude Platform）、Claude Code（商用）</b></td><td>推論はglobalかusのみ、保存はusのみ（日本の指定は直販で不可。日本等の地域指定はBedrock・Vertex経由として案内）</td><td>既定で学習に使わない。入出力は30日以内に削除。Fable・Mythos級は、従来型のゼロデータ保持でも30日保持（Enterprise Frontier Safeguardsは公開ベータで別方式）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C12</td><td><b>ChatGPT 個人（Free／Plus／Pro）</b></td><td>記載なし</td><td>学習に使うことがある（設定でオフにできる。フィードバックは例外）。一時チャットは安全のため最長30日コピーを保持しうる</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C13</td><td><b>ChatGPT Business</b></td><td>保存：地域選択式で、日本の可否は未確認（既存のワークスペースでは有効化・変更できない）。選んだ地域は主たるコンテンツの保存のみで、安全・不正検知のログのコピーは米国に残る。処理：ChatGPTの推論は日本に固定できない</td><td>既定で学習に使わない。DPAは締結可。保持期間の設定は、公式の記載が食い違う（未確認）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C14</td><td><b>ChatGPT Enterprise／Edu</b></td><td>保存：新規ワークスペースで日本を選べる。処理：ChatGPTの推論を固定できるのは欧州・米国・UAEのみで、日本は不可</td><td>既定で学習に使わない。DPAはEnterpriseで締結可（Eduは学生データプライバシー契約）。契約主体 OpenAI OpCo, LLC（米国。注文書で別指定がある場合を除く）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C15</td><td><b>OpenAI API</b></td><td>保存：プロジェクトで日本を選べる。処理：日本はgpt-6-lunaの標準従量課金のみ（ホステッドツール不可。ゼロデータ保持の要否は未確認）</td><td>基盤モデルの学習に既定で使わない（一部の顧客〔Modified Retention未有効で営業管理外〕では、安全分類器の学習・安全評価に使うことがある）。DPAは締結可</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C16</td><td><b>Amazon Bedrock（日本国内クロスリージョン推論 jp.）</b></td><td>宛先は東京・大阪のみ。モデルごとに日本プロファイルを確認（Sonnet 4.5〔2027年4月8日に提供終了予定〕・Haiku 4.5・Haiku 5.5・Sonnet 5.5・Opus 5.5・Nova 2 Liteなど）。APACやグローバルのプロファイルは国外を経由しうる</td><td>DPA：未確認</td><td>あり（Amazon Bedrockを含む。Marketplaceを除く）</td><td><span data-toc-target="tierc"></span>の構成の一部。国内推論だけでTier Cとは読まない</td><td class="mono"><span data-toc-target="tierc"></span>・<span data-toc-num="cost"></span></td></tr></tbody></table></div>
+      <p style="margin-top:4px; font-size:11px; line-height:1.5;">第7章・第16〜17章の判定の転記です（2026年12月29日時点。本資料の推奨水準）。Tierは、本文<span data-toc-target="checklist"></span>のチェックリストと、製品ごとの確認（本文の各詳細ページ）に代わるものではありません。出典は右端の本文ページへ。</p>
+      <div class="tbl-wrap" style="margin:4px 0 2px;"><table class="tbl-dense" style="font-size:9.8px;"><thead><tr><th style="width:6%;">#</th><th style="width:14%;">製品・版</th><th style="width:25%;">保存・処理（日本）</th><th style="width:25%;">学習・人のレビュー・DPA</th><th style="width:11%;">ISMAP</th><th style="width:14%;">本資料のTier</th><th>本文</th></tr></thead><tbody><tr><td class="mono">付C9</td><td><b>Claude 個人（Free／Pro／Max、Claude Codeの個人アカウント）</b></td><td>米国ほかで処理・保存されうる</td><td>許可すると学習に使い最長5年保持。安全審査の対象とフィードバックは、許可しなくても学習に使う</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C10</td><td><b>Claude Team／Enterprise（Claudeアプリ）</b></td><td>日本の指定は確認できない（アプリの地域選択は未確認）</td><td>既定で学習に使わない。削除後30日。商用規約、DPA組込み。契約主体 Anthropic, PBC</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C11</td><td><b>Claude API（Claude Platform）、Claude Code（商用）</b></td><td>推論はglobalかusのみ、保存はusのみ（日本の指定は直販で不可。日本等の地域指定はBedrock・Vertex経由として案内）</td><td>既定で学習に使わない。入出力は30日以内に削除。Fable・Mythos級とOpus 5.6は原則30日保持（適格な組織には例外あり）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="claudecmp"></span>・<span data-toc-num="claudedetail"></span></td></tr><tr><td class="mono">付C12</td><td><b>ChatGPT 個人（Free／Plus／Pro）</b></td><td>記載なし</td><td>学習に使うことがある（設定でオフにできる。フィードバックは例外）。一時チャットは安全のため最長30日コピーを保持しうる</td><td>リストに掲載なし</td><td>Aのみ</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C13</td><td><b>ChatGPT Business</b></td><td>保存：地域選択式で、日本の可否は未確認（既存のワークスペースでは有効化・変更できない）。選んだ地域は主たるコンテンツの保存のみで、安全・不正検知のログのコピーは米国に残る。処理：ChatGPTの推論は日本に固定できない</td><td>既定で学習に使わない。DPAは締結可。保持期間の設定は、公式の記載が食い違う（未確認）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C14</td><td><b>ChatGPT Enterprise／Edu</b></td><td>保存：新規ワークスペースで日本を選べる。処理：ChatGPTの推論を固定できるのは欧州・米国・UAEのみで、日本は不可</td><td>既定で学習に使わない。DPAはEnterpriseで締結可（Eduは学生データプライバシー契約）。契約主体 OpenAI OpCo, LLC（米国。注文書で別指定がある場合を除く）</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C15</td><td><b>OpenAI API</b></td><td>保存：プロジェクトで日本を選べる。処理：日本はgpt-6-lunaの標準従量課金のみ（ホステッドツール不可。資格の確認が必要）</td><td>基盤モデルの学習に既定で使わない（一部の顧客〔Modified Retention未有効で営業管理外〕では、安全分類器の学習・安全評価に使うことがある）。DPAは締結可</td><td>リストに掲載なし</td><td>A・B条件つき・C不可</td><td class="mono"><span data-toc-target="chatgptcmp"></span>・<span data-toc-num="chatgptdetail"></span></td></tr><tr><td class="mono">付C16</td><td><b>Amazon Bedrock（日本国内クロスリージョン推論 jp.）</b></td><td>宛先は東京・大阪のみ。モデルごとに日本プロファイルを確認（Sonnet 4.5〔2027年4月8日に提供終了予定〕・Haiku 4.5・Haiku 5.5・Sonnet 5.5・Opus 5.5・Nova 2 Liteなど）。APACやグローバルのプロファイルは国外を経由しうる</td><td>DPA：未確認</td><td>あり（Amazon Bedrockを含む。Marketplaceを除く）</td><td><span data-toc-target="tierc"></span>の構成の一部。国内推論だけでTier Cとは読まない</td><td class="mono"><span data-toc-target="tierc"></span>・<span data-toc-num="cost"></span></td></tr></tbody></table></div>
     </div>
     <div class="page-footer"><span>付録C-2　サービス別早見表（Anthropic・OpenAI・AWS）</span><span class="pn"></span></div>
   </section>
@@ -1882,7 +1882,7 @@
     <div class="page-body">
       <div class="eyebrow">付録D　名称の対照表</div>
       <h2 class="h2" style="font-size:22px;">同じ製品に複数の名前があります：本資料の表記と、公式の現在の名称</h2>
-      <p style="margin-top:6px; font-size:12.5px; line-height:1.7;">Googleは2026年に、製品名と版の名称を何度か変えています（2026年12月17日時点）。本資料は、ISMAPの登録名や、読み手が使う画面・契約と照合しやすいよう、旧称で書いています。次の表で、本資料の表記と、公式の現在の名称を対応させます。</p>
+      <p style="margin-top:6px; font-size:12.5px; line-height:1.7;">Googleは2026年に、製品名と版の名称を何度か変えています（2026年12月29日時点）。本資料は、ISMAPの登録名や、読み手が使う画面・契約と照合しやすいよう、旧称で書いています。次の表で、本資料の表記と、公式の現在の名称を対応させます。</p>
       <div class="tbl-wrap" style="margin:6px 0 2px;"><table class="tbl-dense" style="font-size:12.2px;"><thead><tr><th style="width:17%;">本資料の表記</th><th style="width:40%;">公式の現在の名称と、出来事</th><th style="width:30%;">旧称・ISMAPの登録名</th><th style="width:13%;">本文</th></tr></thead><tbody>
         <tr><td><b>Gemini Enterprise</b>（アプリ。従来版のStandard／Plus）</td><td>Google Cloudの規約は、製品名を「Gemini for business（formerly Gemini Enterprise）」と表記しています<sup class="cite"><a href="#r34" title="出典一覧 [34] へ移動">[34]</a></sup>。公式リリースノートの題名は「Gemini Enterprise (Classic)」です<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。</td><td>ISMAPの登録名は「Gemini Enterprise (including Agentspace) and Gemini Notebook Enterprise」（C26-0114-2）です。改称後の範囲は未確認です<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup>。</td><td class="mono"><span data-toc-target="geminicmp"></span>・<span data-toc-num="geminidetail"></span></td></tr>
         <tr><td><b>新版「Gemini for business」</b>の版（Team／Enterprise／Enterprise Plus／従量課金）</td><td>2026年12月9日に、Enterprise／Enterprise Plus／従量課金の提供が始まりました（GA）。この3つの保存・ML処理は、現時点でglobalのみで、日本に固定できません<sup class="cite"><a href="#r17" title="出典一覧 [17] へ移動">[17]</a></sup>。Team（Team Standard／Team Premium）も、公式のTeam文書はglobalのみ（地域指定の制御なし）としています<sup class="cite"><a href="#r67" title="出典一覧 [67] へ移動">[67]</a></sup>。同文書は地域の固定にEnterpriseを案内しますが、新版Enterpriseはglobalのみで、食い違いがあります（未確認）。従来版（Standard／Plus）とは、版が別です。</td><td>新版がISMAPの範囲に入るかは未確認です<sup class="cite"><a href="#r5" title="出典一覧 [5] へ移動">[5]</a></sup>。</td><td class="mono"><span data-toc-target="tiers"></span>・<span data-toc-num="geminicmp"></span></td></tr>
@@ -1924,7 +1924,7 @@
     <div class="page-body">
       <div class="eyebrow">出典一覧</div>
       <h2 class="h2" style="font-size:24px;">公式ドキュメント・公式ポータル</h2>
-      <p style="margin-top:3px; font-size:var(--fs-small); line-height:1.7;">本文中の番号 [n] に対応します。2026年12月17日に変更の有無を再確認しました（取得できた文書は全て再取得。JS描画などで取得できなかったISMAP解説（KB）の本文などは12月12日の確認のまま）。初回は2026年10月12日。<span class="mono">[†]</span>は筆者の検証（公開リンクなし）。</p>
+      <p style="margin-top:3px; font-size:var(--fs-small); line-height:1.7;">本文中の番号 [n] に対応します。2026年12月29日に再確認しました（ISMAPは停止中で取得できず、12月12日・17日の確認のまま）。初回は2026年10月12日。<span class="mono">[†]</span>は筆者の検証（公開リンクなし）。</p>
 
       <div class="refs-grid" style="margin-top:10px;">
         <div>
@@ -1957,7 +1957,7 @@
             <li id="r11"><span class="refnum">11.</span> Agent Platform の料金｜Google Cloud公式 — <a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing" target="_blank" rel="noopener noreferrer">cloud.google.com/.../generative-ai/pricing</a></li>
             <li id="r33"><span class="refnum">33.</span> Data residency（Agent Platform）｜Google Cloud公式 — <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency" target="_blank" rel="noopener noreferrer">…/resources/data-residency</a></li>
             <li id="r34"><span class="refnum">34.</span> Service Specific Terms／Cloud Data Processing Addendum｜Google Cloud — <a href="https://cloud.google.com/terms/service-terms" target="_blank" rel="noopener noreferrer">…/terms/service-terms</a>、<a href="https://cloud.google.com/terms/data-processing-addendum" target="_blank" rel="noopener noreferrer">…/data-processing-addendum</a></li>
-            <li id="r12"><span class="refnum">12.</span> Gemini Enterprise app FAQ（30日間無料トライアル）｜Google Cloud公式 — <a href="https://cloud.google.com/gemini-enterprise/faq" target="_blank" rel="noopener noreferrer">cloud.google.com/gemini-enterprise/faq</a></li>
+            <li id="r12"><span class="refnum">12.</span> Business版のトライアルと版｜Googleヘルプ — <a href="https://support.google.com/g/answer/16547933" target="_blank" rel="noopener noreferrer">…/16547933</a> ／ <a href="https://support.google.com/g/answer/16547364" target="_blank" rel="noopener noreferrer">…/16547364</a></li>
             <li id="r13"><span class="refnum">13.</span> Gemini API 利用規約｜Google AI for Developers公式 — <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">ai.google.dev/gemini-api/terms</a></li>
             <li id="r14"><span class="refnum">14.</span> Google Workspace「生成AIに関する情報」開示書（ISMAPポータル）／プライバシー説明 — <a href="https://www.ismap.go.jp/sys_attachment.do?sys_id=4fe2e2e52b2107d0f0bbfd69fe91bf04" target="_blank" rel="noopener noreferrer">ismap.go.jp（PDF）</a> ／ <a href="https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" target="_blank" rel="noopener noreferrer">Privacy Hub</a></li>
             <li id="r32"><span class="refnum">32.</span> sarashina2.2-3b-instruct-v0.1（モデルカード・MITライセンス）｜SB Intuitions（Hugging Face） — <a href="https://huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1" target="_blank" rel="noopener noreferrer">huggingface.co/sbintuitions/sarashina2.2-3b-instruct-v0.1</a></li>
@@ -1975,7 +1975,7 @@
     <div class="page-body">
       <div class="eyebrow">出典一覧（続き）</div>
       <h2 class="h2" style="font-size:24px;">追補：法令・ガイドライン／日本ロケーション・医療情報</h2>
-      <p style="margin-top:8px; font-size:var(--fs-small);">前頁からの続きです。番号は前頁と通しです。2026年10月12日に追加し、2026年12月17日に変更の有無を再確認した公式情報を収めています（再取得の範囲は前頁のとおりです）。</p>
+      <p style="margin-top:8px; font-size:var(--fs-small);">前頁からの続きです。番号は前頁と通しです。2026年10月12日に追加し、2026年12月29日に変更の有無を再確認した公式情報を収めています（再取得の範囲は前頁のとおりです）。</p>
 
       <div class="refs-grid" style="margin-top:10px;">
         <div>
@@ -2029,9 +2029,9 @@
     <div class="page-body">
       <div class="eyebrow">出典一覧（続き2）</div>
       <h2 class="h2" style="font-size:24px;">追補：Gemini Notebook（第13章）・Google Workspace（第14章）</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">第13章・第14章は2026年12月17日に確認した公式情報です（番号は前頁と通し）。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">第13章・第14章は2026年12月29日に確認した公式情報です（番号は前頁と通し）。</p>
       <div style="margin-top:10px;">
-          <div class="refs-cat">Gemini Notebook（2026年12月17日確認。Enterprise版は11月12日に「for business」へ改称）</div>
+          <div class="refs-cat">Gemini Notebook（2026年12月29日確認。Enterprise版は11月12日に「for business」へ改称）</div>
           <ul class="refs" style="line-height:1.5;">
             <li id="r38"><span class="refnum">38.</span> What is Gemini Notebook Enterprise?｜Google Cloud — <a href="https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview" target="_blank" rel="noopener noreferrer">…/notebooklm-enterprise/docs/overview</a></li>
             <li id="r39"><span class="refnum">39.</span> Gemini Notebook ヘルプ（職場・学校アカウントの利用、プライバシー）｜Google — <a href="https://support.google.com/notebooklm/answer/16337734" target="_blank" rel="noopener noreferrer">support.google.com/notebooklm/answer/16337734</a> ／ <a href="https://support.google.com/gemininotebook/answer/16164461" target="_blank" rel="noopener noreferrer">…/gemininotebook/answer/16164461</a></li>
@@ -2044,7 +2044,7 @@
             <li id="r46"><span class="refnum">46.</span> Learn about Gemini Notebook's plans（個人プラン・Workspace・Google Cloud別の上限と規約）｜Google — <a href="https://support.google.com/gemininotebook/answer/16213268" target="_blank" rel="noopener noreferrer">support.google.com/gemininotebook/answer/16213268</a></li>
             <li id="r47"><span class="refnum">47.</span> Gemini Apps Privacy Hub（Geminiアプリ内のノートブックのデータの扱い）｜Google — <a href="https://support.google.com/gemini/answer/13594961" target="_blank" rel="noopener noreferrer">support.google.com/gemini/answer/13594961</a></li>
           </ul>
-          <div class="refs-cat" style="margin-top:0; margin-bottom:4px;">Google Workspace（2026年12月17日確認）</div>
+          <div class="refs-cat" style="margin-top:0; margin-bottom:4px;">Google Workspace（2026年12月29日確認）</div>
           <ul class="refs" style="line-height:1.5;">
             <li id="r48"><span class="refnum">48.</span> Gemini app is now a core service with enterprise-grade data protection（2024年10月）｜Workspace Updates — <a href="https://workspaceupdates.googleblog.com/2024/10/gemini-app-enterprise-data-protection-core-service-expansion.html" target="_blank" rel="noopener noreferrer">workspaceupdates.googleblog.com/…</a></li>
             <li id="r49"><span class="refnum">49.</span> Turn the Gemini App on or off（版別の扱い・規約）｜Workspace Help — <a href="https://support.google.com/a/answer/14571493" target="_blank" rel="noopener noreferrer">support.google.com/a/answer/14571493</a></li>
@@ -2069,34 +2069,34 @@
     <div class="page-body">
       <div class="eyebrow">出典一覧（続き3）</div>
       <h2 class="h2" style="font-size:24px;">追補：Antigravity（第15章）・Claude（第16章）・ChatGPT（第17章）</h2>
-      <p style="margin-top:6px; font-size:var(--fs-small);">第15〜17章は2026年12月17日に確認した公式情報です（番号は前頁と通し）。</p>
+      <p style="margin-top:6px; font-size:var(--fs-small);">第15〜17章は2026年12月29日に確認した公式情報です（番号は前頁と通し）。</p>
       <div style="margin-top:8px;">
-          <div class="refs-cat">Google Antigravity（2026年12月17日確認）</div>
+          <div class="refs-cat">Google Antigravity（2026年12月29日確認）</div>
           <ul class="refs">
             <li id="r52"><span class="refnum">52.</span> Google Antigravity — Enterprise（対象ライセンス・第三者モデル・ロケーション・監査ログ）｜Google — <a href="https://antigravity.google/docs/enterprise" target="_blank" rel="noopener noreferrer">antigravity.google/docs/enterprise</a></li>
             <li id="r53"><span class="refnum">53.</span> Google Antigravity — Plans／FAQ／Terms（個人向けの規約とデータ収集）｜Google — <a href="https://antigravity.google/docs/plans" target="_blank" rel="noopener noreferrer">…/docs/plans</a> ／ <a href="https://antigravity.google/docs/faq" target="_blank" rel="noopener noreferrer">…/docs/faq</a> ／ <a href="https://antigravity.google/terms" target="_blank" rel="noopener noreferrer">…/terms</a></li>
             <li id="r54"><span class="refnum">54.</span> Expanding Google Antigravity for enterprise customers（2026年8月21日）｜Google Cloud Blog — <a href="https://cloud.google.com/blog/products/ai-machine-learning/expanding-google-antigravity-for-enterprise-customers" target="_blank" rel="noopener noreferrer">cloud.google.com/blog/…/expanding-google-antigravity-for-enterprise-customers</a></li>
             <li id="r68"><span class="refnum">68.</span> Google Antigravity — Business／Workspace／FAQ（組織向けの入口・規約・データの扱い）｜Google — <a href="https://antigravity.google/docs/business" target="_blank" rel="noopener noreferrer">antigravity.google/docs/business</a> ／ <a href="https://antigravity.google/docs/workspace" target="_blank" rel="noopener noreferrer">…/docs/workspace</a></li>
           </ul>
-          <div class="refs-cat" style="margin-top:0; margin-bottom:4px;">Claude（Anthropic直販。2026年12月17日確認）</div>
+          <div class="refs-cat" style="margin-top:0; margin-bottom:4px;">Claude（Anthropic直販。2026年12月29日確認）</div>
           <ul class="refs">
             <li id="r55"><span class="refnum">55.</span> Commercial Terms／Data Processing Addendum｜Anthropic — <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener noreferrer">anthropic.com/legal/commercial-terms</a> ／ <a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener noreferrer">…/data-processing-addendum</a></li>
             <li id="r56"><span class="refnum">56.</span> Consumer Terms／Privacy Policy｜Anthropic — <a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener noreferrer">anthropic.com/legal/consumer-terms</a> ／ <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">…/privacy</a></li>
-            <li id="r57"><span class="refnum">57.</span> Claude Privacy Center（学習・保持・ゼロデータ保持）｜Anthropic — <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank" rel="noopener noreferrer">privacy.claude.com/…/10023580</a> ／ <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank" rel="noopener noreferrer">…/7996868</a> ／ <a href="https://privacy.claude.com/en/articles/15425996" target="_blank" rel="noopener noreferrer">…/15425996</a> ／ <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener noreferrer">…/10023548</a> ／ <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener noreferrer">…/7996866</a></li>
+            <li id="r57"><span class="refnum">57.</span> Claude Privacy Center｜Anthropic — <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank" rel="noopener noreferrer">…/10023580</a> ／ <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank" rel="noopener noreferrer">…/7996868</a> ／ <a href="https://privacy.claude.com/en/articles/15425996" target="_blank" rel="noopener noreferrer">…/15425996</a> ／ <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener noreferrer">…/10023548</a> ／ <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener noreferrer">…/7996866</a> ／ <a href="https://support.claude.com/en/articles/15425695-covered-models" target="_blank" rel="noopener noreferrer">…/15425695</a></li>
             <li id="r58"><span class="refnum">58.</span> Claude Code Data usage｜Anthropic — <a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/data-usage</a></li>
-            <li id="r59"><span class="refnum">59.</span> Data residency（Claude API）／Regional compliance｜Anthropic — <a href="https://platform.claude.com/docs/en/build-with-claude/data-residency" target="_blank" rel="noopener noreferrer">platform.claude.com/…/data-residency</a> ／ <a href="https://claude.com/regional-compliance" target="_blank" rel="noopener noreferrer">claude.com/regional-compliance</a></li>
+            <li id="r59"><span class="refnum">59.</span> Data residency等｜Anthropic — <a href="https://platform.claude.com/docs/en/manage-claude/data-residency" target="_blank" rel="noopener noreferrer">…/data-residency</a> ／ <a href="https://claude.com/regional-compliance" target="_blank" rel="noopener noreferrer">…/regional-compliance</a> ／ <a href="https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws" target="_blank" rel="noopener noreferrer">…/on-aws</a> ／ <a href="https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed" target="_blank" rel="noopener noreferrer">…/managed</a></li>
             <li id="r60"><span class="refnum">60.</span> What certifications has Anthropic obtained?｜Anthropic Privacy Center — <a href="https://privacy.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained" target="_blank" rel="noopener noreferrer">privacy.claude.com/…/10015870</a></li>
           </ul>
-          <div class="refs-cat" style="margin-top:0; margin-bottom:4px;">ChatGPT（OpenAI直販。2026年12月17日確認）</div>
+          <div class="refs-cat" style="margin-top:0; margin-bottom:4px;">ChatGPT（OpenAI直販。2026年12月29日確認）</div>
           <ul class="refs">
             <li id="r61"><span class="refnum">61.</span> How your data is used to improve model performance／Temporary Chat｜OpenAI Help — <a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener noreferrer">help.openai.com/…/5722486</a> ／ <a href="https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt" target="_blank" rel="noopener noreferrer">…/8914046</a></li>
             <li id="r62"><span class="refnum">62.</span> Enterprise privacy at OpenAI／Services Agreement｜OpenAI — <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener noreferrer">openai.com/enterprise-privacy</a> ／ <a href="https://openai.com/policies/services-agreement/" target="_blank" rel="noopener noreferrer">…/policies/services-agreement</a></li>
             <li id="r63"><span class="refnum">63.</span> Data residency and inference residency for ChatGPT／Where your ChatGPT Business content is stored／Introducing data residency in Asia｜OpenAI — <a href="https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt" target="_blank" rel="noopener noreferrer">help.openai.com/…/9903489</a> ／ <a href="https://help.openai.com/en/articles/20001418-where-your-chatgpt-business-content-is-stored" target="_blank" rel="noopener noreferrer">…/20001418</a> ／ <a href="https://openai.com/index/introducing-data-residency-in-asia/" target="_blank" rel="noopener noreferrer">openai.com/index/introducing-data-residency-in-asia</a></li>
-            <li id="r64"><span class="refnum">64.</span> Data controls in the OpenAI platform（APIのデータレジデンシー・ゼロデータ保持）｜OpenAI — <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">developers.openai.com/api/docs/guides/your-data</a> ／ <a href="https://developers.openai.com/api/docs/guides/data-residency" target="_blank" rel="noopener noreferrer">…/data-residency</a></li>
+            <li id="r64"><span class="refnum">64.</span> Data controls in the OpenAI platform（APIのデータレジデンシー・ゼロデータ保持）｜OpenAI — <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">developers.openai.com/api/docs/guides/your-data</a> ／ <a href="https://developers.openai.com/api/docs/guides/data-residency" target="_blank" rel="noopener noreferrer">…/data-residency</a> ／ <a href="https://help.openai.com/en/articles/10128477" target="_blank" rel="noopener noreferrer">…/10128477</a></li>
             <li id="r65"><span class="refnum">65.</span> OpenAI Trust Portal（SOC 2・ISO認証）｜OpenAI — <a href="https://trust.openai.com/" target="_blank" rel="noopener noreferrer">trust.openai.com</a></li>
           </ul>
       </div>
-      <p style="margin-top:8px; font-size:var(--fs-caption); color:#5A6B84; border-top:1px solid #E4E8EE; padding-top:8px;">本資料は2026年12月17日時点（11+は29日）で確認できた公式一次情報に基づく技術的整理です。各社の規約・料金・対応リージョンは頻繁に更新されるため、意思決定の直前には公式ページで再確認してください。法的な最終判断は専門家にご確認ください。特定のベンダー・サービスの宣伝を意図したものではありません。</p>
+      <p style="margin-top:8px; font-size:var(--fs-caption); color:#5A6B84; border-top:1px solid #E4E8EE; padding-top:8px;">本資料は2026年12月29日時点（ISMAPは12月17日）で確認できた公式一次情報に基づく技術的整理です。各社の規約・料金・対応リージョンは頻繁に更新されるため、意思決定の直前には公式ページで再確認してください。法的な最終判断は専門家にご確認ください。特定のベンダー・サービスの宣伝を意図したものではありません。</p>
     </div>
     <div class="page-footer"><span>出典一覧（続き3）</span><span class="pn"></span></div>
   </section>
@@ -2105,18 +2105,18 @@
   <section class="page" id="sec-colophon" data-toc="colophon" style="padding-top:10mm;">
     <div class="page-body">
       <div class="eyebrow">奥付</div>
-      <h2 class="h2" style="font-size:22px;">個人情報×生成AI 実務ガイド　第1.2版</h2>
+      <h2 class="h2" style="font-size:22px;">個人情報×生成AI 実務ガイド　第1.3版</h2>
       <div class="cols2" style="margin-top:8px;">
         <div class="box">
           <h3 class="h3">版・最新版</h3>
-          <p style="font-size:13px; line-height:1.8;"><b>版</b>：第1.2版（2026年12月29日）。第1.0版は12月12日、第1.1版は12月17日<br><b>最新版</b>：<a href="https://yasushi-honda.github.io/pii-genai-guide/" target="_blank" rel="noopener noreferrer">yasushi-honda.github.io/pii-genai-guide</a><br><span style="font-size:11px; color:#5A6B84;">X：<a href="https://x.com/hy_11" target="_blank" rel="noopener noreferrer">@hy_11</a></span></p>
+          <p style="font-size:13px; line-height:1.8;"><b>版</b>：第1.3版（2026年12月29日）。1.0版は12月12日、1.1版は17日、1.2版は29日<br><b>最新版</b>：<a href="https://yasushi-honda.github.io/pii-genai-guide/" target="_blank" rel="noopener noreferrer">yasushi-honda.github.io/pii-genai-guide</a><br><span style="font-size:11px; color:#5A6B84;">X：<a href="https://x.com/hy_11" target="_blank" rel="noopener noreferrer">@hy_11</a></span></p>
           <h3 class="h3" style="margin-top:10px;">問い合わせ先</h3>
           <p style="font-size:13px; line-height:1.8;">誤り・古くなった記述のご指摘は、公開の<a href="https://github.com/yasushi-honda/pii-genai-guide/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>へお寄せください。公開の場所のため、<b>個人情報、個別の相談、非公開にしたい内容は書かないでください</b>。</p>
         </div>
         <div class="box">
           <h3 class="h3">利用条件（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</h3>
           <p style="font-size:13px; line-height:1.8;">本資料の本文・図表・PDF（筆者が作成した部分）は、<b>出典（資料名とURL）を表示すれば</b>、転載・改変・商用利用ができます。改変した場合は、その旨を示してください。</p>
-          <p style="font-size:12.5px; line-height:1.7; margin-top:6px;"><b>表示の例</b>：「個人情報×生成AI 実務ガイド（第1.2版）」、CC BY 4.0、https://yasushi-honda.github.io/pii-genai-guide/</p>
+          <p style="font-size:12.5px; line-height:1.7; margin-top:6px;"><b>表示の例</b>：「個人情報×生成AI 実務ガイド（第1.3版）」、CC BY 4.0、https://yasushi-honda.github.io/pii-genai-guide/</p>
           <p style="font-size:12.5px; line-height:1.7; margin-top:6px;">引用している第三者の文書、各社の名称・ロゴ等の権利は、各権利者に帰属し、この許諾の対象外です。リポジトリ内のスクリプト（scripts/）は、資料の制作・検査用で、対象外です。</p>
         </div>
       </div>
@@ -2132,7 +2132,7 @@
           <tr><td>2026年11月13日・12月7日</td><td>公式情報の再確認と反映</td></tr>
           <tr><td>2026年12月12日（第1.0版）</td><td>公式情報の再確認。付録A〜C（根拠の強さ・見解が分かれる点・サービス別早見表）、要点ページ、付録D（名称の対照表）、奥付を追加。確認時点を統一</td></tr>
           <tr><td>2026年12月17日（第1.1版）</td><td>再確認（取得できなかった一部を除き再取得）。付録E（DS-930との対応）を追加。Gemini Team・Antigravity・介護事業者の記述と、言い切りの表現を更新</td></tr>
-          <tr><td>2026年12月29日（第1.2版）</td><td>11+（加算とAI事業者ガイドライン）を追加。全体の再確認はなし</td></tr>
+          <tr><td>2026年12月29日（第1.3版）</td><td>11+（加算とAIの指針。1.2版）を追加、再確認（ISMAP除く）</td></tr>
         </tbody>
       </table></div>
       <p style="margin-top:6px; font-size:12px; line-height:1.6; color:#5A6B84;">本資料は、公式一次情報に基づく整理と推奨水準で、法的助言ではありません。各社の規約・料金・対応リージョンは頻繁に更新されます。意思決定の直前に、出典一覧のリンクで最新情報を確認し、運用前に専門家へ確認してください。</p>

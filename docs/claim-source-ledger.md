@@ -1,7 +1,7 @@
 <!-- page-refs: deck=46 pages, last shift +1 at p.22 (2026-12-29) -->
 # 主張と出典の対応表（検証台帳）
 
-対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全46ページ（介護の加算の補足ページ `sec-careaddon` は§43。p.3〜4は要点ページで、台帳§36。付録A〜C〔p.36〜39〕は§35、付録D〔p.40。名称の対照表〕は§37、付録E〔p.41。DS-930との対応〕は§42、奥付〔p.46〕は§38。第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-12-17（公式情報の再確認と本文の変更は§42。前回の再確認は§34。第1〜14章分の全行の独立再検証は2026-10-29の§26）。デジタル庁 DS-930（国の参考文書。民間への効力なし）の確認記録は§41（2026-12-17）、保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
+対象: 公開資料「個人情報×生成AI 実務ガイド」（`public/index.html`、全46ページ（介護の加算の補足ページ `sec-careaddon` は§43。p.3〜4は要点ページで、台帳§36。付録A〜C〔p.36〜39〕は§35、付録D〔p.40。名称の対照表〕は§37、付録E〔p.41。DS-930との対応〕は§42、奥付〔p.46〕は§38。第14章はWorkspaceのGeminiで§21〜§23を根拠とする。第15章Antigravityは§27、第16章Claudeは§28、第17章ChatGPTは§29、これらの検証は§30）、最終確認 2026-12-29（§44。ISMAPは12-17の確認のまま）（2026-12-17の再確認は§42。前回の再確認は§34。第1〜14章分の全行の独立再検証は2026-10-29の§26）。デジタル庁 DS-930（国の参考文書。民間への効力なし）の確認記録は§41（2026-12-17）、保管先と外国の制度の周知の整理は§20（2026-10-28）、医療・介護ガイダンスの原文確認と責任分界の整理は§19（2026-10-28）、Google Cloudの規約更新（AIエージェント）は§18（2026-10-28）、全行の再確認は§17（2026-10-21）、前回の全行再確認は§13（2026-10-18）、時間経過項目の追加確認は§12、第13章（Gemini Notebook）は§16。N24〜N27と外部回答の照合は2026-10-29）
 
 目的: 資料中の主要な主張が、どの一次情報のどの箇所に基づくかを一覧化し、行政・法務担当者が追跡できるようにする。
 
@@ -1628,4 +1628,41 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 ### 43.6 加算ページへの案内の追加（2026-12-29、公開後）
 
 要点ページ（`sec-digest2` の「現場責任者・施設長」）と `sec-sectors` の導入文に、`sec-careaddon` への案内を足した。事実と判定の変更はないため、版は第1.2版のまま。
+
+## 44. 2026-12-29 の全体再確認と、本文の変更（第1.3版）
+
+手順書の5担当（法令・PPC・ISMAP／医療・介護・福祉／Google Cloud／Workspace・Notebook・Antigravity／Claude・ChatGPT・AWS）で再確認した。本文に反映した主要な点は、公式ページを取り直して確認した。ページは `sec-*` の id で書く（`scripts/shift-page-refs.py` の対象外）。
+
+### 44.1 本文に反映した変更
+
+| 対象 | 変更 | 根拠 |
+|---|---|---|
+| K5（`sec-claudedetail`・付C11） | Claude Opus 5.6 が2026-12-21に Covered Model に指定。Fable・Mythos級と合わせて原則30日保持（適格な組織に例外）に改めた | support.claude.com/en/articles/15425695（「Legacy ZDR remains available on Claude Opus 5.6 for eligible enterprises」）、platform.claude.com の api-and-data-retention |
+| G9（`sec-cases` 付近の補足・出典[12]） | 30日トライアルを従来版Business版の話と明示し、出典を差し替え | cloud.google.com/gemini-enterprise/faq は新版FAQに転送され、"trial" の記載なし。support.google.com/g/answer/16547933・16547364 |
+| Y8（`sec-chatgptcmp`・付C15） | 日本の地域内処理は資格の確認（営業窓口）が必要。セルフ設定は保留の告知 | developers.openai.com の data-residency、help.openai.com/en/articles/10128477（2026-11-18。「does not require a separate Zero Data Retention application」「On hold」） |
+| K（`sec-claudedetail`・出典[59]） | Claude Platform on AWS・Google Cloudの Anthropic managed は処理者がAnthropicで、日本を指定できない（§42.4 の判断事項） | platform.claude.com の claude-platform-on-aws・anthropic-managed |
+| G2・H5（`sec-geminidetail`） | 日本で完結しないモデルに Gemini Helium を追加し、3.6 Flash を外した（アプリで選べない） | docs.cloud.google.com/gemini/enterprise/docs/locations（2026-12-28） |
+| N11（`sec-notebookdetail`） | 「Discover Sources」を「情報源のWeb検索」に | 同（"Search the web for new sources"） |
+| W・付C5（`sec-workspacecmp`） | team plan の「12月7日より後の新規契約」の条件を外し、順次展開に。学習に許可なく使わない、ISO・SOC認証の対象外を付C5に | About the Gemini Admin console（2026-12-22） |
+| J1・J8・J9・J10（`sec-antigravity*`・付C8） | Admin Console管理は global のみ。基本プランなしの従量課金も別規約。team plan は ISO・SOC 対象外。OpenAIも利用ポリシー等への準拠が条件。「自動承認は隔離環境だけ」は公式の記載が確認できず、本資料の推奨に | antigravity.google/docs/enterprise・permissions、Cloud サービス固有条項（2026-12-20版） |
+
+### 44.2 台帳のみに記録（本文は変えていない）
+
+- e-Gov: 令和8年改正の一部（主に罰則）が2027-01-17に施行予定。引用条文は変わらない（担当の報告）。
+- PPC: 2026-12-28に外国の制度調査の報告書。行政機関等編は2026-12-01版に改正（担当の報告。内容は冒頭のみ確認）。
+- Q&A A10-25は「事業者の所在する外国」と「サーバが所在する外国」の両方を挙げる。本文の「サーバ所在国等」は「等」を含むため維持した。
+- 介護報酬: 改定全体は「令和9年6月等施行」（大臣折衝資料。担当の報告）。加算ごとの適用日は告示・通知で確認する。告示・通知は未公表。
+- 経産省のAI事業者ガイドラインのページは取得でき、第1.2版が最新（担当の報告）。§43.4 の403は解消。
+- Google Workspace の team plan の規約は、Privacy Hub（追加サービス。Google利用規約）と Admin console ヘルプ（Workspace の条項）で食い違う。解消せず。
+
+### 44.3 確認できていない点
+
+- **ISMAP**: ポータルが年末年始で停止中（2026-12-29に HTTP 403。「1/4 9:30から稼働」の表示）。登録の有無・番号・言明対象範囲は、12-17と12-12の確認のまま。**2027-01-04以降に再確認する。**
+- §42.6 の食い違い（Notebook の MLP、ChatGPT Business の保持期間など）は継続。
+- Antigravity の第三者モデルの提供元側の保持・学習、無料枠のデータの扱い、従量課金への Cloud DPA の適用。
+- ChatGPT Business で日本を選べるか、Claude アプリ（Team・Enterprise）の地域選択。
+
+### 44.4 次回用の基準値（2026-12-29、SHA-256の先頭）
+
+法令・医療・介護の版は §42.7・§43.3 と同じ。Google: サービス固有条項 December 20, 2026（`5b322ee8d3f2`／取得方法により `ed75dc55734e`）、classic locations 2026-12-28、新版 locations 2026-12-23、DPA `bdd1b5f9550f`、About the Gemini Admin console 2026-12-22、Privacy Hub December 10, 2026。動的HTMLのハッシュは取得のたびに変わりうるため、本文の引用で照合する。
 
