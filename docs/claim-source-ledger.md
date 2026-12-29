@@ -115,7 +115,7 @@
 | G7 | 非グローバルの1か月コミットは1GSUあたり約$4.07/時（月730時間換算で約$2,970＝日本円で約47万円。1ドル158円換算）。必要GSU数はモデルと処理量で決まる（p.16） | Agent Platform の料金ページ（非グローバル単価 $4.068493151／時、1か月コミット）［出典11］。円換算は、欧州中央銀行の参考レート（2026-10-16、1ドル＝158.02円、Frankfurter API）で 約$2,970×158.02≒469,300円 を万円に丸めた計算（為替は日々変わる）。単一ゾーンPTは標準PTと同じGSU・料金・条件（Single Zone PTドキュメント） | 確認済（※7） |
 | G7b | Gemini 3.5 Flash のProvisioned Throughputは、1GSUあたり毎秒675トークン、最小購入・増分は1GSU、出力テキストトークンは6トークン換算（入力は1）。例：入力3,000＋出力500トークン＝3,000＋500×6＝6,000換算で、1GSUなら約9秒に1件（6,000÷675）。**例は筆者の計算で、ピーク時の毎秒処理量で見積もる必要がある**（p.16） | Google Cloud「Provisioned Throughput supported models」［出典10に追加。2026-10-19に生HTMLを取得し、表の列「Per-second throughput per GSU／Minimum GSU purchase increment／Burndown rates」で確認］ | 確認済（数値）／推奨水準（試算例） |
 | G8 | Gemini 2.5 Flash の Google Cloud（Agent Platform）での提供終了日は2026年10月20日（p.16） | Google Cloud「Model versions」（gemini-2.5-flash の Retirement date: October 20, 2026）［出典20］ | 確認済 |
-| G9 | Gemini Enterprise は30日間の無料トライアルがあり、Business版はIT設定不要（p.12） 【2026-12-29】Enterprise FAQ は新版に転送され trial の記載が無い。従来版Business版の話とし、出典[12]をヘルプ16547933・16547364に差し替えた（§44） | Gemini Enterprise FAQ［出典12］ | 確認済 |
+| G9 | 従来版のGemini Enterprise Business版は30日間の無料トライアルがあり、複雑なIT設定は不要とされる（p.12） 【2026-12-29】Enterprise FAQ は新版に転送され trial の記載が無いため差し替えた（§44。それ以前の出典は Gemini Enterprise FAQ） | Googleヘルプ answer/16547933・16547364［出典12］ | 確認済 |
 | G10 | Google AI Studio（Gemini API）は、無料枠は入力が製品改善に使われ、有料でも一時保存・キャッシュが国を問わず行われうる。ISMAPリスト未登録（p.12, p.14） | Gemini API Additional Terms of Service（Unpaid Services／Paid Services の記載。「stored transiently or cached in any country」）［出典13］、ISMAPクラウドサービスリスト（描画した全文）に「Gemini API」「AI Studio」の登録がないこと | 確認済 |
 | G11 | Google Workspace（Gemini in Workspace）の組織のコンテンツは、組織の許可なくドメイン外の生成AIモデルの学習に使われない。ただし自組織の版・契約への適用や、応答出力以外の目的は個別確認が残る（p.13, 新設） | Google Workspace「Generative AI in Google Workspace Privacy Hub」［出典14に追加］、PPC注意喚起［出典23］ | 確認済（2026-10-18、§15） |
 
@@ -1677,4 +1677,15 @@ HIGHは0件、MEDIUM 2件、LOW 3件。構造（タグの閉じ、重複id、`da
 | 付C5 の ISMAP の列を、学習の記述で上書きしていた | ISMAP は「未確認」に戻し、記述を学習の列へ移した |
 | 付C8 の「従量課金は global のみ」が Cloud プロジェクト経由も含むように読める | 「Workspace従量課金」に戻した |
 | 該当する台帳の行に注記が無い | 各行に 2026-12-29 の注記を足した |
+
+`codex review` 2回目（最終確認）は6件（P2が5、P3が1）。原文と台帳で確認し、すべて直した。上限に達したため、この後の確認は機械チェック・目視・読み取り専用の別系統レビューで行う。
+
+| 指摘 | 対応 |
+|---|---|
+| 基本プランなしの従量課金のAntigravityが、Cloud規約の行に含まれるように読める | Gemini for business のクレジット従量課金として、Team等の行と付C8に分けた（サービス固有条項33(a)） |
+| Admin Console管理の監査ログの有効化方法が確認項目に無い | 依頼して有効化、と追記 |
+| Anthropic運営型が Bedrock・Vertex の行の判定に含まれる | 処理者がAnthropicで、本行の判定外と明記 |
+| Claudeのゼロデータ保持の対象が落ちた | 一部のAPIとClaude Code for Enterprise、を戻した |
+| 論点16が古い条件のまま | 順次展開と、規約の食い違いに改めた |
+| G9の行が旧出典のまま | 主張と出典の欄を差し替えた |
 
